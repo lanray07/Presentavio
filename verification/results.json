@@ -8,11 +8,11 @@
     },
     "Presentavio-legacy32-unsigned.apk": {
       "bytes": 69927508,
-      "sha256": "e805c69c0af510f421d69c7ab7289499eb61603313498a097de9b771b5c8da8b"
+      "sha256": "62e41a85bcdeb4d7dd75323607be8fb0ad8cda18fc986e3128993b271e868e01"
     },
     "Presentavio-release-unsigned.apk": {
       "bytes": 70962800,
-      "sha256": "78f7c705c3001449c5019aa869951f31601a0f8eba59e08f035a0d3e40057e5d"
+      "sha256": "d8ca0c5db312959f01e5ea3fd44a31e8446a03dbad167bbe14a92e2045b84b64"
     }
   },
   "unitTests": {

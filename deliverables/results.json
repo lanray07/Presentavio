@@ -1,21 +1,27 @@
 {
-  "largeFontSeconds": 21.891,
-  "version": "1.2.1",
+  "largeFontSeconds": 16.467,
+  "version": "1.2.2",
   "artifacts": {
     "Presentavio-debug.apk": {
-      "bytes": 73881646,
-      "sha256": "72a1f6b36e3df4f8eb283ad9b73fc80ed45d304edcd07f234fed5ce18856a922"
+      "bytes": 73898030,
+      "sha256": "55e32d3bfc0408c84fb203643bd818c32c1eeb088b20fb5b9a9d965b5351e354"
     },
     "Presentavio-legacy32-unsigned.apk": {
-      "bytes": 69911128,
-      "sha256": "36ad3a7b60c0311563201602cd9e4541f1a6980b7308020a8ce7ba7fbc19529c"
+      "bytes": 69927508,
+      "sha256": "62e41a85bcdeb4d7dd75323607be8fb0ad8cda18fc986e3128993b271e868e01"
     },
     "Presentavio-release-unsigned.apk": {
-      "bytes": 70946420,
-      "sha256": "2552d32b317aac327c7119f49d243f9296984eaac25ee709692a0d7d5ff845c1"
+      "bytes": 70962800,
+      "sha256": "d8ca0c5db312959f01e5ea3fd44a31e8446a03dbad167bbe14a92e2045b84b64"
     }
   },
   "unitTests": {
+    "com.presentavio.SessionTest": [
+      "twoHoursAtFrameResolution",
+      "lowStorageFailsBeforeTheReserveIsSpent",
+      "checkpointThenInterruptedWrite",
+      "invalidCheckpointPreservesFile"
+    ],
     "com.presentavio.BillingTest": [
       "rejectWrongItem",
       "repurchase",
@@ -23,11 +29,16 @@
       "duplicatePurchases",
       "cancellationWinsAcrossPages"
     ],
-    "com.presentavio.SessionTest": [
-      "twoHoursAtFrameResolution",
-      "lowStorageFailsBeforeTheReserveIsSpent",
-      "checkpointThenInterruptedWrite",
-      "invalidCheckpointPreservesFile"
+    "com.presentavio.AlignmentTest": [
+      "repeatedPhrase",
+      "boundedMatching",
+      "stablePartial",
+      "skipAndRecover",
+      "badModel"
+    ],
+    "com.presentavio.SessionWriterTest": [
+      "preservesOrderAcrossPauseAndShortTail",
+      "diskFailurePropagatesWithoutDeadlock"
     ],
     "com.presentavio.EngineTest": [
       "invalidImport",
@@ -52,13 +63,6 @@
       "textImport",
       "signedVariance"
     ],
-    "com.presentavio.AlignmentTest": [
-      "repeatedPhrase",
-      "boundedMatching",
-      "stablePartial",
-      "skipAndRecover",
-      "badModel"
-    ],
     "com.presentavio.StudioEngineTest": [
       "tenStructures",
       "uncertainty",
@@ -74,19 +78,19 @@
     ]
   },
   "device": "Android API 36 x86_64 tablet emulator, airplane mode, muted",
-  "instrumentationSeconds": 224.174,
+  "instrumentationSeconds": 157.925,
   "sample": "One synthetic English SAPI prompt. No human speech benchmark.",
   "finalRun": {
-    "installMs": 6425.0,
-    "decodeMs": 14309.0,
+    "installMs": 3268.0,
+    "decodeMs": 7380.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 120623.0,
-    "afterKB": 224119.0,
+    "beforeKB": 129350.0,
+    "afterKB": 235485.0,
     "scriptOffsets": [
       13,
       16,
@@ -109,18 +113,63 @@
     "lastWord": 34
   },
   "optionalModelImportSeconds": {
-    "es": 3.903,
-    "fr": 4.62,
-    "de": 6.377,
-    "it": 5.825,
-    "pl": 8.14,
-    "nl": 5.322,
-    "hi": 5.617,
-    "ja": 7.635
+    "es": 5.726,
+    "fr": 8.881,
+    "de": 7.514,
+    "it": 5.26,
+    "pl": 10.734,
+    "nl": 4.394,
+    "hi": 4.975,
+    "ja": 11.531
   },
   "optionalTest": "Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.",
-  "devicePageBytes": 4096,
-  "twoHourFixtureRecoveryMs": 4705,
+  "devicePageBytes": 16384,
+  "enduranceSeconds": 126.492,
+  "endurance": {
+    "durationMs": 120500,
+    "wallMs": 120840,
+    "checkpoints": 8,
+    "bytes": 3856044
+  },
+  "acceleratedWriter": {
+    "frames": 360000,
+    "bytes": 230400044,
+    "check": "JDK 17 full PCM readback, debug app writer, synthetic sequence"
+  },
+  "arm64TranslationSmoke": "PASS",
+  "arm64TranslatedRun": {
+    "installMs": 0.0,
+    "decodeMs": 38581.0,
+    "durationMs": 17027.0,
+    "reference": 34.0,
+    "errors": 2.0,
+    "WER": 0.058823529411764705,
+    "words": 34.0,
+    "marks": 34.0,
+    "beforeKB": 100329.0,
+    "afterKB": 236339.0,
+    "scriptOffsets": [
+      13,
+      16,
+      21,
+      25,
+      31,
+      35,
+      45,
+      69,
+      73,
+      79,
+      116,
+      121,
+      138,
+      153,
+      157,
+      165,
+      168
+    ],
+    "lastWord": 34
+  },
+  "twoHourFixtureRecoveryMs": 2868,
   "nativeChecks": {
     "default": "16 KiB, arm64-v8a and x86_64",
     "legacy32": "4 KiB only, armeabi-v7a and x86"

@@ -4,7 +4,7 @@ See [release results](RELEASE_READINESS.md) for the tested build. PASS in this m
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
-| 1 Capture | PASS | Muted emulator, duration versus WAV length and frame count |
+| 1 Capture | PASS | 120.5 seconds of muted capture with eight checkpoints. Accelerated writer test verified 360,000 frames byte for byte |
 | 2 Denied microphone | PASS | Earlier emulator denial and manual fallback. Repeat on Fire |
 | 3 Interrupted capture | PASS | Stale WAV and truncated frame recovered across launches. Real audio focus loss NOT TESTED |
 | 4 Playback | PASS | Android player position, seek and pause on synthetic audio |
@@ -55,7 +55,7 @@ See [release results](RELEASE_READINESS.md) for the tested build. PASS in this m
 
 ## Product scope still open
 
-Long-session recovery, all ten complete rehearsal journeys and full paid workflows require further testing. Device services determine system dictation, voice command and spoken prompt availability. Manual review is required for all storefront copy, screenshot claims, terminology, regional variants, plurals, RTL, text scaling and notification behavior. Validate the 20-minute recognition cap, long recordings, large Room histories, migration with existing rehearsal data, backup interruptions, screen-reader navigation, hardware interruptions and power use before launch.
+Physical interruption recovery, all ten complete rehearsal journeys and full paid workflows require further testing. Device services determine system dictation, voice command and spoken prompt availability. Manual review is required for all storefront copy, screenshot claims, terminology, regional variants, plurals, RTL, text scaling and notification behavior. Validate the 20-minute recognition cap, long recordings, large Room histories, migration with existing rehearsal data, backup interruptions, screen-reader navigation, hardware interruptions and power use before launch.
 
 ### Measurement plan
 

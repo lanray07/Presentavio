@@ -1,6 +1,6 @@
 # Presentavio
 
-Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.1.md) before installing or distributing. This is an engineering build.
+Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.2.md) before installing or distributing. This is an engineering build.
 
 ## Device compatibility
 
@@ -23,6 +23,12 @@ The default APK is for arm64-v8a and x86_64. Its native libraries must pass 16 K
 Planner and PracticeEngine define outlines, timing and goals. Simulation stores linked rounds and confirmed responses. Discovery handles local filtering. Reports builds a shared representation for the three formats. Room migration 2 to 3 adds metadata, session links, turn and confirmation fields. Restore generates fresh group identifiers.
 
 For the complete device run, prepare an empty muted API 36 emulator on port 5590, generate the fixture, build the APKs and run `./tools/qa12.ps1` in PowerShell 7 with adb, Pillow and PyMuPDF available. The harness changes emulator permissions and airplane mode. Build the compatibility release with `.\gradlew.bat -Plegacy32=true :app:assembleRelease`, then run `./tools/package12.ps1` for all packages and native checks. The large-font test temporarily sets the emulator to 200% and restores its original scale. For new translation drafts run tools/studio_terms.py and tools/regions.py with the offline model cache, then tools/update_studio.py after the base catalog refresh. Preserve edited translations.
+
+## Recording and startup
+
+SessionStorage batches 20 ms PCM frames and hands them to a bounded writer. The writer updates the WAV header and syncs every 15 seconds, at pause and on close. A private pending file holds the rehearsal context until Room accepts the take. Recovery falls back to generic metadata if the pending record is unreadable. Leave adequate space for the recording and the database. At the two-hour limit the WAV itself is approximately 230 MB.
+
+The app shares one Room database per process and loads preferences, mode assets and locale data off the main thread. The speech engine initializes on demand. The full interface waits for the initial settings, and the activity reports fully drawn after library readiness. See [device checks](verification/DEVICE_SUPPORT.md) for 16 KiB runtime and startup procedures.
 
 ## Implementation map
 

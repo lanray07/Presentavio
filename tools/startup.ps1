@@ -20,4 +20,8 @@ $rows=foreach($i in 1..$Count){
  [pscustomobject]@{version=$version;pageBytes=$pages;run=$i;launchMs=$ms;lastFrameAfterFirstMs=$draw;frames=$frames;janky=$jank}
 }
 $rows|Export-Csv ".work/startup-$Tag.csv" -Encoding utf8
+if($Tag -eq 'updated'){
+ adb logcat -d -s ActivityTaskManager:I | Select-String 'Fully drawn com.presentavio.studio' |
+    Select-Object -Last 6 | ForEach-Object { $_.Line } | Set-Content .work/startup-drawn-updated.log
+}
 $rows|Format-Table

@@ -1,0 +1,340 @@
+{
+  "device": "Same muted Android API 36 x86_64 AVD, 4 KiB, 1280 x 800, software graphics",
+  "method": "One warm-up per debug version. Six am start -S -W cold process launches each. Five seconds of idle time before gfxinfo framestats. App data preserved.",
+  "limits": "The last completed frame estimate adds the observed frame span to TotalTime. It is not time to first interaction. Emulator timings include host load, shader and JIT effects. No physical-device claim.",
+  "runs": {
+    "1.2.1": {
+      "samples": [
+        {
+          "launchMs": 4845,
+          "lastFrameAfterFirstMs": 4756,
+          "frames": 4,
+          "janky": 4,
+          "lastFrameEstimateMs": 9601
+        },
+        {
+          "launchMs": 4443,
+          "lastFrameAfterFirstMs": 3515,
+          "frames": 3,
+          "janky": 3,
+          "lastFrameEstimateMs": 7958
+        },
+        {
+          "launchMs": 3928,
+          "lastFrameAfterFirstMs": 3393,
+          "frames": 4,
+          "janky": 4,
+          "lastFrameEstimateMs": 7321
+        },
+        {
+          "launchMs": 4309,
+          "lastFrameAfterFirstMs": 3115,
+          "frames": 4,
+          "janky": 4,
+          "lastFrameEstimateMs": 7424
+        },
+        {
+          "launchMs": 4171,
+          "lastFrameAfterFirstMs": 3384,
+          "frames": 4,
+          "janky": 3,
+          "lastFrameEstimateMs": 7555
+        },
+        {
+          "launchMs": 4876,
+          "lastFrameAfterFirstMs": 3430,
+          "frames": 3,
+          "janky": 3,
+          "lastFrameEstimateMs": 8306
+        }
+      ],
+      "medianLaunchMs": 4376.0,
+      "medianLastFrameEstimateMs": 7756.5,
+      "totalFrames": 22,
+      "janky": 21
+    },
+    "1.2.2": {
+      "samples": [
+        {
+          "launchMs": 4223,
+          "lastFrameAfterFirstMs": 3453,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 7676
+        },
+        {
+          "launchMs": 4124,
+          "lastFrameAfterFirstMs": 2835,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 6959
+        },
+        {
+          "launchMs": 4757,
+          "lastFrameAfterFirstMs": 6179,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 10936
+        },
+        {
+          "launchMs": 5890,
+          "lastFrameAfterFirstMs": 4429,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 10319
+        },
+        {
+          "launchMs": 4903,
+          "lastFrameAfterFirstMs": 3950,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 8853
+        },
+        {
+          "launchMs": 5043,
+          "lastFrameAfterFirstMs": 4322,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 9365
+        }
+      ],
+      "medianLaunchMs": 4830.0,
+      "medianLastFrameEstimateMs": 9109.0,
+      "totalFrames": 12,
+      "janky": 12,
+      "fullyDrawnMs": [
+        7380,
+        5885,
+        8471,
+        8279,
+        7086,
+        7131
+      ],
+      "medianFullyDrawnMs": 7255.5
+    }
+  },
+  "releaseMethod": "Unsigned release builds signed locally with the Android debug key for test only. Explicit ProfileInstaller broadcast and speed-profile compilation before warm-up. Same sampling protocol in reverse order, 1.2.2 first.",
+  "initialRelease": {
+    "1.2.2": {
+      "samples": [
+        {
+          "launchMs": 1798,
+          "lastFrameAfterFirstMs": 1235,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 3033
+        },
+        {
+          "launchMs": 1578,
+          "lastFrameAfterFirstMs": 1456,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 3034
+        },
+        {
+          "launchMs": 1687,
+          "lastFrameAfterFirstMs": 1281,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 2968
+        },
+        {
+          "launchMs": 1647,
+          "lastFrameAfterFirstMs": 1244,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 2891
+        },
+        {
+          "launchMs": 1643,
+          "lastFrameAfterFirstMs": 1134,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 2777
+        },
+        {
+          "launchMs": 1398,
+          "lastFrameAfterFirstMs": 1248,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 2646
+        }
+      ],
+      "medianLaunchMs": 1645.0,
+      "medianLastFrameEstimateMs": 2929.5,
+      "totalFrames": 12,
+      "janky": 12,
+      "fullyDrawnMs": [
+        1998,
+        1778,
+        1861,
+        1796,
+        1784,
+        1554
+      ],
+      "medianFullyDrawnMs": 1790.0
+    },
+    "1.2.1": {
+      "samples": [
+        {
+          "launchMs": 1451,
+          "lastFrameAfterFirstMs": 1341,
+          "frames": 3,
+          "janky": 3,
+          "lastFrameEstimateMs": 2792
+        },
+        {
+          "launchMs": 1403,
+          "lastFrameAfterFirstMs": 1333,
+          "frames": 4,
+          "janky": 4,
+          "lastFrameEstimateMs": 2736
+        },
+        {
+          "launchMs": 1721,
+          "lastFrameAfterFirstMs": 1249,
+          "frames": 3,
+          "janky": 3,
+          "lastFrameEstimateMs": 2970
+        },
+        {
+          "launchMs": 1587,
+          "lastFrameAfterFirstMs": 1191,
+          "frames": 3,
+          "janky": 2,
+          "lastFrameEstimateMs": 2778
+        },
+        {
+          "launchMs": 1419,
+          "lastFrameAfterFirstMs": 1234,
+          "frames": 4,
+          "janky": 4,
+          "lastFrameEstimateMs": 2653
+        },
+        {
+          "launchMs": 1476,
+          "lastFrameAfterFirstMs": 1200,
+          "frames": 3,
+          "janky": 3,
+          "lastFrameEstimateMs": 2676
+        }
+      ],
+      "medianLaunchMs": 1463.5,
+      "medianLastFrameEstimateMs": 2757.0,
+      "totalFrames": 20,
+      "janky": 19
+    }
+  },
+  "profileNotes": "Initial 1.2.2 profile covered application methods. The final one also includes observed AndroidX and Kotlin startup paths. Both release pairs were tested in the same order.",
+  "release": {
+    "1.2.2": {
+      "samples": [
+        {
+          "launchMs": 1990,
+          "lastFrameAfterFirstMs": 1064,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 3054
+        },
+        {
+          "launchMs": 1711,
+          "lastFrameAfterFirstMs": 1166,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 2877
+        },
+        {
+          "launchMs": 2497,
+          "lastFrameAfterFirstMs": 0,
+          "frames": 1,
+          "janky": 1,
+          "lastFrameEstimateMs": 2497
+        },
+        {
+          "launchMs": 1441,
+          "lastFrameAfterFirstMs": 1063,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 2504
+        },
+        {
+          "launchMs": 1525,
+          "lastFrameAfterFirstMs": 1134,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 2659
+        },
+        {
+          "launchMs": 1597,
+          "lastFrameAfterFirstMs": 1314,
+          "frames": 2,
+          "janky": 2,
+          "lastFrameEstimateMs": 2911
+        }
+      ],
+      "medianLaunchMs": 1654.0,
+      "medianLastFrameEstimateMs": 2768.0,
+      "totalFrames": 11,
+      "janky": 11,
+      "fullyDrawnMs": [
+        2185,
+        1856,
+        2497,
+        1596,
+        1711,
+        1750
+      ],
+      "medianFullyDrawnMs": 1803.0
+    },
+    "1.2.1": {
+      "samples": [
+        {
+          "launchMs": 1605,
+          "lastFrameAfterFirstMs": 1223,
+          "frames": 4,
+          "janky": 3,
+          "lastFrameEstimateMs": 2828
+        },
+        {
+          "launchMs": 1241,
+          "lastFrameAfterFirstMs": 1150,
+          "frames": 4,
+          "janky": 3,
+          "lastFrameEstimateMs": 2391
+        },
+        {
+          "launchMs": 1473,
+          "lastFrameAfterFirstMs": 1083,
+          "frames": 3,
+          "janky": 3,
+          "lastFrameEstimateMs": 2556
+        },
+        {
+          "launchMs": 1497,
+          "lastFrameAfterFirstMs": 1203,
+          "frames": 3,
+          "janky": 3,
+          "lastFrameEstimateMs": 2700
+        },
+        {
+          "launchMs": 1373,
+          "lastFrameAfterFirstMs": 1036,
+          "frames": 3,
+          "janky": 2,
+          "lastFrameEstimateMs": 2409
+        },
+        {
+          "launchMs": 1533,
+          "lastFrameAfterFirstMs": 1098,
+          "frames": 3,
+          "janky": 3,
+          "lastFrameEstimateMs": 2631
+        }
+      ],
+      "medianLaunchMs": 1485.0,
+      "medianLastFrameEstimateMs": 2593.5,
+      "totalFrames": 20,
+      "janky": 17
+    }
+  }
+}
