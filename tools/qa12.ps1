@@ -8,6 +8,7 @@ foreach($check in 'check_catalog','check_migrations'){
 ./tools/device.ps1
 python tools/check_reports.py
 if($LASTEXITCODE){throw 'Inspect reports'}
+./tools/large-font.ps1
 ./tools/capture.ps1
 python tools/check_release_assets.py
 if($LASTEXITCODE){throw 'Inspect captures'}

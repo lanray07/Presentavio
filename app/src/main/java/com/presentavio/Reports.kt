@@ -10,9 +10,13 @@ import android.text.TextPaint
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
 import java.io.OutputStream
 import java.text.DateFormat
 import java.util.Date
@@ -412,8 +416,16 @@ fun ReportStudio(m: Model) {
                     (i != 4 || type in listOf(8, 9)) &&
                     (i != 5 || type == 3)
             ) {
-                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    Checkbox(i in selected, { bits = bits xor (1 shl i) })
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
+                        i in selected,
+                        role = Role.Checkbox,
+                    ) {
+                        bits = bits xor (1 shl i)
+                    },
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    Checkbox(i in selected, null)
                     Text(Tr(if (i == 4) "Include question text" else name))
                 }
             }

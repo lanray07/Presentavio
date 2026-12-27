@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.*
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 import kotlin.math.*
@@ -36,12 +37,10 @@ fun Live(m: Model) {
     val data by cap.meter.collectAsState()
     var paused by remember { mutableStateOf(cap.paused) }
     val remaining = m.seconds * 1000L - data.first
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+    Actions {
         Text(
-            if (paused) Tr("Paused") else "●  " + Tr("Recording"),
+            if (paused) Tr("Paused") else Tr("Recording"),
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             color =
                 if (paused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             fontWeight = FontWeight.Bold,
@@ -51,7 +50,7 @@ fun Live(m: Model) {
     }
     LinearProgressIndicator(
         progress = { sqrt(data.second / 255f) },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = m.t("Volume") },
     )
     Actions {
         Act(if (paused) "Resume" else "Pause") {
@@ -67,6 +66,22 @@ fun Live(m: Model) {
     if (m.screen != "Teleprompter") {
         Title(if (m.screen == "Audience") m.simulation?.prompt ?: m.prompt else m.exercise)
         Text(m.selected?.body.orEmpty(), fontSize = 24.sp, lineHeight = 36.sp)
+    }
+}
+
+@Composable
+fun ReaderToggle(label: String, on: Boolean, click: () -> Unit) {
+    val color = if (on) ButtonDefaults.buttonColors() else ButtonDefaults.outlinedButtonColors()
+    OutlinedButton(
+        click,
+        colors = color,
+        modifier =
+            Modifier.semantics {
+                role = Role.Switch
+                toggleableState = androidx.compose.ui.state.ToggleableState(on)
+            },
+    ) {
+        Text(Tr(label))
     }
 }
 
@@ -140,7 +155,7 @@ fun Reader(m: Model) {
         if (running) {
             var last = SystemClock.elapsedRealtime()
             while (isActive) {
-                withFrameNanos {}
+                if (e == null || elapsed < prep) delay(100) else withFrameNanos {}
                 val now = SystemClock.elapsedRealtime()
                 elapsed += now - last
                 if (elapsed >= prep && e != null && align == null && !scroll.isScrollInProgress)
@@ -156,7 +171,10 @@ fun Reader(m: Model) {
         Modifier.fillMaxSize().padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (m.capture != null) Live(m)
+        if (m.capture != null)
+            Column(Modifier.weight(0.75f, fill = false).verticalScroll(rememberScrollState())) {
+                Live(m)
+            }
         Row(
             Modifier.horizontalScroll(rememberScrollState()),
             verticalAlignment = Alignment.CenterVertically,
@@ -182,7 +200,7 @@ fun Reader(m: Model) {
             }
             if (e != null) Act("Options") { options = !options }
             if (e != null && m.capture == null && m.followReady())
-                Act("Follow while recording", m.get("follow") == "1") {
+                ReaderToggle("Follow while recording", m.get("follow") == "1") {
                     m.put("follow", if (m.get("follow") == "1") "0" else "1")
                 }
             if (align != null) Label("Follow while recording")
@@ -229,7 +247,7 @@ fun Reader(m: Model) {
                     }
                 }
                 listOf("beep" to "Sound alert", "vibrate" to "Vibration").forEach { (key, label) ->
-                    Act(label, m.get(key) == "1") {
+                    ReaderToggle(label, m.get(key) == "1") {
                         m.put(key, if (m.get(key) == "1") "0" else "1")
                     }
                 }
@@ -244,7 +262,10 @@ fun Reader(m: Model) {
                 Slider(
                     spacing,
                     { spacing = it },
-                    Modifier.width(134.dp),
+                    Modifier.width(134.dp).semantics {
+                        contentDescription = m.t("Line spacing")
+                        stateDescription = m.num(spacing)
+                    },
                     valueRange = 1.1f..2.1f,
                     onValueChangeFinished = { m.put("spacing", spacing.toString()) },
                 )
@@ -252,26 +273,38 @@ fun Reader(m: Model) {
                 Slider(
                     guide,
                     { guide = it },
-                    Modifier.width(134.dp),
+                    Modifier.width(134.dp).semantics {
+                        contentDescription = m.t("Reading guide")
+                        stateDescription = m.num(guide)
+                    },
                     valueRange = 0.1f..0.85f,
                     onValueChangeFinished = { m.put("guide", guide.toString()) },
                 )
-                Text("↔")
+                Text(Tr("Side margins"))
                 Slider(
                     margin,
                     { margin = it },
-                    Modifier.width(134.dp),
+                    Modifier.width(134.dp).semantics {
+                        contentDescription = m.t("Side margins")
+                        stateDescription = m.num(margin)
+                    },
                     valueRange = 8f..80f,
                     onValueChangeFinished = { m.put("margin", margin.toString()) },
                 )
             }
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(Tr("Speed"))
                 Slider(
                     speed,
                     { speed = it },
-                    Modifier.weight(1f),
+                    Modifier.width(134.dp).semantics {
+                        contentDescription = m.t("Speed")
+                        stateDescription = m.num(speed)
+                    },
                     valueRange = 5f..130f,
                     onValueChangeFinished = { m.put("speed", speed.toString()) },
                 )
@@ -279,11 +312,14 @@ fun Reader(m: Model) {
                 Slider(
                     font,
                     { font = it },
-                    Modifier.weight(1f),
+                    Modifier.width(134.dp).semantics {
+                        contentDescription = m.t("Text size")
+                        stateDescription = m.num(font)
+                    },
                     valueRange = 18f..74f,
                     onValueChangeFinished = { m.put("font", font.toString()) },
                 )
-                Act("Mirror", mirror) { mirror = !mirror }
+                ReaderToggle("Mirror", mirror) { mirror = !mirror }
             }
         }
         Box(

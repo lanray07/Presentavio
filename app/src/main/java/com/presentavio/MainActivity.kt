@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts.*
 import androidx.activity.viewModels
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -23,6 +24,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 import java.text.DateFormat
@@ -65,8 +67,10 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        m.capture?.stop = true
-        m.running = false
+        if (!isChangingConfigurations) {
+            m.capture?.interrupt()
+            m.running = false
+        }
         engine?.stop()
         super.onStop()
     }
@@ -109,6 +113,7 @@ fun Art(i: Int, mod: Modifier) {
 fun Title(s: String) {
     Text(
         Tr(s),
+        modifier = Modifier.semantics { heading() },
         fontFamily = FontFamily.Serif,
         fontSize = 26.sp,
         lineHeight = 32.sp,
@@ -168,11 +173,13 @@ fun Option(key: String, label: String) {
     val m = VM.current
     val on = m.get(key) == "1"
     Row(
-        Modifier.fillMaxWidth().clickable { m.put(key, if (on) "0" else "1") },
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(on, role = Role.Switch) {
+            m.put(key, if (it) "1" else "0")
+        },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(Tr(label), Modifier.weight(1f))
-        Switch(on, { m.put(key, if (it) "1" else "0") })
+        Switch(on, null)
     }
 }
 
@@ -285,7 +292,9 @@ fun StudioUI(m: Model) {
     MaterialTheme(colorScheme = colors) {
         Surface(color = colors.background, modifier = Modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.safeDrawingPadding()) {
-                val wide = maxWidth >= 760.dp
+                val scale = LocalDensity.current.fontScale
+                val wide =
+                    maxWidth >= 760.dp * scale.coerceAtLeast(1f) && maxHeight >= 520.dp * scale
                 CompositionLocalProvider(
                     VM provides m,
                     Wide provides wide,
@@ -307,7 +316,8 @@ fun StudioUI(m: Model) {
                             if (wide && nav)
                                 NavigationRail(
                                     containerColor = colors.surface,
-                                    modifier = Modifier.width(124.dp),
+                                    modifier =
+                                        Modifier.width(124.dp).verticalScroll(rememberScrollState()),
                                 ) {
                                     Image(
                                         painterResource(R.drawable.logo),
@@ -374,6 +384,9 @@ fun StudioUI(m: Model) {
                                         { m.open(k) },
                                         { Icon(icons[i], null) },
                                         label = { Text(m.t(k), fontSize = 11.sp, maxLines = 2) },
+                                        alwaysShowLabel = scale < 1.4f,
+                                        modifier =
+                                            Modifier.semantics { contentDescription = m.t(k) },
                                     )
                                 }
                             }

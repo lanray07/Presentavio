@@ -1,20 +1,20 @@
 locale,keys,nonempty,identical_to_english,human_review,model,delivery,voice_commands,speech_output,segmentation,filler_review,listing_approval
-en-GB,693,693,693,NOT TESTED,vosk-model-small-en-us-0.15,bundled,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-en-US,693,693,687,NOT TESTED,vosk-model-small-en-us-0.15,bundled,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-en-AU,693,693,693,NOT TESTED,vosk-model-small-en-us-0.15,bundled,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-es-ES,693,693,9,NOT TESTED,vosk-model-small-es-0.42,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-es-419,693,693,9,NOT TESTED,vosk-model-small-es-0.42,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-fr-FR,693,693,17,NOT TESTED,vosk-model-small-fr-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-fr-CA,693,693,17,NOT TESTED,vosk-model-small-fr-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-de-DE,693,693,17,NOT TESTED,vosk-model-small-de-0.15,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-it-IT,693,693,12,NOT TESTED,vosk-model-small-it-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-pt-BR,693,693,3,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-pt-PT,693,693,3,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-nl-NL,693,693,11,NOT TESTED,vosk-model-small-nl-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-pl-PL,693,693,2,NOT TESTED,vosk-model-small-pl-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-sv-SE,693,693,16,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-ja-JP,693,693,0,NOT TESTED,vosk-model-small-ja-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-hi-IN,693,693,2,NOT TESTED,vosk-model-small-hi-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-ar,693,693,7,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-tr-TR,693,693,15,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
-id-ID,693,693,9,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+en-GB,694,694,694,NOT TESTED,vosk-model-small-en-us-0.15,bundled,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+en-US,694,694,688,NOT TESTED,vosk-model-small-en-us-0.15,bundled,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+en-AU,694,694,694,NOT TESTED,vosk-model-small-en-us-0.15,bundled,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+es-ES,694,694,9,NOT TESTED,vosk-model-small-es-0.42,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+es-419,694,694,9,NOT TESTED,vosk-model-small-es-0.42,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+fr-FR,694,694,17,NOT TESTED,vosk-model-small-fr-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+fr-CA,694,694,17,NOT TESTED,vosk-model-small-fr-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+de-DE,694,694,17,NOT TESTED,vosk-model-small-de-0.15,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+it-IT,694,694,12,NOT TESTED,vosk-model-small-it-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+pt-BR,694,694,3,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+pt-PT,694,694,3,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+nl-NL,694,694,11,NOT TESTED,vosk-model-small-nl-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+pl-PL,694,694,2,NOT TESTED,vosk-model-small-pl-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+sv-SE,694,694,16,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+ja-JP,694,694,0,NOT TESTED,vosk-model-small-ja-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+hi-IN,694,694,2,NOT TESTED,vosk-model-small-hi-0.22,manual ZIP,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+ar,694,694,7,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+tr-TR,694,694,15,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED
+id-ID,694,694,9,NOT TESTED,none,manual transcript,device dependent,device dependent,BreakIterator,NOT TESTED,BLOCKED

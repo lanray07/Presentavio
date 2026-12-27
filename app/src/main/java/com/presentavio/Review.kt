@@ -26,7 +26,10 @@ import kotlinx.coroutines.*
 
 @Composable
 fun Stat(name: String, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         Text(Tr(name), Modifier.weight(1f))
         Text(value, fontWeight = FontWeight.Bold)
     }
@@ -42,7 +45,13 @@ fun Summary(m: Model, takes: List<Entry>) {
     val recent = takes.take(12).reversed()
     val color = MaterialTheme.colorScheme.primary
     Label("Duration")
-    Canvas(Modifier.fillMaxWidth().height(74.dp)) {
+    val historyDescription =
+        remember(recent, m.locale) {
+            recent.joinToString(", ") { m.date(it) + " " + m.clock(it.duration) }
+        }
+    Canvas(
+        Modifier.fillMaxWidth().height(74.dp).semantics { contentDescription = historyDescription }
+    ) {
         val w = size.width / recent.size
         val scale = size.height / recent.maxOf { it.duration }.coerceAtLeast(1)
         recent.forEachIndexed { i, e ->
@@ -155,9 +164,14 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
     val p =
         remember(e.id) {
             runCatching {
-                    MediaPlayer().apply {
-                        setDataSource(m.file(e).path)
-                        prepare()
+                    val player = MediaPlayer()
+                    try {
+                        player.setDataSource(m.file(e).path)
+                        player.prepare()
+                        player
+                    } catch (error: Exception) {
+                        player.release()
+                        throw error
                     }
                 }
                 .getOrNull()
@@ -250,7 +264,15 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
     }
     // Keep playback time moving in the same direction as the waveform.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Slider(pos.toFloat(), { seek(it.toInt()) }, valueRange = 0f..e.duration.toFloat())
+        Slider(
+            pos.toFloat(),
+            { seek(it.toInt()) },
+            Modifier.semantics {
+                contentDescription = desc
+                stateDescription = m.clock(pos.toLong()) + " / " + m.clock(e.duration)
+            },
+            valueRange = 0f..e.duration.toFloat(),
+        )
         Stat(m.clock(pos.toLong()), m.clock(e.duration))
     }
     Actions {
@@ -263,7 +285,7 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
                 play()
             }
         }
-        Act(m.num(speed) + "×") {
+        Act(Tr("Speed") + " " + m.num(speed) + "×") {
             speed = if (speed >= 2) .75f else speed + .25f
             if (playing) play()
         }

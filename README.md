@@ -1,6 +1,10 @@
 # Presentavio
 
-Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.md) before installing or distributing. This is an engineering build.
+Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.1.md) before installing or distributing. This is an engineering build.
+
+## Device compatibility
+
+The default APK is for arm64-v8a and x86_64. Its native libraries must pass 16 KiB ELF and APK alignment checks. Older 32-bit devices have a separate 4 KiB compatibility build. See [Device support](verification/DEVICE_SUPPORT.md) before selecting an APK. Use the same production certificate for upgrades.
 
 ## Run locally
 
@@ -18,7 +22,7 @@ Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later.
 
 Planner and PracticeEngine define outlines, timing and goals. Simulation stores linked rounds and confirmed responses. Discovery handles local filtering. Reports builds a shared representation for the three formats. Room migration 2 to 3 adds metadata, session links, turn and confirmation fields. Restore generates fresh group identifiers.
 
-For the complete device run, prepare an empty muted API 36 emulator on port 5590, generate the fixture, build the APKs and run `./tools/qa12.ps1` in PowerShell 7 with adb, Pillow and PyMuPDF available. The harness changes emulator permissions and airplane mode. Run `./tools/package12.ps1` for local packages and native checks. For new translation drafts run tools/studio_terms.py and tools/regions.py with the offline model cache, then tools/update_studio.py after the base catalog refresh. Preserve edited translations.
+For the complete device run, prepare an empty muted API 36 emulator on port 5590, generate the fixture, build the APKs and run `./tools/qa12.ps1` in PowerShell 7 with adb, Pillow and PyMuPDF available. The harness changes emulator permissions and airplane mode. Build the compatibility release with `.\gradlew.bat -Plegacy32=true :app:assembleRelease`, then run `./tools/package12.ps1` for all packages and native checks. The large-font test temporarily sets the emulator to 200% and restores its original scale. For new translation drafts run tools/studio_terms.py and tools/regions.py with the offline model cache, then tools/update_studio.py after the base catalog refresh. Preserve edited translations.
 
 ## Implementation map
 

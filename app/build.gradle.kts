@@ -4,16 +4,19 @@ plugins {
  id("org.jetbrains.kotlin.plugin.compose") version "2.1.20"
  id("com.google.devtools.ksp") version "2.1.20-1.0.32"
 }
+// Keep older 32-bit Fire devices on an explicitly separate 4 KiB build.
+val legacy32 = providers.gradleProperty("legacy32").orNull == "true"
+if (legacy32) layout.buildDirectory.set(layout.projectDirectory.dir("build/legacy32"))
 android {
  namespace="com.presentavio"
  compileSdk=36
  defaultConfig {
   applicationId="com.presentavio.studio"
   minSdk=26
-  ndk { abiFilters += listOf("x86_64","arm64-v8a","armeabi-v7a","x86") }
+  ndk { abiFilters += if (legacy32) listOf("armeabi-v7a","x86") else listOf("x86_64","arm64-v8a") }
   targetSdk=36
-  versionCode=3
-  versionName="1.2.0"
+  versionCode=if (legacy32) 4 else 5
+  versionName=if (legacy32) "1.2.1-legacy32" else "1.2.1"
   testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"
  }
  sourceSets["main"].assets.srcDir("speech")

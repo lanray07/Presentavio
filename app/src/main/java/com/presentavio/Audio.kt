@@ -34,37 +34,76 @@ fun rms(buffer: ShortArray, n: Int): Int {
     return (sqrt(sum / n) / 128).toInt().coerceIn(0, 255)
 }
 
+const val MAX_FRAMES = 360000
+const val FRAME_BYTES = 640
+const val CHECKPOINT_FRAMES = 750
+
+// Only publish whole PCM frames. Return to the append position even after updating the header.
+fun RandomAccessFile.checkpoint(frames: Int) {
+    require(frames in 0..MAX_FRAMES)
+    val bytes = frames * FRAME_BYTES
+    require(length() >= 44L + bytes)
+    seek(0)
+    write(header(bytes))
+    fd.sync()
+    seek(44L + bytes)
+}
+
 fun recover(f: File, e: Entry): Entry {
-    require(f.length() in 684L..230400044L)
-    val levels = ByteArrayOutputStream()
+    require(f.length() in 684L..(44L + FRAME_BYTES * MAX_FRAMES))
     RandomAccessFile(f, "rw").use { out ->
-        val bytes = (out.length() - 44).toInt() / 640 * 640
-        out.setLength(bytes + 44L)
-        out.write(header(bytes))
-        val b = ByteArray(640)
-        val s = ShortArray(320)
-        repeat(bytes / 640) {
-            out.readFully(b)
-            ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(s)
-            levels.write(rms(s, 320))
+        val frames = ((out.length() - 44) / FRAME_BYTES).toInt()
+        val levels = ByteArray(frames)
+        val chunk = ByteArray(128 * FRAME_BYTES)
+        val pcm = ByteBuffer.wrap(chunk).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        val samples = ShortArray(320)
+        out.seek(44)
+        var index = 0
+        while (index < frames) {
+            val count = minOf(128, frames - index)
+            out.readFully(chunk, 0, count * FRAME_BYTES)
+            pcm.rewind()
+            repeat(count) {
+                pcm.get(samples)
+                levels[index++] = rms(samples, samples.size).toByte()
+            }
         }
+        out.setLength(44L + frames * FRAME_BYTES)
+        out.checkpoint(frames)
+        return e.copy(duration = frames * 20L, levels = levels)
     }
-    return e.copy(duration = levels.size() * 20L, levels = levels.toByteArray())
+}
+
+class RecordingSpaceException : IOException()
+
+fun requireRecordingSpace(available: Long, starting: Boolean) {
+    val reserve = if (starting) 8_000_000L else 4_000_000L
+    if (available <= reserve) throw RecordingSpaceException()
 }
 
 class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)? = null) {
     @Volatile var stop = false
+    @Volatile var interrupted = false
+        private set
+
+    fun interrupt() {
+        if (!stop) {
+            interrupted = true
+            stop = true
+        }
+    }
+
     @Volatile var paused = false
     @Volatile var discard = false
     val meter = MutableStateFlow(0 to 0)
 
     @SuppressLint("MissingPermission")
     fun run(e: Entry): Entry {
-        require(file.parentFile!!.usableSpace > 8000000)
+        requireRecordingSpace(file.parentFile!!.usableSpace, starting = true)
         val manager = ctx.getSystemService(AudioManager::class.java)
         val focus =
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-                .setOnAudioFocusChangeListener { if (it < 0) stop = true }
+                .setOnAudioFocusChangeListener { if (it < 0) interrupt() }
                 .build()
         require(manager.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED)
         try {
@@ -74,40 +113,50 @@ class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)
                     16000,
                     16,
                     2,
-                    maxOf(8192, AudioRecord.getMinBufferSize(16000, 16, 2) * 2),
+                    maxOf(32768, AudioRecord.getMinBufferSize(16000, 16, 2) * 2),
                 )
             try {
                 RandomAccessFile(file, "rw").use { out ->
                     out.write(header(0))
                     val raw = ShortArray(320)
-                    val b = ByteBuffer.allocate(640).order(ByteOrder.LITTLE_ENDIAN)
+                    val b = ByteBuffer.allocate(FRAME_BYTES).order(ByteOrder.LITTLE_ENDIAN)
+                    val pcm = b.asShortBuffer()
+                    var filled = 0
                     rec.startRecording()
                     check(rec.recordingState == AudioRecord.RECORDSTATE_RECORDING)
                     val levels = ByteArrayOutputStream()
-                    while (!stop && levels.size() < 360000) {
+                    while (!stop && levels.size() < MAX_FRAMES) {
                         if (paused) {
                             feed?.invoke(shortArrayOf())
                             rec.stop()
+                            filled = 0
+                            out.checkpoint(levels.size())
                             while (paused && !stop) Thread.sleep(40)
                             if (stop) break
                             rec.startRecording()
+                            check(rec.recordingState == AudioRecord.RECORDSTATE_RECORDING)
                         }
-                        val n = rec.read(raw, 0, 320)
-                        check(n == 320)
-                        if (paused) continue
-                        b.clear()
-                        b.asShortBuffer().put(raw)
+                        val n = rec.read(raw, filled, raw.size - filled)
+                        check(n > 0)
+                        if (paused) {
+                            filled = 0
+                            continue
+                        }
+                        filled += n
+                        if (filled < raw.size) continue
+                        filled = 0
+                        pcm.rewind()
+                        pcm.put(raw)
                         out.write(b.array())
                         if (feed != null) feed.invoke(raw.copyOf())
-                        val level = rms(raw, n)
+                        val level = rms(raw, raw.size)
                         levels.write(level)
                         if (levels.size() % 5 == 0) meter.value = levels.size() * 20 to level
-                        if (levels.size() % 50 == 0) check(file.parentFile!!.usableSpace > 4000000)
+                        if (levels.size() % CHECKPOINT_FRAMES == 0) out.checkpoint(levels.size())
+                        if (levels.size() % 50 == 0) requireRecordingSpace(file.parentFile!!.usableSpace, starting = false)
                     }
                     require(levels.size() > 0)
-                    out.seek(0)
-                    out.write(header(levels.size() * 640))
-                    out.fd.sync()
+                    out.checkpoint(levels.size())
                     return e.copy(levels = levels.toByteArray(), duration = levels.size() * 20L)
                 }
             } finally {

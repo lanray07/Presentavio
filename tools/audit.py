@@ -8,7 +8,7 @@ with (r/'android/artifacts.txt').open('w',encoding='utf8') as report:
    for file in Path('app/src/main/assets').glob('*'):
     assert file.read_bytes()==z.read('assets/'+file.name),file
    assert z.read('assets/en.zip')==Path('app/speech/en.zip').read_bytes()
-   for arch in ('arm64-v8a','armeabi-v7a','x86','x86_64'):
+   for arch in (('armeabi-v7a','x86') if 'legacy32' in apk.name else ('arm64-v8a','x86_64')):
     for lib in ('vosk','jnidispatch'):
      assert z.getinfo(f'lib/{arch}/lib{lib}.so').file_size>0
    assert 'classes.dex' in z.namelist()

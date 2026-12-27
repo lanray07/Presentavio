@@ -1,5 +1,6 @@
 . ./env.ps1
 $ErrorActionPreference='Stop'
+Copy-Item app/build/legacy32/outputs/apk/release/app-release-unsigned.apk deliverables/android/Presentavio-legacy32-unsigned.apk -Force
 Copy-Item app/build/outputs/apk/debug/app-debug.apk deliverables/android/Presentavio-debug.apk -Force
 Copy-Item app/build/outputs/apk/release/app-release-unsigned.apk deliverables/android/Presentavio-release-unsigned.apk -Force
 Copy-Item app/build/test-results/testDebugUnitTest/*.xml deliverables/android/ -Force

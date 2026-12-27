@@ -76,7 +76,7 @@ class PracticeTest {
 
     @Test
     fun reader() {
-        val s = Entry(body = "A long script with some readable words. ".repeat(250))
+        val s = Entry(body = "A long script with some readable words. ".repeat(1400))
         rule.runOnIdle {
             m.selected = s
             m.open("Teleprompter")
@@ -92,6 +92,10 @@ class PracticeTest {
         }
         rule.onNodeWithText("Pause").performClick()
         rule.mainClock.autoAdvance = true
+        rule.waitForIdle()
+        rule.activityRule.scenario.recreate()
+        rule.waitForIdle()
+        rule.onNodeWithText("Mirror").assertIsOn()
         rule.onNodeWithText("Back").performClick()
         rule.waitForIdle()
         assertTrue(m.get("pos" + s.id, "0").toInt() > 0)
@@ -140,6 +144,16 @@ class PracticeTest {
         assertEquals(time, m.capture!!.meter.value.first)
         rule.onNodeWithText("Resume").performClick()
         rule.waitUntil(10000) { (m.capture?.meter?.value?.first ?: 0) > time + 300 }
+        val original = m.capture!!
+        rule.activityRule.scenario.recreate()
+        rule.waitForIdle()
+        assertSame(original, m.capture)
+        rule.waitUntil(40000) { original.meter.value.first > 15500 }
+        val checkpoint = java.io.RandomAccessFile(original.file, "r").use {
+            it.seek(40)
+            Integer.reverseBytes(it.readInt())
+        }
+        assertTrue(checkpoint >= 480000)
         rule.onNodeWithText("Finish and save").performClick()
         rule.waitUntil(15000) { m.screen == "Review" }
         val e = m.draft

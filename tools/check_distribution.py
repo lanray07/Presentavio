@@ -7,7 +7,7 @@ from zipfile import ZipFile
 root = Path("deliverables")
 android = root / "android"
 manifest = (android / "manifest.log").read_text(encoding="utf-8-sig")
-assert "name='com.presentavio.studio' versionCode='3' versionName='1.2.0'" in manifest
+assert "name='com.presentavio.studio' versionCode='5' versionName='1.2.1'" in manifest
 assert "application-debuggable" not in manifest
 permissions = set(re.findall(r"uses-permission: name='([^']+)'", manifest))
 assert permissions == {
@@ -16,7 +16,7 @@ assert permissions == {
     "com.presentavio.studio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
 }, permissions
 
-for name in ("debug", "release-unsigned"):
+for name in ("debug", "release-unsigned", "legacy32-unsigned"):
     with ZipFile(android / f"Presentavio-{name}.apk") as apk:
         for entry in apk.namelist():
             assert not entry.lower().endswith((".wav", ".p12", ".jks", ".keystore", ".key", ".env")), entry

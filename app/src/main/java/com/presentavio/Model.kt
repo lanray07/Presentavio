@@ -323,22 +323,38 @@ class Model(val app: Application) : AndroidViewModel(app) {
                     if (c.stop || !ready.await()) return@launch
                     preparingReader = false
                 }
-                val result = withContext(Dispatchers.IO) { c.run(e) }
+                var interrupted = false
+                var lowSpace = false
+                val result =
+                    withContext(Dispatchers.IO) {
+                        try {
+                            c.run(e)
+                        } catch (failure: Exception) {
+                            interrupted = true
+                            lowSpace = failure is RecordingSpaceException
+                            if (c.discard || !file(e).exists()) null
+                            else runCatching { recover(file(e), e) }.getOrNull()
+                        }
+                    }
                 if (!c.discard) {
-                    dao.save(result)
-                    edit(result)
+                    if (result == null) {
+                        if (file(e).length() < 684) file(e).delete()
+                        message =
+                            if (lowSpace) "Limited by device storage."
+                            else if (file(e).exists()) errorText
+                            else "Microphone unavailable. Check permission and try again."
+                    } else {
+                        dao.save(result)
+                        edit(result)
+                        if (interrupted || c.interrupted)
+                            message = "Recording interrupted. Check the recovered audio."
+                    }
                 }
-            } catch (x: Exception) {
-                val recovered =
-                    withContext(Dispatchers.IO) { runCatching { recover(file(e), e) }.getOrNull() }
-                if (!c.discard && recovered != null) {
-                    dao.save(recovered)
-                    edit(recovered)
-                    message = "Recording interrupted. Check the recovered audio."
-                } else {
-                    file(e).delete()
-                    message = "Microphone unavailable. Check permission and try again."
-                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                // A failed database insert must leave the WAV available for startup recovery.
+                message = errorText
             } finally {
                 preparingReader = false
                 frames?.cancel()
@@ -355,14 +371,18 @@ class Model(val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             prefs = app.settings.data.first()
             mode = get("mode", "2").toInt()
+            // Snapshot orphan candidates before allowing a new recording to start.
+            val candidates =
+                withContext(Dispatchers.IO) {
+                    app.filesDir.listFiles()?.filter { it.extension == "wav" }.orEmpty()
+                }
             screen = if (get("ready") == "1") "Home" else "Welcome"
-
+            if (candidates.isEmpty()) return@launch
             withContext(Dispatchers.IO) {
                 val ids = dao.all().first().map { it.id }.toSet()
-                app.filesDir
-                    .listFiles()
-                    ?.filter { it.extension == "wav" && it.nameWithoutExtension !in ids }
-                    ?.forEach { f ->
+                candidates
+                    .filter { it.nameWithoutExtension !in ids }
+                    .forEach { f ->
                         runCatching {
                             dao.save(
                                 recover(
