@@ -30,8 +30,18 @@ class Model(val app: Application) : AndroidViewModel(app) {
     var libraryReady by mutableStateOf(false)
         private set
 
+    private val settingsLoaded = CompletableDeferred<Unit>()
+    private val recovered = CompletableDeferred<Unit>()
+
+    suspend fun awaitSettings() = settingsLoaded.await()
+
     val entries =
-        flow { emitAll(dao.all()) }
+        flow {
+            val records = dao
+            // The first published library must include recovered takes before checking quotas.
+            recovered.await()
+            emitAll(records.all())
+        }
             .flowOn(Dispatchers.IO)
             .onEach { libraryReady = true }
             .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
@@ -107,8 +117,7 @@ class Model(val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { app.settings.edit { it[stringPreferencesKey(k)] = v } }
     }
 
-    val locale
-        get() = Locale.forLanguageTag(get("ui", defaultLang))
+    val locale by derivedStateOf { Locale.forLanguageTag(get("ui", defaultLang)) }
 
     val speaking
         get() = get("speech", defaultLang)
@@ -116,10 +125,12 @@ class Model(val app: Application) : AndroidViewModel(app) {
     val translations
         get() = owner.translations
 
+    private val regional = setOf("en-US", "en-AU", "es-419", "fr-CA", "pt-BR")
+
     fun t(key: String, language: Locale = locale): String {
         val code =
             language.toLanguageTag().takeIf {
-                it in listOf("en-US", "en-AU", "es-419", "fr-CA", "pt-BR")
+                it in regional
             } ?: language.language.let { if (it == "in") "id" else it }
         return translations
             .getOrPut(code) {
@@ -402,19 +413,29 @@ class Model(val app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            val candidates =
-                async(Dispatchers.IO) {
-                    app.filesDir.listFiles().orEmpty().filter {
-                        it.extension == "wav" || it.extension == "pending"
-                    }
+            val candidates = async(Dispatchers.IO) {
+                modes
+                app.filesDir.listFiles().orEmpty().filter {
+                    it.extension == "wav" || it.extension == "pending"
                 }
-            prefs = app.settings.data.first()
-            mode = get("mode", "2").toIntOrNull()?.takeIf { it in 0..9 } ?: 2
-            withContext(Dispatchers.IO) { t("Home") }
-            // Snapshot before enabling capture. Never scan a WAV currently being written.
+            }
+            val initial = withContext(Dispatchers.IO) {
+                val data = app.settings.data.catch {
+                    if (it !is java.io.IOException) throw it
+                    emit(emptyPreferences())
+                    withContext(Dispatchers.Main) { message = errorText }
+                }.first()
+                val language = data[stringPreferencesKey("ui")] ?: defaultLang
+                t("Home", Locale.forLanguageTag(language))
+                data
+            }
             val files = candidates.await()
+            prefs = initial
+            mode = get("mode", "2").toIntOrNull()?.takeIf { it in 0..9 } ?: 2
             screen = if (get("ready") == "1") "Home" else "Welcome"
-            if (files.isNotEmpty())
+            settingsLoaded.complete(Unit)
+            try {
+                if (files.isEmpty()) return@launch
                 withContext(Dispatchers.IO) {
                     val ids = dao.recordedIds().toSet()
                     files
@@ -449,6 +470,9 @@ class Model(val app: Application) : AndroidViewModel(app) {
                         }
                     }
                 }
+            } finally {
+                recovered.complete(Unit)
+            }
         }
     }
 

@@ -5,8 +5,6 @@ import androidx.compose.runtime.*
 import androidx.room.Room
 import com.amazon.device.iap.*
 import com.amazon.device.iap.model.*
-import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.first
 
 const val SKU = "presentavio_premium_lifetime"
 
@@ -20,16 +18,6 @@ class PresentavioApp : Application() {
     val translations = java.util.concurrent.ConcurrentHashMap<String, org.json.JSONObject>()
     val modes by lazy { org.json.JSONArray(asset("modes.json")) }
     val languages by lazy { asset("locales.txt").trim().split(" ") }
-    private val startup = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
-    override fun onCreate() {
-        super.onCreate()
-        startup.launch { settings.data.first() }
-        startup.launch {
-            languages
-            modes
-        }
-    }
 
     val billing by lazy { Store(this) }
 }

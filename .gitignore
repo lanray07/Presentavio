@@ -20,3 +20,5 @@ __pycache__/
 deliverables/
 !app/src/main/assets/*.json
 SPEC.md
+
+app/libs/commons-lang3.jar

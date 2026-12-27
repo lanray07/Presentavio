@@ -7,7 +7,7 @@ rules = set(Path("app/src/main/baseline-prof.txt").read_text(encoding="utf8").sp
 assert any("MainActivity;->onCreate(" in rule for rule in rules)
 for build in ("app/build", "app/build/legacy32"):
     root = Path(build)
-    inputs = root/"intermediates/combined_art_profile/release/compileReleaseArtProfile/baseline-prof.txt"
+    inputs = root/"intermediates/merged_art_profile/release/mergeReleaseArtProfile/baseline-prof.txt"
     combined = set(inputs.read_text(encoding="utf8").splitlines())
     missing = sorted(rules - combined)
     assert not missing, (build, missing[:5])

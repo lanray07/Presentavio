@@ -165,7 +165,27 @@ fun Reader(m: Model) {
         }
     }
     val key = "pos" + e?.id
-    LaunchedEffect(e?.id) { if (e != null) scroll.scrollTo(m.get(key, "0").toInt()) }
+    // Pixel scroll alone loses the current sentence when a rotation changes line wrapping.
+    var firstCharacter by rememberSaveable(e?.id) { mutableIntStateOf(-1) }
+    var lineInset by rememberSaveable(e?.id) { mutableFloatStateOf(0f) }
+    LaunchedEffect(e?.id, layout) {
+        val lines = layout ?: return@LaunchedEffect
+        if (e == null) return@LaunchedEffect
+        val padding = 80 * density
+        val position =
+            if (firstCharacter < 0) m.get(key, "0").toIntOrNull() ?: 0
+            else {
+                val line = lines.getLineForOffset(firstCharacter.coerceAtMost(e.body.length))
+                (padding + lines.getLineTop(line) + lineInset * density).roundToInt()
+            }
+        scroll.scrollTo(position.coerceAtLeast(0))
+        snapshotFlow { scroll.value }.collect { y ->
+            val top = y - padding
+            val line = lines.getLineForVerticalPosition(top.coerceAtLeast(0f))
+            firstCharacter = lines.getLineStart(line)
+            lineInset = (top - lines.getLineTop(line)) / density
+        }
+    }
     DisposableEffect(e?.id) { onDispose { if (e != null) m.put(key, scroll.value.toString()) } }
     Column(
         Modifier.fillMaxSize().padding(12.dp),
@@ -325,6 +345,7 @@ fun Reader(m: Model) {
         Box(
             Modifier.weight(1f)
                 .fillMaxWidth()
+                .testTag("reader-page")
                 .onSizeChanged { height = it.height }
                 .background(navy, shape)
                 .clip(shape),

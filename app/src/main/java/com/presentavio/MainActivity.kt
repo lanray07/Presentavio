@@ -33,7 +33,6 @@ import java.util.Locale
 import kotlin.math.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -48,7 +47,7 @@ class MainActivity : ComponentActivity() {
         // Billing is not needed to render the first screen.
         refresh =
             lifecycleScope.launch {
-                snapshotFlow { m.screen.isNotEmpty() }.first { it }
+                m.awaitSettings()
                 val choreographer = android.view.Choreographer.getInstance()
                 kotlinx.coroutines.suspendCancellableCoroutine<Unit> { continuation ->
                     choreographer.postFrameCallback {
@@ -71,15 +70,21 @@ class MainActivity : ComponentActivity() {
         if (BuildConfig.DEBUG)
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         val model = m
-        setContent {
-            // Avoid constructing navigation, settings and the full theme for an empty route.
-            if (model.screen.isEmpty()) {
-                Box(Modifier.fillMaxSize().background(navy), contentAlignment = Alignment.Center) {
-                    Image(painterResource(R.drawable.logo), null, Modifier.size(72.dp))
-                }
-            } else {
+        if (model.screen.isEmpty()) {
+            // Keep the brand visible while preferences are read. Compose only the real destination.
+            val size = (72 * resources.displayMetrics.density).roundToInt()
+            setContentView(android.widget.FrameLayout(this).apply {
+                setBackgroundColor(0xff152c3e.toInt())
+                addView(android.widget.ImageView(context).apply {
+                    setImageResource(R.drawable.logo)
+                }, android.widget.FrameLayout.LayoutParams(size, size, android.view.Gravity.CENTER))
+            })
+        }
+        lifecycleScope.launch {
+            model.awaitSettings()
+            setContent {
                 StudioUI(model)
-                androidx.activity.compose.ReportDrawnWhen { model.libraryReady }
+                ReportDrawnWhen { model.libraryReady }
             }
         }
     }
@@ -196,8 +201,9 @@ fun Field(label: String, value: String, lines: Int = 1, change: (String) -> Unit
         value,
         { if (it.length <= 60000) change(it) },
         label = { Text(Tr(label)) },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("field-$label"),
         minLines = lines,
+        maxLines = if (label == "Script") 16 else Int.MAX_VALUE,
         singleLine = lines == 1,
         shape = RoundedCornerShape(14.dp),
     )
@@ -293,8 +299,8 @@ fun StudioUI(m: Model) {
     }
     val s = m.screen
     val list by m.entries.collectAsState()
-    val scripts = list.filter { it.kind == "script" }
-    val takes = list.filter { it.kind == "take" }
+    val scripts = remember(list) { list.filter { it.kind == "script" } }
+    val takes = remember(list) { list.filter { it.kind == "take" } }
     val dedicated = s == "Teleprompter" || m.capture != null
     fun back() {
         if (m.capture != null) {

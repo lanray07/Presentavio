@@ -15,17 +15,24 @@ android {
   minSdk=26
   ndk { abiFilters += if (legacy32) listOf("armeabi-v7a","x86") else listOf("x86_64","arm64-v8a") }
   targetSdk=36
-  versionCode=if (legacy32) 6 else 7
-  versionName=if (legacy32) "1.2.2-legacy32" else "1.2.2"
+  versionCode=if (legacy32) 8 else 9
+  versionName=if (legacy32) "1.2.3-legacy32" else "1.2.3"
   testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"
  }
  sourceSets["main"].assets.srcDir("speech")
  androidResources { noCompress += "zip" }
+ buildTypes {
+  getByName("release") {
+   isMinifyEnabled = true
+   proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+  }
+ }
  buildFeatures { compose=true; buildConfig=true }
  compileOptions { sourceCompatibility=JavaVersion.VERSION_17; targetCompatibility=JavaVersion.VERSION_17 }
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
+ runtimeOnly(files("libs/commons-lang3.jar"))
  implementation(files("libs/vosk.aar","libs/jna.aar"))
  implementation("androidx.compose.material:material-icons-core-android:1.7.8")
  implementation("androidx.datastore:datastore-preferences-android:1.1.7")

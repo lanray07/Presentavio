@@ -11,7 +11,7 @@ for tag in tags:
  assert details['locale']==tag and len(details['screens'])==8
  assert all(s['headline'].strip() for s in details['screens'])
 for r in rows:
- assert r['version']=='1.2.2' and r['master'].startswith('masters/'+r['locale']+'/')
+ assert r['version']=='1.2.3' and r['master'].startswith('masters/'+r['locale']+'/')
  for key,size in [('capture',(1280,800)),('master',(1920,1200))]:
   p=root/r[key]
   with Image.open(p) as im:
