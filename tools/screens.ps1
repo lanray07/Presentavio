@@ -1,3 +1,6 @@
+python tools/check_shots.py
+if($LASTEXITCODE){throw 'Frame check failed'}
+if((Get-Item .work/redo.txt).Length){./tools/recapture.ps1}
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $root=Join-Path $pwd 'deliverables/store-assets'
@@ -16,6 +19,9 @@ $manifest=foreach($locale in Get-ChildItem "$root/raw" -Directory){
  foreach($file in Get-ChildItem $locale.FullName -Filter '*.png'){
  $index=[int]$file.BaseName-1
  $copy=$info.screens[$index]
+ $target=Join-Path $dest.FullName $file.Name
+ $inputs=@($file.LastWriteTime,(Get-Item "$root/metadata/$tag.json").LastWriteTime,(Get-Item $PSCommandPath).LastWriteTime)
+ if(!(Test-Path $target) -or (Get-Item $target).LastWriteTime -le ($inputs|Sort-Object -Descending|Select-Object -First 1)){
  $screen=[Drawing.Image]::FromFile($file.FullName)
  if($screen.Width -ne 1280 -or $screen.Height -ne 800){throw $file.Name}
  $out=[Drawing.Bitmap]::new(1920,1200)
@@ -39,6 +45,7 @@ $manifest=foreach($locale in Get-ChildItem "$root/raw" -Directory){
  }
  $out.Save((Join-Path $dest.FullName $file.Name),[Drawing.Imaging.ImageFormat]::Png)
  $screen.Dispose();$g.Dispose();$out.Dispose()
+ }
  [pscustomobject]@{locale=$tag;version='1.1.0';device='Android 36 x86_64 AVD';capture="raw/$tag/$($file.Name)";pixels='1280x800';master="masters/$tag/$($file.Name)";masterPixels='1920x1200';review='NOT TESTED'}
  }
  $layout.Dispose()

@@ -204,8 +204,11 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
         val x = size.width * pos / e.duration
         drawLine(Color(0xffdd5737), Offset(x, 0f), Offset(x, size.height), 4f)
     }
-    Slider(pos.toFloat(), { seek(it.toInt()) }, valueRange = 0f..e.duration.toFloat())
-    Stat(m.clock(pos.toLong()), m.clock(e.duration))
+    // Keep playback time moving in the same direction as the waveform.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Slider(pos.toFloat(), { seek(it.toInt()) }, valueRange = 0f..e.duration.toFloat())
+        Stat(m.clock(pos.toLong()), m.clock(e.duration))
+    }
     Actions {
         Act(if (playing) "Pause" else "Play", true) {
             if (playing) {

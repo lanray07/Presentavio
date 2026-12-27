@@ -19,3 +19,7 @@ adb shell am start -W -n com.presentavio.studio/com.presentavio.MainActivity > d
 Start-Sleep -Seconds 3
 adb shell dumpsys meminfo com.presentavio.studio > deliverables/android/memory.log
 adb shell dumpsys gfxinfo com.presentavio.studio > deliverables/android/rendering.log
+
+if(!(Select-String -SimpleMatch 'OK (8 tests)' deliverables/android/final-device.log)){
+ throw 'Missing instrumentation results or failed test. See deliverables/android/final-device.log'
+}

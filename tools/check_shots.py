@@ -16,10 +16,12 @@ for row,tag in enumerate(tags):
   if not path.exists():redo.append(item);continue
   im=Image.open(path).convert('RGB')
   assert im.size==(1280,800)
+  # Reject a known Android System UI dialog, even over a mostly light page.
+  if sum(n for n,color in (im.crop((380,320,900,490)).getcolors(90000) or []) if color==(238,237,244))>55000:redo.append(item)
   h=sha256(im.crop((0,24,1280,744)).tobytes()).hexdigest()
   if h in hashes and hashes[h].split('_')[-1]!=str(i):redo.append(item)
   hashes[h]=item
-  c=Counter(im.resize((128,80)).getdata())
+  c=Counter({color:n for n,color in im.resize((128,80)).getcolors(10240)})
   navy=c[(21,44,62)]
   if (i==5 and navy<2500) or (i==1 and navy<150) or (i not in [1,5] and navy>300) or len(c)<75:redo.append(item)
   contact.paste(im.resize((196,122)),((i-1)*196,row*122))
