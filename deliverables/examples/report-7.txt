@@ -1,0 +1,46 @@
+Presentavio    Practice progress
+    27 Dec 2026 17:55
+
+Summary    
+Count    2
+Total time    00:34
+
+1   Job interview    en-GB    27 Dec 2026 17:55
+Duration    00:17
+Target    00:20
+Difference in seconds    -3
+Estimated active time    00:10
+Words    34
+Transcript    Manual transcript
+Words per minute    119.9
+Active words per minute    192.5
+Target words per minute    125
+Possible fillers    1
+Fillers per minute    3.5
+Estimated silence    00:06
+Pauses    3
+Long pauses    0
+
+2   Job interview    en-GB    27 Dec 2026 17:55
+Duration    00:17
+Target    00:20
+Difference in seconds    -3
+Estimated active time    00:10
+Words    33
+Transcript    Manual transcript
+Words per minute    116.3
+Active words per minute    186.8
+Target words per minute    125
+Possible fillers    0
+Fillers per minute    0
+Estimated silence    00:06
+Pauses    3
+Long pauses    0
+
+Measurements    
+Words divided by total minutes.    
+Active pace excludes low-level audio.    
+Pauses are quiet gaps between louder sounds.    
+Possible fillers are dictionary matches. Review them in context.    
+Estimates use sound level and the text you provide. Background noise can affect results.    
+Coverage is an estimate.    

@@ -1,13 +1,13 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "artifacts": {
     "Presentavio-debug.apk": {
-      "bytes": 93680313,
-      "sha256": "7900decfbb001f8b4692334a2ea9324c72299f641876510b3103cd57b3fce48e"
+      "bytes": 94015583,
+      "sha256": "6602fbbdfa27fda49f1d5d2d2cc2827450782e8ca28dd80f6996dcf8ccba3e98"
     },
     "Presentavio-release-unsigned.apk": {
-      "bytes": 90503058,
-      "sha256": "9b3a72eecbd8cf2e65ea19a9f4b121ec0262f5ff74c415fa166c456f0c2f473e"
+      "bytes": 90672990,
+      "sha256": "0ba9b3c65bd122c5289cfdbb6b4d2eb01daed325107783c5c4e2985fa35574a5"
     }
   },
   "unitTests": {
@@ -47,10 +47,23 @@
       "correction",
       "textImport",
       "signedVariance"
+    ],
+    "com.presentavio.StudioEngineTest": [
+      "tenStructures",
+      "uncertainty",
+      "profiles",
+      "hostilePrompt",
+      "csvInjection",
+      "dates",
+      "coverageSignals",
+      "clockAndSchedule",
+      "customQuestion",
+      "reorder",
+      "summariesUseOnlyInput"
     ]
   },
   "device": "Android API 36 x86_64 tablet emulator, airplane mode, muted",
-  "instrumentationSeconds": 72.325,
+  "instrumentationSeconds": 126.767,
   "sample": "One synthetic English SAPI prompt. No human speech benchmark.",
   "coldInstallEarlierBuild": {
     "installMs": 10043.0,
@@ -86,15 +99,15 @@
   },
   "finalRun": {
     "installMs": 0.0,
-    "decodeMs": 7191.0,
+    "decodeMs": 8742.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 108442.0,
-    "afterKB": 215334.0,
+    "beforeKB": 120609.0,
+    "afterKB": 226605.0,
     "scriptOffsets": [
       13,
       16,

@@ -1,6 +1,6 @@
 # Verification scope
 
-See [release results](RELEASE_1.1.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
+See [release results](RELEASE_READINESS.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
@@ -31,9 +31,9 @@ See [release results](RELEASE_1.1.md) for the tested build. PASS in this matrix 
 | 25 Following | PASS | Synthetic replay reached last token |
 | 26 Uncertain following | PASS | Repeated, unrelated and low-confidence phrases rejected |
 | 27 Shared microphone | NOT TESTED | Verify live response to speech on physical Fire while recording |
-| 28 Presentation timing | PASS | Target arithmetic only. Background and process-death tests outstanding |
-| 29 Modes | PASS | Ten mode screens and 100 distinct English exercises |
-| 30 Audience | NOT TESTED | Mode question rendering covered. Full answer and follow-up journey outstanding |
+| 28 Presentation timing | PASS | Target arithmetic and section scheduling. Background and process-death tests outstanding |
+| 29 Modes | PASS | Ten structures, 100 exercises and interview planner edits |
+| 30 Audience | PASS | Three typed turns, extractive follow-up, summary, history and muted recording with manual transcript |
 | 31 Feedback | PASS | Extractive fixture preserves numbers and handles empty input |
 | 32 Prohibited inference | NOT TESTED | Review all localized advice with human reviewers |
 | 33 Relative change | PASS | Compatible fixture |
@@ -45,17 +45,17 @@ See [release results](RELEASE_1.1.md) for the tested build. PASS in this matrix 
 | 39 Cancel purchase | BLOCKED | Amazon App Tester missing |
 | 40 Restore | BLOCKED | Ledger tested in isolation. Store restore requires Amazon |
 | 41 Privacy | NOT TESTED | Package inspection passed. Independent privacy assessment outstanding |
-| 42 Encrypted restore | PASS | Android script, audio, incorrect password and integrity checks |
+| 42 Encrypted restore | PASS | Android script, audio, session and answer links, templates and incorrect password |
 | 43 Voice commands | BLOCKED | Compatible system speech service needed |
 | 44 Model integrity | PASS | Bad hash rejected and pinned archives loaded in emulator |
 | 45 Low storage | NOT TESTED | Exercise filesystem exhaustion and recovery |
 | 46 Large script | NOT TESTED | Functional scroll checked. Sustained frame and memory profile outstanding |
-| 47 Report privacy | PASS | Transcript omitted in synthetic PDF |
-| 48 Prompt injection | NOT TESTED | No external LLM. Test malicious imported text against local output paths |
+| 47 Report privacy | PASS | Private markers absent from 30 generated examples |
+| 48 Prompt injection | NOT TESTED | Hostile question and formula fixtures passed. Review imported text across all output paths |
 
 ## Product scope still open
 
-Mode-specific structured forms and timers, presentation outline editing, deeper audience answer history, multi-session report templates, continuous replay loops and full paid workflows remain incomplete. Device services determine system dictation, voice command and spoken prompt availability. Manual review is required for all storefront copy, screenshot claims, terminology, regional variants, plurals, RTL, text scaling and notification behavior. Validate the 20-minute recognition cap, long recordings, large Room histories, migration with existing rehearsal data, backup interruptions, screen-reader navigation, hardware interruptions and power use before launch.
+Long-session recovery, all ten complete rehearsal journeys and full paid workflows require further testing. Device services determine system dictation, voice command and spoken prompt availability. Manual review is required for all storefront copy, screenshot claims, terminology, regional variants, plurals, RTL, text scaling and notification behavior. Validate the 20-minute recognition cap, long recordings, large Room histories, migration with existing rehearsal data, backup interruptions, screen-reader navigation, hardware interruptions and power use before launch.
 
 ### Measurement plan
 

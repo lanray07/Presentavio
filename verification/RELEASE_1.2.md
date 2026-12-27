@@ -1,0 +1,80 @@
+# Presentavio 1.2.0 · release review
+
+**BLOCKED** for submission. This is an engineering build of com.presentavio.studio, version code 3, minimum API 26 and target 36. No verified Fire tablet configuration, store transaction, approved production signature or human speech benchmark. No backend, ads, remote inference or connected inference fees.
+
+## Speech and storage
+
+[Alpha Cephei](https://alphacephei.com/vosk/models) lists the nine selected models under Apache 2.0. Exact compressed sizes, installed bytes, names and SHA-256 values are in [the manifest](../app/src/main/assets/speech-packs.json). The application packages US English 0.15 (41,205,931 bytes compressed, 70,898,967 extracted) for all three English locales. This does not establish accent parity. The offline engine uses [Vosk Android](https://github.com/alphacep/vosk-api) 0.3.75 and [JNA](https://github.com/java-native-access/jna) 5.18.1. Apache 2.0 text ships in assets. Review native dependencies, notices and rights before distribution.
+
+Spanish, French, German, Italian, Polish, Dutch, Hindi and Japanese are optional. The browser downloads a model on request. Import ZIP opens the system picker. The app bounds byte counts, verifies the exact archive digest, checks paths, stages extraction in private storage and provides removal. No background download. Portuguese, Swedish, Arabic, Turkish and Indonesian use typed transcripts. English extracts at first use. Install before rehearsal to reduce cold-start delay.
+
+In review, offline transcription accepts internal mono 16 kHz PCM WAV up to 20 minutes. The recorder independently supports longer rehearsals. Check mistakes and omitted hesitations before relying on estimates. Timed words permit seeking on the original. Edits retain original evidence and hide timing. A Room schema migration adds timing, and the backup includes it. System voice commands are independent of Vosk and may use the system provider's network.
+
+Voice following uses the recording stream. Select a script, enable Follow while recording and press Record. It uses stable partial phrases and confidence-filtered final phrases, rejects ambiguous local matches and limits forward jumps. Manual scroll repositions the matcher. The reader waits for a ready decoder before starting capture. Weak matches or queue overflow can stall following. Timed prompting and manual scroll remain available. Thresholds need evaluation on real readers.
+
+## Store and release gates
+
+The Amazon product is a one-time ENTITLED item named `presentavio_premium_lifetime`. Display price comes from the SDK. No simulated purchase grants access. Refreshes run on resume. Full restore reconciles account, marketplace, paginated grants and cancellations. The app records fulfilled IDs and retries on later reconciliation. The local cache can be stale offline. There is no receipt verification backend. Review the [Amazon instructions](../deliverables/AMAZON.md) and provide the app-specific public key locally. Never put Amazon shared secrets or private signing material in this repository.
+
+Use `sh tools/ci.sh` on a provisioned Linux runner with JDK 17, SDK 36 and Python 3.11+. The Android instrumentation fixture is generated separately on Windows. Test Amazon App Tester and Live App Testing, account switches, refunds, interrupted fulfilment, reinstall and price localization. Test signed builds on Fire hardware, including low memory, long recordings, interruptions, offline start, accessibility, RTL and thermal load. Validate language-by-language speech accuracy and editorial quality. Clear branding, support contact, privacy URL and rights. Obtain signing authorization. Re-run QA on the exact signed artifact. No submission authorized.
+
+## Build and verification record
+
+The [machine-readable results](results.json) contain APK hashes, exact unit cases, timing and stream offsets. The [48-case review](ACCEPTANCE.md) separates fixture coverage from outstanding device tests. [Amazon validation](AMAZON_TESTS.md) includes the sandbox catalog and expected outcomes.
+
+| # | Item | Status | Scope and evidence |
+|---|---|---|---|
+| 1 | Overview | PASS | Native offline rehearsal studio, speech model manager, recording, playback and script reader |
+| 2 | Project | PASS | Repository root, app/src and app/schemas. Local project D:/App Projects/Presentavio |
+| 3 | Debug APK | PASS | Local deliverables/android/Presentavio-debug.apk, 94,015,583 bytes, debug signature verified |
+| 4 | Release APK | PASS | Local deliverables/android/Presentavio-release-unsigned.apk, 90,672,990 bytes. Production signing BLOCKED |
+| 5 | Build | PASS | JDK 17, SDK 36, Gradle 8.13. After python tools/bootstrap.py run ./gradlew --offline :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:assembleRelease with primed caches. Final build took 4m 53s. The seek synchronization update rebuilt the test APK only |
+| 6 | Automated tests | PASS | 42 unit and 13 Android tests. Eight separate model import smoke tests on the earlier 1.1 build |
+| 7 | Physical Fire | BLOCKED | Zero Fire configurations verified. Only a muted 1280 × 800 API 36 x86_64 Android emulator |
+| 8 | Recording | PASS | Permission-granted recording, manual pause and resume, duration and WAV length. Real microphone fidelity NOT TESTED |
+| 9 | Playback | PASS | Synthetic WAV position, seeking and pause |
+| 10 | Recognition | PASS | Airplane-mode transcription, original text, word timings, backup serialization, unsupported-language result |
+| 11 | Provenance | PASS | Pinned public Vosk models and Maven runtime inputs in tools/bootstrap.py and speech-packs.json |
+| 12 | Licensing | BLOCKED | Upstream model terms checked. Commercial distribution and transitive notices review outstanding |
+| 13 | Languages | PASS | English on a synthetic fixture. Eight other models opened and accepted silence. Their transcription accuracy is NOT TESTED |
+| 14 | ASR performance | PASS | Final run decoded 17.027 s of synthetic English in 8.742 s. Earlier extraction took 10.043 s. Isolated emulator measurement |
+| 15 | Filler detection | PASS | Manual dictionary fixtures. ASR rendered “Um” as “I'm”. Automated recall on real recordings NOT TESTED |
+| 16 | Pause detection | PASS | Labelled frame tests only. Energy is affected by background noise |
+| 17 | Pace | PASS | Total and active duration, missing and zero cases. Minute buckets require original timed text |
+| 18 | Correction | PASS | Unit preservation and recalculation. Corrected text hides original word links |
+| 19 | Teleprompter | PASS | Automatic scroll, pause, saved position, options and mirror action. Rotation and pixel-level mirror NOT TESTED |
+| 20 | Following | PASS | English replay produced 17 forward offsets ending at word 34. Reader scroll and decoder startup tested separately. Human following NOT TESTED |
+| 21 | Modes | PASS | Ten mode configurations, structural and timing fixtures, interview outline reorder, add section, send to reader, and goal validation. Full rehearsals in every mode NOT TESTED |
+| 22 | Exercises | PASS | 100 distinct English prompts selected by the test, no pedagogical validation |
+| 23 | Audience | PASS | Three typed turns, response-based follow-up, history, summary and recorded answer with manual text on a muted emulator. Rule-based prompts and suggestions. Human relevance NOT TESTED |
+| 24 | Progress | PASS | Compatible and incompatible comparisons, date validation, numeric report samples and practice objectives. Longitudinal real histories NOT TESTED |
+| 25 | Backup | PASS | Encrypted round trip including session links and templates, incorrect password and audio. SQLite migrations from 1 and 2 with fixture rows. Large interrupted restore NOT TESTED |
+| 26 | System voice | BLOCKED | Manual fallback exercised. No compatible system voice engine verified for a production device |
+| 27 | Localization | PASS | 693 nonempty effective entries in each of 19 locales, including fallback. Machine translations need native review |
+| 28 | Language analytics | NOT TESTED | Unicode and dictionary fixtures only. Verify segmentation, filler handling and bias by locale before claims |
+| 29 | Screenshots | PASS | Eight 1280 × 800 captures and eight 1920 × 1200 compositions per locale. Fire recapture and editorial approval outstanding |
+| 30 | Amazon | BLOCKED | Receipt ledger and unavailable-store fallback tested. No live or sandbox transaction or signed SKU setup |
+| 31 | AI | PASS | Vosk offline acoustic recognition. Coaching and audience logic use local rules. No generative service |
+| 32 | Connected costs | PASS | No remote inference configured, zero per-minute API charge. Distribution and QA costs excluded |
+| 33 | Privacy | PASS | No INTERNET permission, no QA audio in APKs, private models, explicit exports. System services can go online. Independent review NOT TESTED |
+| 34 | Performance | FAIL | ASR PSS 120,609 KB before and 226,605 KB after, not peak. 64-bit ELF and ZIP alignment passed. Both 32-bit Vosk libraries fail the 16 KB ELF check |
+| 35 | Remaining gates | BLOCKED | Physical Fire, signed candidate, Amazon setup and tests, rights, editorial, workflow and accuracy gaps |
+| 36 | Submission | BLOCKED | Do not submit this build |
+
+### Interpretation
+
+The single synthetic English prompt had 34 reference tokens and 2 errors (5.88% word error on one input). This does not establish accuracy for people, rooms or other languages. The optional import tests preceded the recording startup change and the added installed-model file check. Repeat them on the signed candidate.
+
+UI locales are en-GB, en-US, en-AU, es-ES, es-419, fr-FR, fr-CA, de-DE, it-IT, pt-BR, pt-PT, nl-NL, pl-PL, sv-SE, ja-JP, hi-IN, ar, tr-TR and id-ID. APKs and composed assets are local build outputs. Git contains the generation tools, source assets and metadata.
+
+## Studio and exports
+
+The [example set](../deliverables/examples/README.md) covers ten report types in Android PDF, CSV and plain text. [File checks](report-checks.json) validate all 30 outputs against synthetic fixtures, including omitted private markers, PDF page numbers and text bounds, table structure and formula prefixes. The app asks for confirmation before writing selected content. The tests call the report writers directly. Premium entitlement, real share targets, system picker cancellation, multilingual printing and large exports require separate checks. CSV formula protection and hostile question input have local fixtures.
+
+Local templates cover job interviews, business, speeches, academic presentations, sales, weddings, content creation, impromptu speaking, podcasts and custom practice. The planner supports up to 24 sections. Audience runs allow 1–10 turns, 12 profiles and three difficulty settings. The response prompts use local word overlap, structure and timing rules. They cannot assess truth, personality or suitability for employment. Coverage checks up to 80 lines. A lexical match can miss a paraphrase or overcount a repetition. Review any suggested match. Save drafts before leaving the app.
+
+## Reliability observations
+
+The debug launch sample took 2,506 ms. Post-launch PSS was 75,609 KB. Android classified 3 of 3 startup frames as janky. This is too small a sample to characterize sustained performance. Android timed out two launch attempts on the loaded emulator during intermediate development. Confirm cold starts on constrained Fire hardware before release. The first full run failed one playback timing assertion. The replacement test waits for seek completion on a paused player and checks the requested position within 200 ms. The full rerun passed. The 32-bit Vosk libraries require 4 KB-compatible devices or a newly aligned build.
+
+Outstanding local QA includes background recovery, long recordings and scripts, large restores, scrolling speed and loop timing under load, complete tier-boundary and permission journeys, and accessibility checks. Re-run the [acceptance matrix](ACCEPTANCE.md) against the signed candidate. No end-to-end production readiness claim.
