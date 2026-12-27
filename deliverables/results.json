@@ -1,0 +1,130 @@
+{
+  "version": "1.1.0",
+  "artifacts": {
+    "Presentavio-debug.apk": {
+      "bytes": 93680313,
+      "sha256": "7900decfbb001f8b4692334a2ea9324c72299f641876510b3103cd57b3fce48e"
+    },
+    "Presentavio-release-unsigned.apk": {
+      "bytes": 90503058,
+      "sha256": "9b3a72eecbd8cf2e65ea19a9f4b121ec0262f5ff74c415fa166c456f0c2f473e"
+    }
+  },
+  "unitTests": {
+    "com.presentavio.BillingTest": [
+      "rejectWrongItem",
+      "repurchase",
+      "otherAccount",
+      "duplicatePurchases",
+      "cancellationWinsAcrossPages"
+    ],
+    "com.presentavio.AlignmentTest": [
+      "repeatedPhrase",
+      "boundedMatching",
+      "stablePartial",
+      "skipAndRecover",
+      "badModel"
+    ],
+    "com.presentavio.EngineTest": [
+      "invalidImport",
+      "boundaries",
+      "locale",
+      "overlap",
+      "signal",
+      "target",
+      "fillers",
+      "comparison",
+      "shortGap",
+      "gcm",
+      "gaps",
+      "pace",
+      "zero",
+      "privateReport",
+      "recoverFile",
+      "followUps",
+      "missing",
+      "repeats",
+      "correction",
+      "textImport",
+      "signedVariance"
+    ]
+  },
+  "device": "Android API 36 x86_64 tablet emulator, airplane mode, muted",
+  "instrumentationSeconds": 72.325,
+  "sample": "One synthetic English SAPI prompt. No human speech benchmark.",
+  "coldInstallEarlierBuild": {
+    "installMs": 10043.0,
+    "decodeMs": 16787.0,
+    "durationMs": 17027.0,
+    "reference": 34.0,
+    "errors": 2.0,
+    "WER": 0.058823529411764705,
+    "words": 34.0,
+    "marks": 34.0,
+    "beforeKB": 107822.0,
+    "afterKB": 209410.0,
+    "scriptOffsets": [
+      13,
+      16,
+      21,
+      25,
+      31,
+      35,
+      45,
+      69,
+      73,
+      79,
+      116,
+      121,
+      138,
+      153,
+      157,
+      165,
+      168
+    ],
+    "lastWord": 34
+  },
+  "finalRun": {
+    "installMs": 0.0,
+    "decodeMs": 7191.0,
+    "durationMs": 17027.0,
+    "reference": 34.0,
+    "errors": 2.0,
+    "WER": 0.058823529411764705,
+    "words": 34.0,
+    "marks": 34.0,
+    "beforeKB": 108442.0,
+    "afterKB": 215334.0,
+    "scriptOffsets": [
+      13,
+      16,
+      21,
+      25,
+      31,
+      35,
+      45,
+      69,
+      73,
+      79,
+      116,
+      121,
+      138,
+      153,
+      157,
+      165,
+      168
+    ],
+    "lastWord": 34
+  },
+  "optionalModelImportSecondsEarlierBuild": {
+    "es": 16.471,
+    "fr": 11.849,
+    "de": 12.708,
+    "it": 6.524,
+    "pl": 7.825,
+    "nl": 7.867,
+    "hi": 10.873,
+    "ja": 13.594
+  },
+  "optionalTest": "Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim."
+}
