@@ -50,6 +50,21 @@ def speech(p):
  return values
 data=dict(largeFontSeconds=result(root/'font-scale.log',2),version='1.2.2',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',17),sample='One synthetic English SAPI prompt. No human speech benchmark.',finalRun=speech(check/'asr-final.log'),optionalModelImportSeconds=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
 data['devicePageBytes']=int(text(root/'page-size.log').strip())
+assert data['devicePageBytes'] == 16384
+assert 'runtimePageBytes=16384' in text(check/'asr-final.log')
+data['enduranceSeconds']=result(root/'endurance.log',1)
+data['endurance']={k:int(x) for k,x in re.findall(r'(durationMs|wallMs|checkpoints|bytes)=(\d+)',text(root/'endurance.log'))}
+assert data['endurance']['durationMs'] >= 120000
+assert data['endurance']['checkpoints'] >= 7
+assert data['endurance']['wallMs'] > 0
+assert 'PASS frames=360000 bytes=230400044' in text(root/'writer-stress.log')
+data['acceleratedWriter'] = dict(frames=360000, bytes=230400044, check='JDK 17 full PCM readback, debug app writer, synthetic sequence')
+arm = root/'translated-arm.log'
+data['arm64TranslationSmoke'] = ('PASS' if 'OK (1 test)' in text(arm) else 'FAIL') if arm.exists() else 'NOT TESTED'
+if data['arm64TranslationSmoke']=='PASS':
+ assert 'runtimePageBytes=16384' in text(root/'translated-asr.log')
+ data['arm64TranslatedRun']=speech(root/'translated-asr.log')
+assert data['endurance']['bytes'] == 44 + 32*data['endurance']['durationMs']
 data['twoHourFixtureRecoveryMs']=int(re.findall(r'twoHourRecoveryMs=(\d+)',text(root/'recovery.log'))[-1])
 data['nativeChecks']={'default':'16 KiB, arm64-v8a and x86_64','legacy32':'4 KiB only, armeabi-v7a and x86'}
 assert len(apks)==3

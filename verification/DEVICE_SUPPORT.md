@@ -1,13 +1,13 @@
 # Device compatibility and release checks
 
-Presentavio 1.2.1 uses two separate APK builds. Both require Android API 26 or later. Receipt and signing setup are identical. The publisher must verify the actual ABIs and page size on each intended Fire model before assigning a build. A 64-bit processor can run a 32-bit operating system.
+Presentavio 1.2.2 uses two separate APK builds. Both require Android API 26 or later. Receipt and signing setup are identical. The publisher must verify the actual ABIs and page size on each intended Fire model before assigning a build. A 64-bit processor can run a 32-bit operating system.
 
 | Build | Version code | Android ABIs | Native page alignment target |
 |---|---:|---|---|
-| Default | 5 | arm64-v8a, x86_64 | 16 KiB |
-| Compatibility | 4 | armeabi-v7a, x86 | 4 KiB only |
+| Default | 7 | arm64-v8a, x86_64 | 16 KiB |
+| Compatibility | 6 | armeabi-v7a, x86 | 4 KiB only |
 
-The default build excludes the two upstream Vosk 32-bit objects with 4096-byte load alignment. They remain unmodified in the compatibility build. Nothing rewrites the ELF header, disables a failed check or assumes that ZIP padding can fix load segments. Use the compatibility build only for older 4 KiB devices supporting a listed 32-bit ABI. On devices supporting both APKs the newer version code belongs to the 64-bit build. Both builds upgrade from version 3 when signed with the same authorized key. Do not use the compatibility APK to downgrade version 5.
+The default build excludes the two upstream Vosk 32-bit objects with 4096-byte load alignment. They remain unmodified in the compatibility build. Nothing rewrites the ELF header, disables a failed check or assumes that ZIP padding can fix load segments. Use the compatibility build only for older 4 KiB devices supporting a listed 32-bit ABI. On devices supporting both APKs the newer version code belongs to the 64-bit build. Both builds upgrade from version 3 when signed with the same authorized key. Do not use the compatibility APK to downgrade version 7.
 
 ## Reproduce
 
@@ -22,6 +22,22 @@ python tools/native_check.py --legacy32 app/build/legacy32/outputs/apk/release/a
 ```
 
 On Windows, run `./tools/package12.ps1` to copy the three APKs and verify ELF headers, APK alignment, the manifest, packaged inputs and the debug signature. The default native checker requires both 64-bit ABIs and rejects unexpected native code. The compatibility flag requires the two 32-bit ABIs instead. Each check verifies the machine type, bounds, power-of-two alignment and congruence of file offsets and virtual addresses for each PT_LOAD segment. Verify ZIP alignment separately with Android Build Tools 36.0.0 using `zipalign -c -P 16 4 candidate.apk` for the default APK and `-P 4` for the compatibility artifact.
+
+## Emulator validation
+
+For a 16 KiB test, use the Android SDK Manager image `system-images;android-36;google_apis_ps16k;x86_64`. Our emulator uses the Google APIs revision 7 system image, API 36, 1280 × 800 at 160 dpi, software graphics and muted audio. The archive checksum from the SDK repository was dd783282e84bf475a02eba6777c79fc5695e1583 (SHA-1). Store SDK images outside source control.
+
+Create a disposable tablet AVD. The Windows scripts expect PowerShell 7 and `env.ps1` points to the local SDK and project AVD directory. Start the emulator without audio or snapshots on port 5592, wait for `sys.boot_completed` to equal 1, and confirm `adb -s emulator-5592 shell getconf PAGE_SIZE` returns 16384. Build the generated speech fixture and APKs per README.
+
+Run `./tools/verify16.ps1 -Serial emulator-5592 -Seconds 120` with the optional speech packs already staged. This suite requires an empty library and changes test device permissions and airplane mode. It checks the page size again using sysconf inside the speech test, verifies reporting and runs real-time muted capture. Use `./tools/translated-arm.ps1` only on a disposable emulator with ARM64 translation. It reinstalls the debug and test APKs for that architecture and restores x86_64 afterwards. Translation cannot establish physical ARM64 support.
+
+Use `./tools/startup.ps1 -Tag original` and `./tools/startup.ps1 -Tag updated` on the same 4 KiB AVD before and after upgrading from 1.2.1. Give each version one prior launch. Run `python tools/startup_results.py` for a comparison. Keep the emulator idle and do not touch the controls during sampling.
+
+## Recording stress checks
+
+After assembling debug with JDK 17, run `./tools/writer-stress.ps1` from the project root on Windows. Keep 250 MB free on the project drive. This starts a small JVM using the compiled app classes. It writes a unique sequence number into each 20 ms frame, waits for disk progress every 100 frames, then verifies the final WAV header, length and all PCM bytes. It removes the temporary audio on exit. This checks the two-hour frame limit at accelerated speed. It excludes AudioRecord, UI, battery and timing behavior.
+
+For real-time testing on a muted disposable emulator with no saved sessions, run `./tools/endurance.ps1 -Serial emulator-5592 -Seconds 7200`. It grants microphone access for the test and restores the previous grant on exit. The test deletes its own take. Use the shorter 120 second run for routine regression checks.
 
 ## Device validation
 
