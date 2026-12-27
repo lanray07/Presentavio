@@ -29,7 +29,7 @@ The [machine-readable results](results.json) contain APK hashes, exact unit case
 | 3 | Debug APK | PASS | Local deliverables/android/Presentavio-debug.apk, 94,015,583 bytes, debug signature verified |
 | 4 | Release APK | PASS | Local deliverables/android/Presentavio-release-unsigned.apk, 90,672,990 bytes. Production signing BLOCKED |
 | 5 | Build | PASS | JDK 17, SDK 36, Gradle 8.13. After python tools/bootstrap.py run ./gradlew --offline :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:assembleRelease with primed caches. Final build took 4m 53s. The seek synchronization update rebuilt the test APK only |
-| 6 | Automated tests | PASS | 42 unit and 13 Android tests. Eight separate model import smoke tests on the earlier 1.1 build |
+| 6 | Automated tests | PASS | 42 unit and 13 Android tests. Eight more model import tests on the same debug build |
 | 7 | Physical Fire | BLOCKED | Zero Fire configurations verified. Only a muted 1280 × 800 API 36 x86_64 Android emulator |
 | 8 | Recording | PASS | Permission-granted recording, manual pause and resume, duration and WAV length. Real microphone fidelity NOT TESTED |
 | 9 | Playback | PASS | Synthetic WAV position, seeking and pause |
@@ -50,7 +50,7 @@ The [machine-readable results](results.json) contain APK hashes, exact unit case
 | 24 | Progress | PASS | Compatible and incompatible comparisons, date validation, numeric report samples and practice objectives. Longitudinal real histories NOT TESTED |
 | 25 | Backup | PASS | Encrypted round trip including session links and templates, incorrect password and audio. SQLite migrations from 1 and 2 with fixture rows. Large interrupted restore NOT TESTED |
 | 26 | System voice | BLOCKED | Manual fallback exercised. No compatible system voice engine verified for a production device |
-| 27 | Localization | PASS | 693 nonempty effective entries in each of 19 locales, including fallback. Machine translations need native review |
+| 27 | Localization | PASS | 693 effective entries and 100 distinct exercise strings per locale across 19 locales, including fallback. Machine translations need native review |
 | 28 | Language analytics | NOT TESTED | Unicode and dictionary fixtures only. Verify segmentation, filler handling and bias by locale before claims |
 | 29 | Screenshots | PASS | Eight 1280 × 800 captures and eight 1920 × 1200 compositions per locale. Fire recapture and editorial approval outstanding |
 | 30 | Amazon | BLOCKED | Receipt ledger and unavailable-store fallback tested. No live or sandbox transaction or signed SKU setup |
@@ -63,7 +63,7 @@ The [machine-readable results](results.json) contain APK hashes, exact unit case
 
 ### Interpretation
 
-The single synthetic English prompt had 34 reference tokens and 2 errors (5.88% word error on one input). This does not establish accuracy for people, rooms or other languages. The optional import tests preceded the recording startup change and the added installed-model file check. Repeat them on the signed candidate.
+The single synthetic English prompt had 34 reference tokens and 2 errors (5.88% word error on one input). This does not establish accuracy for people, rooms or other languages. Each optional model rejected an invalid archive and passed verified import, native decoder startup, silence and removal on the debug build. Repeat on the signed candidate with native speech samples.
 
 UI locales are en-GB, en-US, en-AU, es-ES, es-419, fr-FR, fr-CA, de-DE, it-IT, pt-BR, pt-PT, nl-NL, pl-PL, sv-SE, ja-JP, hi-IN, ar, tr-TR and id-ID. APKs and composed assets are local build outputs. Git contains the generation tools, source assets and metadata.
 
@@ -78,3 +78,5 @@ Local templates cover job interviews, business, speeches, academic presentations
 The debug launch sample took 2,506 ms. Post-launch PSS was 75,609 KB. Android classified 3 of 3 startup frames as janky. This is too small a sample to characterize sustained performance. Android timed out two launch attempts on the loaded emulator during intermediate development. Confirm cold starts on constrained Fire hardware before release. The first full run failed one playback timing assertion. The replacement test waits for seek completion on a paused player and checks the requested position within 200 ms. The full rerun passed. The 32-bit Vosk libraries require 4 KB-compatible devices or a newly aligned build.
 
 Outstanding local QA includes background recovery, long recordings and scripts, large restores, scrolling speed and loop timing under load, complete tier-boundary and permission journeys, and accessibility checks. Re-run the [acceptance matrix](ACCEPTANCE.md) against the signed candidate. No end-to-end production readiness claim.
+
+The screenshot fixture initially refused to run because automatic recovery found an orphaned test WAV after the failed playback check. The audio bytes matched the synthetic source. The successful capture run used an empty test profile. All 152 captured images and 152 compositions passed file checks. Locale-by-locale visual approval remains outstanding.

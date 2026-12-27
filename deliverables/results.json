@@ -129,15 +129,15 @@
     ],
     "lastWord": 34
   },
-  "optionalModelImportSecondsEarlierBuild": {
-    "es": 16.471,
-    "fr": 11.849,
-    "de": 12.708,
-    "it": 6.524,
-    "pl": 7.825,
-    "nl": 7.867,
-    "hi": 10.873,
-    "ja": 13.594
+  "optionalModelImportSeconds": {
+    "es": 6.354,
+    "fr": 5.107,
+    "de": 11.689,
+    "it": 8.293,
+    "pl": 6.795,
+    "nl": 5.066,
+    "hi": 4.586,
+    "ja": 6.286
   },
   "optionalTest": "Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim."
 }

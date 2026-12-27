@@ -43,7 +43,7 @@ def speech(p):
  values['scriptOffsets']=json.loads(re.search(r'offsets=(\[.*?\])',follow)[1])
  values['lastWord']=int(follow.split('cursor=')[-1])
  return values
-data=dict(version='1.2.0',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',13),sample='One synthetic English SAPI prompt. No human speech benchmark.',coldInstallEarlierBuild=speech(check/'asr-first.log'),finalRun=speech(check/'asr-final.log'),optionalModelImportSecondsEarlierBuild=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
+data=dict(version='1.2.0',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',13),sample='One synthetic English SAPI prompt. No human speech benchmark.',coldInstallEarlierBuild=speech(check/'asr-first.log'),finalRun=speech(check/'asr-final.log'),optionalModelImportSeconds=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
 (qa/'results.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
 print('Verified',len(apks),'APKs and',len(imports),'optional packs')
 

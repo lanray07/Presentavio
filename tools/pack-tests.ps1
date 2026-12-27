@@ -12,6 +12,9 @@ foreach($code in 'es','fr','de','it','pl','nl','hi','ja'){
  if($LASTEXITCODE){throw "Failed to stage $code"}
  adb shell am instrument -w -e pack $code -e class com.presentavio.PackTest $runner *> ".work/pack-$code.log"
  Get-Content ".work/pack-$code.log" -First 8
+ $proof=adb logcat -d -s PresentavioASR:I | Select-String "Opened and decoded silence with vosk-model-small-$code-" | Select-Object -Last 1
+ if(!$proof){throw "Missing native decoder evidence for $code"}
+ if($code -eq "es"){$proof.Line | Set-Content .work/pack-loads.log}else{$proof.Line | Add-Content .work/pack-loads.log}
 }
 adb shell rm -f /data/local/tmp/pv-model.zip
 foreach($code in 'es','fr','de','it','pl','nl','hi','ja'){
