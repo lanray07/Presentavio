@@ -30,6 +30,7 @@ class Model(val app: Application) : AndroidViewModel(app) {
     val speech = OfflineSpeech(app)
     var packRevision by mutableIntStateOf(0)
     var match by mutableIntStateOf(-1)
+    var preparingReader by mutableStateOf(false)
     var alignment by mutableStateOf<ScriptAlignment?>(null)
     var recognition by mutableStateOf<Job?>(null)
 
@@ -247,11 +248,16 @@ class Model(val app: Application) : AndroidViewModel(app) {
                     }
                 },
             )
+        val ready = CompletableDeferred<Boolean>()
+        preparingReader = follow
+        if (follow) running = false
         val listener =
             if (frames != null && aligner != null)
                 viewModelScope.launch {
                     try {
-                        speech.follow(speech.pack(e.lang)!!, frames) { hypothesis, confidence ->
+                        speech.follow(speech.pack(e.lang)!!, frames, { ready.complete(true) }) {
+                            hypothesis,
+                            confidence ->
                             if (!c.paused && !c.stop && alignment === aligner)
                                 aligner.advance(hypothesis, confidence)?.let { match = it }
                         }
@@ -262,6 +268,7 @@ class Model(val app: Application) : AndroidViewModel(app) {
                     } catch (e: LinkageError) {
                         message = "Automatic transcription is unavailable."
                     } finally {
+                        ready.complete(false)
                         if (alignment === aligner) alignment = null
                         packRevision++
                     }
@@ -270,6 +277,11 @@ class Model(val app: Application) : AndroidViewModel(app) {
         capture = c
         viewModelScope.launch {
             try {
+                if (follow) {
+                    while (!ready.isCompleted && !c.stop) delay(50)
+                    if (c.stop || !ready.await()) return@launch
+                    preparingReader = false
+                }
                 val result = withContext(Dispatchers.IO) { c.run(e) }
                 if (!c.discard) {
                     dao.save(result)
@@ -287,6 +299,7 @@ class Model(val app: Application) : AndroidViewModel(app) {
                     message = "Microphone unavailable. Check permission and try again."
                 }
             } finally {
+                preparingReader = false
                 frames?.cancel()
                 listener?.cancel()
                 alignment = null

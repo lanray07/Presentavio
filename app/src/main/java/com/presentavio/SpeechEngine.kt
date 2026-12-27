@@ -67,7 +67,8 @@ class OfflineSpeech(val ctx: Context) : Transcriber {
 
     fun dir(p: Pack) = File(root, p.id)
 
-    fun installed(p: Pack) = File(dir(p), ".verified").isFile
+    fun installed(p: Pack) =
+        File(dir(p), ".verified").isFile && File(dir(p), "am/final.mdl").length() > 0
 
     suspend fun remove(p: Pack) =
         withContext(Dispatchers.IO) { lock.withLock { check(dir(p).deleteRecursively()) } }
@@ -77,6 +78,7 @@ class OfflineSpeech(val ctx: Context) : Transcriber {
             lock.withLock {
                 if (installed(p)) return@withLock
                 root.mkdirs()
+                if (dir(p).exists()) check(dir(p).deleteRecursively())
                 check(root.usableSpace > p.installed + p.bytes + 16000000)
                 val zip = File(root, "incoming.zip")
                 val temp = File(root, "extracting")
@@ -194,9 +196,11 @@ class OfflineSpeech(val ctx: Context) : Transcriber {
     suspend fun follow(
         p: Pack,
         frames: ReceiveChannel<ShortArray>,
+        ready: () -> Unit = {},
         onMatch: (String, Float?) -> Unit,
     ) {
         decode(p) { r ->
+            ready()
             var ticks = 0
             var previous = ""
             for (frame in frames) {

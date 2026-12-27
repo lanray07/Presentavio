@@ -46,6 +46,35 @@ class PracticeTest {
     }
 
     @Test
+    fun voiceGuideAndStoreFallback() {
+        val text = (1..50).joinToString("\n") { "On line $it we explain the idea." }
+        val e = Entry(body = text)
+        rule.runOnIdle {
+            m.selected = e
+            m.choose(2)
+            m.open("Teleprompter")
+        }
+        rule.onNodeWithText("Follow while recording").assertExists()
+        rule.runOnIdle { m.alignment = ScriptAlignment(text, "en-US") }
+        rule.waitForIdle()
+        rule.runOnIdle { m.match = text.indexOf("line 17") }
+        rule.waitForIdle()
+        rule.onNodeWithText("Back").performClick()
+        rule.waitForIdle()
+        assertTrue(m.get("pos" + e.id, "0").toInt() > 0)
+        rule.runOnIdle {
+            m.alignment = null
+            m.match = -1
+            m.store.connect(true)
+            assertFalse(m.store.premium)
+            assertEquals("", m.store.price)
+            assertEquals("Store unavailable", m.store.status)
+            m.store.buy()
+            assertFalse(m.store.buying)
+        }
+    }
+
+    @Test
     fun reader() {
         val s = Entry(body = "A long script with some readable words. ".repeat(250))
         rule.runOnIdle {
@@ -66,6 +95,32 @@ class PracticeTest {
         rule.onNodeWithText("Back").performClick()
         rule.waitForIdle()
         assertTrue(m.get("pos" + s.id, "0").toInt() > 0)
+    }
+
+    @Test
+    fun followRecording() {
+        if (InstrumentationRegistry.getArguments().getString("mutedEmulator") != "yes") return
+        require(android.os.Build.MODEL.contains("sdk", true))
+        rule.runOnIdle {
+            m.choose(2)
+            m.selected = Entry(body = "Today I want to tell you about our community garden.")
+            m.put("follow", "1")
+            m.open("Teleprompter")
+        }
+        rule.waitUntil(10000) { m.get("follow") == "1" }
+        rule.onNodeWithText("Record").performClick()
+        rule.waitUntil(30000) { (m.capture?.meter?.value?.first ?: 0) >= 300 }
+        rule.runOnIdle {
+            assertNotNull(m.alignment)
+            assertFalse(m.preparingReader)
+            assertFalse(m.running)
+        }
+        rule.onNodeWithText("Cancel").performClick()
+        rule.waitUntil(10000) { m.capture == null }
+        rule.runOnIdle {
+            assertNull(m.alignment)
+            m.put("follow", "0")
+        }
     }
 
     @Test

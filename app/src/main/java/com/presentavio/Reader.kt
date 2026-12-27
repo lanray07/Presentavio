@@ -1,12 +1,11 @@
 package com.presentavio
 
 import android.os.SystemClock
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.activity.compose.*
 import androidx.activity.result.contract.ActivityResultContracts.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -15,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
@@ -24,6 +24,15 @@ import kotlinx.coroutines.*
 @Composable
 fun Live(m: Model) {
     val cap = m.capture ?: return
+    if (m.preparingReader) {
+        LinearProgressIndicator(Modifier.fillMaxWidth())
+        Label("Preparing model")
+        Act("Cancel") {
+            cap.discard = true
+            cap.stop = true
+        }
+        return
+    }
     val data by cap.meter.collectAsState()
     var paused by remember { mutableStateOf(cap.paused) }
     val remaining = m.seconds * 1000L - data.first
@@ -71,40 +80,51 @@ fun Reader(m: Model) {
     var options by rememberSaveable { mutableStateOf(false) }
     var elapsed by rememberSaveable { mutableLongStateOf(0) }
     val density = LocalDensity.current.density
- var layout by remember { mutableStateOf<androidx.compose.ui.text.TextLayoutResult?>(null) }
- var spacing by rememberSaveable{mutableFloatStateOf(m.get("spacing","1.48").toFloat())}
- var guide by rememberSaveable{mutableFloatStateOf(m.get("guide","0.45").toFloat())}
- var margin by rememberSaveable{mutableFloatStateOf(m.get("margin","28").toFloat())}
- var height by remember{mutableIntStateOf(0)}
- val align=m.alignment
- val dragging by scroll.interactionSource.collectIsDraggedAsState()
- LaunchedEffect(align,dragging,layout){
-   val lines=layout
-   if(align!=null&&lines!=null&&!dragging){
-     val line=lines.getLineForVerticalPosition((scroll.value+height*guide-80*density).coerceAtLeast(0f))
-     align.reposition(if(scroll.value==0) 0 else lines.getLineStart(line))
-   }
- }
- LaunchedEffect(m.match){
-  val lines=layout
-  if(align!=null&&lines!=null&&!dragging&&m.match>=0&&m.match<lines.layoutInput.text.length){
-   val offset=lines.getLineTop(lines.getLineForOffset(m.match))+80*density-height*guide
-   if(offset>scroll.value) {
-     if(m.get("reduce")=="1")scroll.scrollTo(offset.toInt())else scroll.animateScrollTo(offset.toInt())
-   }
-  }
- }
- 
+    var layout by remember { mutableStateOf<androidx.compose.ui.text.TextLayoutResult?>(null) }
+    var spacing by rememberSaveable { mutableFloatStateOf(m.get("spacing", "1.48").toFloat()) }
+    var guide by rememberSaveable { mutableFloatStateOf(m.get("guide", "0.45").toFloat()) }
+    var margin by rememberSaveable { mutableFloatStateOf(m.get("margin", "28").toFloat()) }
+    var height by remember { mutableIntStateOf(0) }
+    val align = m.alignment
+    val dragging by scroll.interactionSource.collectIsDraggedAsState()
+    LaunchedEffect(align, dragging, layout) {
+        val lines = layout
+        if (align != null && lines != null && !dragging) {
+            val line =
+                lines.getLineForVerticalPosition(
+                    (scroll.value + height * guide - 80 * density).coerceAtLeast(0f)
+                )
+            align.reposition(if (scroll.value == 0) 0 else lines.getLineStart(line))
+        }
+    }
+    LaunchedEffect(m.match) {
+        val lines = layout
+        if (
+            align != null &&
+                lines != null &&
+                !dragging &&
+                m.match >= 0 &&
+                m.match < lines.layoutInput.text.length
+        ) {
+            val offset =
+                lines.getLineTop(lines.getLineForOffset(m.match)) + 80 * density - height * guide
+            if (offset > scroll.value) {
+                if (m.get("reduce") == "1") scroll.scrollTo(offset.toInt())
+                else scroll.animateScrollTo(offset.toInt())
+            }
+        }
+    }
+
     val prep = if (m.mode == 7) (m.get("prep").toLongOrNull() ?: 30L) * 1000L else 0L
     val running = m.running
-    LaunchedEffect(running) {
+    LaunchedEffect(running, align) {
         if (running) {
             var last = SystemClock.elapsedRealtime()
             while (isActive) {
                 withFrameNanos {}
                 val now = SystemClock.elapsedRealtime()
                 elapsed += now - last
-                if (elapsed >= prep && e != null && align==null && !scroll.isScrollInProgress)
+                if (elapsed >= prep && e != null && align == null && !scroll.isScrollInProgress)
                     scroll.scrollBy(speed * density * (now - last).coerceAtMost(100) / 1000)
                 last = now
             }
@@ -124,7 +144,7 @@ fun Reader(m: Model) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (m.capture == null) Act("Back") { m.open("Speech studio") }
-            Act(if (running) "Pause" else "Start", true) { m.running = !running }
+            if (align == null) Act(if (running) "Pause" else "Start", true) { m.running = !running }
             Text(
                 m.clock((elapsed - prep).coerceAtLeast(0L)) + " / " + m.clock(m.seconds * 1000L),
                 color =
@@ -133,22 +153,51 @@ fun Reader(m: Model) {
             )
             val scope = rememberCoroutineScope()
             Act("Restart") {
+                align?.reposition(0)
+                m.match = -1
                 elapsed = 0
                 m.running = false
                 scope.launch { scroll.scrollTo(0) }
             }
             if (e != null) Act("Options") { options = !options }
-            if(e!=null && m.capture==null&&m.followReady())Act("Follow while recording",m.get("follow")=="1"){m.put("follow",if(m.get("follow")=="1")"0" else "1")}
- if(align!=null)Label("Follow while recording")
- if (m.capture == null) Act("Record", click = RecordAction.current)
+            if (e != null && m.capture == null && m.followReady())
+                Act("Follow while recording", m.get("follow") == "1") {
+                    m.put("follow", if (m.get("follow") == "1") "0" else "1")
+                }
+            if (align != null) Label("Follow while recording")
+            if (m.capture == null) Act("Record", click = RecordAction.current)
         }
         if (options) {
- Row(Modifier.horizontalScroll(rememberScrollState()),verticalAlignment=Alignment.CenterVertically){
- Text(Tr("Line spacing"));Slider(spacing,{spacing=it},Modifier.width(134.dp),valueRange=1.1f..2.1f,onValueChangeFinished={m.put("spacing",spacing.toString())})
- Text(Tr("Reading guide"));Slider(guide,{guide=it},Modifier.width(134.dp),valueRange=.1f.. .85f,onValueChangeFinished={m.put("guide",guide.toString())})
- Text("↔");Slider(margin,{margin=it},Modifier.width(134.dp),valueRange=8f..80f,onValueChangeFinished={m.put("margin",margin.toString())})
- }
- 
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(Tr("Line spacing"))
+                Slider(
+                    spacing,
+                    { spacing = it },
+                    Modifier.width(134.dp),
+                    valueRange = 1.1f..2.1f,
+                    onValueChangeFinished = { m.put("spacing", spacing.toString()) },
+                )
+                Text(Tr("Reading guide"))
+                Slider(
+                    guide,
+                    { guide = it },
+                    Modifier.width(134.dp),
+                    valueRange = 0.1f..0.85f,
+                    onValueChangeFinished = { m.put("guide", guide.toString()) },
+                )
+                Text("↔")
+                Slider(
+                    margin,
+                    { margin = it },
+                    Modifier.width(134.dp),
+                    valueRange = 8f..80f,
+                    onValueChangeFinished = { m.put("margin", margin.toString()) },
+                )
+            }
+
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(Tr("Speed"))
                 Slider(
@@ -170,11 +219,16 @@ fun Reader(m: Model) {
             }
         }
         Box(
-            Modifier.weight(1f).fillMaxWidth().onSizeChanged{height=it.height}.background(navy, shape).clip(shape),
+            Modifier.weight(1f)
+                .fillMaxWidth()
+                .onSizeChanged { height = it.height }
+                .background(navy, shape)
+                .clip(shape),
             contentAlignment = Alignment.Center,
         ) {
-            if (elapsed < prep) Text(m.clock(prep - elapsed), fontSize = 72.sp, color = gold)
-            else if (e == null)
+            if (elapsed < prep) {
+                Text(m.clock(prep - elapsed), fontSize = 72.sp, color = gold)
+            } else if (e == null)
                 Text(
                     m.clock(elapsed - prep),
                     fontSize = 72.sp,
@@ -188,10 +242,17 @@ fun Reader(m: Model) {
                         .verticalScroll(scroll)
                         .padding(horizontal = margin.dp, vertical = 80.dp),
                     fontSize = font.sp,
-                    lineHeight = (font * spacing).sp,onTextLayout={layout=it},
+                    lineHeight = (font * spacing).sp,
+                    onTextLayout = { layout = it },
                     color = Color.White,
                 )
-                Box(Modifier.align(Alignment.TopCenter).offset(y=(height*guide/density).dp).fillMaxWidth().height(2.dp).background(gold.copy(alpha = .45f)))
+                Box(
+                    Modifier.align(Alignment.TopCenter)
+                        .offset(y = (height * guide / density).dp)
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(gold.copy(alpha = .45f))
+                )
             }
         }
     }

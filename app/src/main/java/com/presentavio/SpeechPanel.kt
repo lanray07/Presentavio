@@ -167,11 +167,21 @@ fun WordTimeline(m: Model, e: Entry, pos: Int, seek: (Int) -> Unit) {
     val chunk = index / 8 * 8
     Label("Original text")
     Actions {
-        words.drop(chunk).take(8).forEach { w ->
+        words.subList(chunk, minOf(chunk + 8, words.size)).forEach { w ->
             Act(w.token, current == w && pos <= w.end) { seek(w.start) }
         }
     }
-    val minutes = words.groupingBy { it.start / 60000 }.eachCount()
+    current.confidence?.let {
+        Text(
+            Tr("Word confidence") +
+                " · " +
+                java.text.NumberFormat.getPercentInstance(
+                        java.util.Locale.forLanguageTag(m.get("ui", "en-GB"))
+                    )
+                    .format(it)
+        )
+    }
+    val minutes = remember(words) { words.groupingBy { it.start / 60000 }.eachCount() }
     if (minutes.size > 1) {
         Label("Words per minute")
         Actions {
