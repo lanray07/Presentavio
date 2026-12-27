@@ -1,6 +1,6 @@
 # Presentavio
 
-Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.1.md) before installing or distributing. This is an engineering build.
+Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.md) before installing or distributing. This is an engineering build.
 
 ## Run locally
 
@@ -10,9 +10,19 @@ Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later.
 4. Choose interface and speaking languages. Create a script under Scripts. Save it before opening the reader if you want to keep it. Start rehearsal opens the studio. Select a script for timed reading or a timer without text. Explicitly press Record and allow the microphone. Finish and save opens review. Use Transcribe offline or type a transcript. Check the decoded text for omissions, especially hesitations. To follow a script, enable Follow while recording in the reader before pressing Record. Use the timed reader if recognition stalls. Save again to keep notes, bookmarks and transcript edits.
 5. Use More for voice commands, reminder, appearance, backup and thresholds. Backup exports all records. Restoring adds copies and does not replace existing records. There is no password recovery.
 
+## Practice workflows
+
+* Choose a practice mode and build an outline. For an interview, enter the role and sketch the situation, task, action and result. Reorder sections and allocate their time before opening the reader. Save work explicitly. Unsaved edits can be lost when Android ends the process.
+* Open Audience, select a profile, difficulty and question count. Add your own question or use the local prompts. Type a response or record a take, review the transcript, then confirm the answer. Check the summary and revisit saved sessions. Follow-ups use words from the response. Treat the feedback as prompts for reflection, never as a hiring prediction.
+* Set a practice objective and compare takes with compatible measurements. Loop an excerpt to check delivery. Review the [report examples](deliverables/examples/README.md) before sharing. The premium report screen supports PDF, CSV and text. Check optional fields and the destination every time.
+
+Planner and PracticeEngine define outlines, timing and goals. Simulation stores linked rounds and confirmed responses. Discovery handles local filtering. Reports builds a shared representation for the three formats. Room migration 2 to 3 adds metadata, session links, turn and confirmation fields. Restore generates fresh group identifiers.
+
+For the complete device run, prepare an empty muted API 36 emulator on port 5590, generate the fixture, build the APKs and run `./tools/qa12.ps1` in PowerShell 7 with adb, Pillow and PyMuPDF available. The harness changes emulator permissions and airplane mode. Run `./tools/package12.ps1` for local packages and native checks. For new translation drafts run tools/studio_terms.py and tools/regions.py with the offline model cache, then tools/update_studio.py after the base catalog refresh. Preserve edited translations.
+
 ## Implementation map
 
-Sources live in app/src/main/java/com/presentavio. MainActivity supplies Material 3, lifecycle handling, system speech, navigation rail and compact navigation. Model holds screen state, Room flows and Preferences DataStore. Data contains the version-two Room schema and pure metrics. Preserve app/schemas and implement explicit migrations before increasing the version. No destructive fallback is configured. Pages holds onboarding, ten mode configurations, scripts, audience and settings. Coach selects text for follow-up questions. Audio captures and repairs WAV. Reader scrolls by frame time or by nearby script matches. SpeechEngine verifies a model ZIP and decodes PCM files or a bounded stream from AudioRecord. Alignment rejects ambiguous or weak matches. SpeechPanel exposes model controls and timestamp navigation. Database migration 1 to 2 adds timing data. Review maps measurements and bookmarks to MediaPlayer. Files contains the text importer, Android PDF/CSV writer, encrypted backup and restore. Store uses the Amazon SDK. Reminder uses an inexact Android alarm. There is no website, hosted database, ad SDK, analytics uploader, network speech API or embedded production credential.
+Sources live in app/src/main/java/com/presentavio. MainActivity supplies Material 3, lifecycle handling, system speech, navigation rail and compact navigation. Model holds screen state, Room flows and Preferences DataStore. Data contains the version-three Room schema and pure metrics. Preserve app/schemas and implement explicit migrations before increasing the version. No destructive fallback is configured. Pages holds onboarding, ten mode configurations, scripts, audience and settings. Coach selects text for follow-up questions. Audio captures and repairs WAV. Reader scrolls by frame time or by nearby script matches. SpeechEngine verifies a model ZIP and decodes PCM files or a bounded stream from AudioRecord. Alignment rejects ambiguous or weak matches. SpeechPanel exposes model controls and timestamp navigation. Database migration 1 to 2 adds timing data. Review maps measurements and bookmarks to MediaPlayer. Files contains the text importer, Android PDF/CSV writer, encrypted backup and restore. Store uses the Amazon SDK. Reminder uses an inexact Android alarm. There is no website, hosted database, ad SDK, analytics uploader, network speech API or embedded production credential.
 
 ## Reproduce QA and assets
 

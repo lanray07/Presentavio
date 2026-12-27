@@ -32,6 +32,10 @@ data class Entry(
     val duration: Long = 0,
     val levels: ByteArray = byteArrayOf(),
     val prompt: String = "",
+    @ColumnInfo(defaultValue = "''") val meta: String = "",
+    @ColumnInfo(defaultValue = "''") val session: String = "",
+    @ColumnInfo(defaultValue = "0") val turn: Int = 0,
+    @ColumnInfo(defaultValue = "0") val confirmed: Boolean = false,
 )
 
 @Dao
@@ -50,7 +54,17 @@ val migrate1to2 =
         }
     }
 
-@Database(entities = [Entry::class], version = 2)
+val migrate2to3 =
+    object : androidx.room.migration.Migration(2, 3) {
+        override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE Entry ADD COLUMN meta TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE Entry ADD COLUMN session TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE Entry ADD COLUMN turn INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE Entry ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 0")
+        }
+    }
+
+@Database(entities = [Entry::class], version = 3)
 abstract class Studio : RoomDatabase() {
     abstract fun records(): Records
 }

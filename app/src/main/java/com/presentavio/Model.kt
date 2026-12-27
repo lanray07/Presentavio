@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.*
 import androidx.room.Room
+import androidx.room.withTransaction
 import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.*
@@ -22,7 +23,7 @@ fun Application.asset(name: String) = assets.open(name).bufferedReader().use { i
 class Model(val app: Application) : AndroidViewModel(app) {
     val db =
         Room.databaseBuilder(app, Studio::class.java, "studio.db")
-            .addMigrations(migrate1to2)
+            .addMigrations(migrate1to2, migrate2to3)
             .build()
     val dao = db.records()
     val entries = dao.all().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
@@ -117,6 +118,10 @@ class Model(val app: Application) : AndroidViewModel(app) {
     var selected by mutableStateOf<Entry?>(null)
     var mode by mutableIntStateOf(2)
     var task by mutableIntStateOf(0)
+    var simulation by mutableStateOf<Entry?>(null)
+    var planner by mutableStateOf(Entry())
+    var reporting by mutableStateOf(emptyList<Entry>())
+    var reportType by mutableIntStateOf(0)
     var question by mutableIntStateOf(0)
     var answer by mutableStateOf("")
     var prior by mutableStateOf("")
@@ -194,10 +199,32 @@ class Model(val app: Application) : AndroidViewModel(app) {
 
     fun delete(e: Entry) {
         work {
+            if (e.kind == "simulation") {
+                db.withTransaction {
+                    dao.all()
+                        .first()
+                        .filter { it.session == e.session && it.id != e.id }
+                        .forEach {
+                            if (it.kind == "take") dao.save(it.copy(session = "", turn = 0))
+                            else dao.remove(it)
+                        }
+                    dao.remove(e)
+                }
+                simulation = null
+                open("Audience")
+                return@work
+            }
             if (file(e).exists()) check(file(e).delete())
             dao.remove(e)
             if (selected?.id == e.id) selected = null
-            open(if (e.kind == "take") "Insights" else "Scripts")
+            open(
+                when (e.kind) {
+                    "take" -> "Insights"
+                    "goal" -> "Practice plans"
+                    "answer" -> "Audience"
+                    else -> "Scripts"
+                }
+            )
         }
     }
 
@@ -211,17 +238,31 @@ class Model(val app: Application) : AndroidViewModel(app) {
             open("Premium")
             return
         }
+        val round = simulation.takeIf { screen == "Audience" }
+        if (
+            screen == "Audience" &&
+                (round == null ||
+                    round.finished() ||
+                    entries.value.any {
+                        it.session == round.session &&
+                            it.turn == round.turn &&
+                            it.kind in listOf("take", "answer")
+                    })
+        )
+            return
         val e =
             Entry(
                 kind = "take",
+                session = round?.session.orEmpty(),
+                turn = round?.turn ?: 0,
                 mode = mode,
-                title = selected?.title ?: title,
-                lang = speaking,
-                goal = get("goal"),
+                title = round?.title ?: selected?.title ?: title,
+                lang = round?.lang ?: speaking,
+                goal = round?.goal ?: get("goal"),
                 pace = get("pace").toIntOrNull() ?: 0,
-                target = seconds,
-                script = selected?.body.orEmpty(),
-                prompt = if (screen == "Audience") prompt else exercise,
+                target = round?.target ?: seconds,
+                script = round?.script ?: selected?.body.orEmpty(),
+                prompt = round?.prompt ?: selected?.prompt?.takeIf { it.isNotBlank() } ?: exercise,
                 dictionary = get("dict" + speaking),
                 threshold = get("threshold").toIntOrNull() ?: 400,
                 gap = get("gap").toIntOrNull() ?: 500,

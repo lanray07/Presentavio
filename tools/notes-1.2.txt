@@ -1,0 +1,15 @@
+en|Plan a talk section by section, practise follow-up questions and choose what to include in your reports.
+es|Prepara tu presentación por secciones, practica preguntas de seguimiento y elige qué incluir en tus informes.
+fr|Préparez votre présentation partie par partie, entraînez-vous à répondre aux relances et choisissez le contenu de vos rapports.
+de|Planen Sie Ihren Vortrag Abschnitt für Abschnitt, üben Sie Rückfragen und wählen Sie die Inhalte Ihrer Berichte aus.
+it|Prepara il tuo intervento sezione per sezione, esercitati con le domande di approfondimento e scegli cosa includere nei resoconti.
+pt|Planeie a apresentação por secções, pratique respostas a perguntas adicionais e escolha o conteúdo dos relatórios.
+pt-BR|Planeje sua apresentação por seções, pratique respostas a perguntas complementares e escolha o que incluir nos relatórios.
+nl|Plan je presentatie per onderdeel, oefen met vervolgvragen en kies wat je in je rapporten opneemt.
+pl|Zaplanuj wystąpienie część po części, przećwicz odpowiedzi na dodatkowe pytania i wybierz zawartość raportów.
+sv|Planera ditt tal avsnitt för avsnitt, öva på följdfrågor och välj vad du vill ta med i rapporterna.
+ja|セクションごとに発表を組み立て、追加の質問への回答を練習できます。レポートに含める内容も選べます。
+hi|अपनी प्रस्तुति की हर इकाई की योजना बनाएँ, आगे पूछे जाने वाले सवालों का अभ्यास करें और अपनी रिपोर्ट में शामिल की जाने वाली जानकारी चुनें।
+ar|خطّط لكل قسم من عرضك، وتدرّب على الإجابة عن أسئلة المتابعة، واختر ما تريد تضمينه في تقاريرك.
+tr|Konuşmanızı bölüm bölüm planlayın, takip sorularına yanıt vermeyi deneyin ve raporlarınıza neleri ekleyeceğinizi seçin.
+id|Susun presentasi per bagian, berlatih menjawab pertanyaan lanjutan, dan pilih isi laporan Anda.

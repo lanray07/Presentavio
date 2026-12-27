@@ -5,10 +5,10 @@
   "longDescription": "Escribe tu guion y ensaya a tu ritmo. Grábate y escucha los fragmentos que elijas. Añade una transcripción para estimar la velocidad del habla y revisar frases repetidas.\n\nPuedes guardar cinco grabaciones y tres guiones gratis.\n\nLas estimaciones usan el nivel de sonido y el texto que proporcionas. El ruido de fondo puede afectar a los resultados.",
   "features": [
     "Estudio de oratoria",
-    "Empezar ensayo",
-    "Palabras por minuto",
-    "Entrevista laboral",
-    "Teleprónter"
+    "Construir un ensayo",
+    "Preguntas del público",
+    "Teleprónter",
+    "Progreso al hablar"
   ],
   "keywordCandidates": [
     "Hablar en público",
@@ -18,7 +18,7 @@
     "Palabras por minuto",
     "Práctica de presentación"
   ],
-  "releaseNotes": "Primer lanzamiento con ensayos privados, scripts y reproducción.",
+  "releaseNotes": "Prepara tu presentación por secciones, practica preguntas de seguimiento y elige qué incluir en tus informes.",
   "privacyDraft": "Las grabaciones y los textos permanecen en este dispositivo a menos que los exportes. El servicio de voz del sistema puede enviar tu voz por Internet. Úsalo solo si estás de acuerdo.",
   "support": "Para obtener ayuda, consultar el permiso de micrófono y el almacenamiento disponible.",
   "screens": [

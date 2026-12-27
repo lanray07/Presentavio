@@ -65,7 +65,7 @@ fun Live(m: Model) {
         }
     }
     if (m.screen != "Teleprompter") {
-        Title(if (m.screen == "Audience") m.prompt else m.exercise)
+        Title(if (m.screen == "Audience") m.simulation?.prompt ?: m.prompt else m.exercise)
         Text(m.selected?.body.orEmpty(), fontSize = 24.sp, lineHeight = 36.sp)
     }
 }
@@ -116,6 +116,25 @@ fun Reader(m: Model) {
     }
 
     val prep = if (m.mode == 7) (m.get("prep").toLongOrNull() ?: 30L) * 1000L else 0L
+    var extra by rememberSaveable { mutableIntStateOf(0) }
+    var timingOptions by rememberSaveable { mutableStateOf(false) }
+    val countDown = m.get("countdown") == "1"
+    val target = (m.seconds + extra) * 1000L
+    val activeMs = (elapsed - prep).coerceAtLeast(0L)
+    val remaining = target - activeMs
+    val displayMs = if (countDown) kotlin.math.abs(remaining) else activeMs
+    val state = timerState(activeMs, target, m.get("warning", "15").toIntOrNull() ?: 15)
+    val view = LocalView.current
+    var alerted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state) {
+        if (state in listOf("Target reached", "Over target") && !alerted && m.capture == null) {
+            alerted = true
+            if (m.get("vibrate") == "1")
+                view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+            if (m.get("beep") == "1") view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+        }
+    }
+    val segments = remember(e?.meta) { e?.parts().orEmpty() }
     val running = m.running
     LaunchedEffect(running, align) {
         if (running) {
@@ -146,9 +165,9 @@ fun Reader(m: Model) {
             if (m.capture == null) Act("Back") { m.open("Speech studio") }
             if (align == null) Act(if (running) "Pause" else "Start", true) { m.running = !running }
             Text(
-                m.clock((elapsed - prep).coerceAtLeast(0L)) + " / " + m.clock(m.seconds * 1000L),
+                m.clock(displayMs) + " / " + m.clock(target),
                 color =
-                    if (elapsed - prep > m.seconds * 1000L) MaterialTheme.colorScheme.error
+                    if (remaining < 0) MaterialTheme.colorScheme.error
                     else MaterialTheme.colorScheme.primary,
             )
             val scope = rememberCoroutineScope()
@@ -156,6 +175,8 @@ fun Reader(m: Model) {
                 align?.reposition(0)
                 m.match = -1
                 elapsed = 0
+                extra = 0
+                alerted = false
                 m.running = false
                 scope.launch { scroll.scrollTo(0) }
             }
@@ -166,6 +187,53 @@ fun Reader(m: Model) {
                 }
             if (align != null) Label("Follow while recording")
             if (m.capture == null) Act("Record", click = RecordAction.current)
+            Act("Rehearsal timer", timingOptions) { timingOptions = !timingOptions }
+        }
+        if ((elapsed > 0 || segments.isNotEmpty()) && align == null) {
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Label(if (elapsed < prep) "Preparation" else state)
+                if (segments.isNotEmpty()) {
+                    val current = currentSection(segments.map { it.seconds }, activeMs)
+                    Text(
+                        segments[current].title +
+                            " · " +
+                            m.clock(
+                                segments.take(current + 1).sumOf { it.seconds } * 1000L -
+                                    activeMs.coerceAtMost(
+                                        segments.take(current + 1).sumOf { it.seconds } * 1000L
+                                    )
+                            )
+                    )
+                }
+            }
+        }
+        if (timingOptions) {
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Act(if (countDown) "Count up" else "Countdown") {
+                    m.put("countdown", if (countDown) "0" else "1")
+                }
+                Act(Tr("Extend") + " +30 s") {
+                    extra += 30
+                    alerted = false
+                }
+                Box(Modifier.width(190.dp)) {
+                    Field("Warning in seconds", m.get("warning", "15")) {
+                        if (it.isBlank() || it.toIntOrNull() in 0..600) m.put("warning", it)
+                    }
+                }
+                listOf("beep" to "Sound alert", "vibrate" to "Vibration").forEach { (key, label) ->
+                    Act(label, m.get(key) == "1") {
+                        m.put(key, if (m.get(key) == "1") "0" else "1")
+                    }
+                }
+            }
         }
         if (options) {
             Row(
@@ -230,9 +298,9 @@ fun Reader(m: Model) {
                 Text(m.clock(prep - elapsed), fontSize = 72.sp, color = gold)
             } else if (e == null)
                 Text(
-                    m.clock(elapsed - prep),
+                    m.clock(displayMs),
                     fontSize = 72.sp,
-                    color = if (elapsed - prep > m.seconds * 1000L) gold else mint,
+                    color = if (remaining < 0) gold else mint,
                 )
             else {
                 Text(

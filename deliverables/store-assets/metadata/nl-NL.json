@@ -5,10 +5,10 @@
   "longDescription": "Schrijf je tekst en oefen in je eigen tempo. Neem jezelf op en beluister de delen die je kiest. Voeg een transcriptie toe om je spreektempo te schatten en herhalingen te bekijken.\n\nJe kunt vijf opnamen en drie teksten gratis opslaan.\n\nDe schattingen gebruiken het geluidsniveau en je tekst. Achtergrondgeluid kan de resultaten beïnvloeden.",
   "features": [
     "Spreekstudio",
-    "Oefening starten",
-    "Woorden per minuut",
-    "Sollicitatiegesprek",
-    "Teleprompter"
+    "Bouw een repetitie",
+    "Publieksvragen",
+    "Teleprompter",
+    "Voortgang"
   ],
   "keywordCandidates": [
     "Spreken in het openbaar",
@@ -18,7 +18,7 @@
     "Woorden per minuut",
     "Presentatiepraktijk"
   ],
-  "releaseNotes": "Eerste release met privé repetities, scripts en afspelen.",
+  "releaseNotes": "Plan je presentatie per onderdeel, oefen met vervolgvragen en kies wat je in je rapporten opneemt.",
   "privacyDraft": "Opnamen en teksten blijven op dit apparaat tenzij je ze exporteert. De spraakdienst van je apparaat kan je stem via internet versturen. Gebruik deze alleen als je daarmee akkoord gaat.",
   "support": "Voor hulp, controleer microfoon toestemming en beschikbare opslag.",
   "screens": [

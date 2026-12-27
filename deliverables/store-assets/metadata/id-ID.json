@@ -5,10 +5,10 @@
   "longDescription": "Tulis naskah dan berlatihlah sesuai kecepatan Anda. Rekam dan dengarkan bagian yang dipilih. Tambahkan transkrip untuk memperkirakan kecepatan bicara dan meninjau frasa yang diulang.\n\nAnda dapat menyimpan lima rekaman dan tiga naskah secara gratis.\n\nPerkiraan menggunakan tingkat suara dan teks yang Anda berikan. Suara latar dapat memengaruhi hasil.",
   "features": [
     "Studio pidato",
-    "Mulai latihan",
-    "Kata per menit",
-    "Wawancara kerja",
-    "Teleprompter"
+    "Membangun latihan",
+    "Pertanyaan audiens",
+    "Teleprompter",
+    "Kemajuan berbicara"
   ],
   "keywordCandidates": [
     "Berbicara di depan umum",
@@ -18,7 +18,7 @@
     "Kata per menit",
     "Praktek presentasi"
   ],
-  "releaseNotes": "Pelepasan pertama dengan latihan pribadi, skrip dan pemutaran.",
+  "releaseNotes": "Susun presentasi per bagian, berlatih menjawab pertanyaan lanjutan, dan pilih isi laporan Anda.",
   "privacyDraft": "Rekaman dan teks tetap di perangkat ini kecuali Anda mengekspornya. Layanan suara sistem dapat mengirim suara Anda melalui internet. Gunakan hanya jika Anda setuju.",
   "support": "Untuk bantuan, periksa ijin mikrofon dan penyimpanan yang tersedia.",
   "screens": [

@@ -5,10 +5,10 @@
   "longDescription": "Skriv ditt manus och öva i din egen takt. Spela in och lyssna på valda avsnitt. Lägg till en transkription för att uppskatta taltempo och granska upprepade fraser.\n\nDu kan spara fem inspelningar och tre manus gratis.\n\nUppskattningar bygger på ljudnivå och texten du anger. Bakgrundsljud kan påverka resultaten.",
   "features": [
     "Talstudio",
-    "Börja öva",
-    "Ord per minut",
-    "Jobbintervju",
-    "Teleprompter"
+    "Bygg en repetition",
+    "Publikfrågor",
+    "Teleprompter",
+    "Framsteg"
   ],
   "keywordCandidates": [
     "Tala inför publik",
@@ -18,7 +18,7 @@
     "Ord per minut",
     "Presentationspraxis"
   ],
-  "releaseNotes": "Första utgåvan med privata repetitioner, skript och uppspelning.",
+  "releaseNotes": "Planera ditt tal avsnitt för avsnitt, öva på följdfrågor och välj vad du vill ta med i rapporterna.",
   "privacyDraft": "Inspelningar och texter stannar på enheten om du inte exporterar dem. Systemets taltjänst kan skicka din röst via internet. Använd den bara om du samtycker.",
   "support": "För hjälp, kontrollera mikrofontillstånd och tillgänglig lagring.",
   "screens": [

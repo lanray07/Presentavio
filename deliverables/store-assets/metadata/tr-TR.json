@@ -5,10 +5,10 @@
   "longDescription": "Metninizi yazın ve kendi hızınızda çalışın. Kayıt yapın ve seçtiğiniz bölümleri dinleyin. Konuşma hızınızı tahmin etmek ve tekrarlanan ifadeleri incelemek için döküm ekleyin.\n\nBeş kayıt ve üç metin ücretsizdir.\n\nTahminler ses düzeyine ve girdiğiniz metne dayanır. Arka plan gürültüsü sonuçları etkileyebilir.",
   "features": [
     "Konuşma stüdyosu",
-    "Provaya başla",
-    "Dakikadaki kelime sayısı",
-    "İş görüşmesi",
-    "Teleprompter"
+    "Bir prova inşa edin",
+    "Dinleyici soruları",
+    "Teleprompter",
+    "İlerleme"
   ],
   "keywordCandidates": [
     "Topluluk önünde konuşma",
@@ -18,7 +18,7 @@
     "Dakikadaki kelime sayısı",
     "Sunum uygulamaları"
   ],
-  "releaseNotes": "İlk olarak özel provalar, senaryolar ve oyun gerisi ile serbest bırakılır.",
+  "releaseNotes": "Konuşmanızı bölüm bölüm planlayın, takip sorularına yanıt vermeyi deneyin ve raporlarınıza neleri ekleyeceğinizi seçin.",
   "privacyDraft": "Dışa aktarmadığınız sürece kayıtlar ve metinler bu cihazda kalır. Sistem ses hizmeti sesinizi internet üzerinden gönderebilir. Yalnızca kabul ediyorsanız kullanın.",
   "support": "Yardım için, mikrofon izni kontrol edin ve mevcut depolama.",
   "screens": [

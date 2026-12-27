@@ -69,11 +69,14 @@ class StudioTest {
             p.setDataSource(m.file(e).path)
             p.prepare()
             p.start()
-            Thread.sleep(600)
+            rule.waitUntil(5000) { p.currentPosition > 0 }
             assertTrue(p.currentPosition > 0)
+            p.pause()
+            val completion = java.util.concurrent.CountDownLatch(1)
+            p.setOnSeekCompleteListener { completion.countDown() }
             p.seekTo(5000, MediaPlayer.SEEK_CLOSEST)
-            Thread.sleep(450)
-            assertTrue(p.currentPosition in 4800..6600)
+            assertTrue(completion.await(5, java.util.concurrent.TimeUnit.SECONDS))
+            assertTrue("Seek landed at ${p.currentPosition}", p.currentPosition in 4800..5200)
             p.pause()
         } finally {
             p.release()

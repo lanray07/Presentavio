@@ -1,60 +1,150 @@
-﻿locale,source,text,reason
-es-ES,Premium,Premium,same as English
-es-ES,Audio,Audio,same as English
-es-419,Premium,Premium,same as English
-es-419,Audio,Audio,same as English
-fr-FR,Conclusion,Conclusion,same as English
-fr-FR,Pause,Pause,same as English
-fr-FR,Pauses,Pauses,same as English
-fr-FR,Signal,Signal,same as English
-fr-FR,Question,Question,same as English
-fr-FR,Options,Options,same as English
-fr-FR,Volume,Volume,same as English
-fr-FR,Version,Version,same as English
-fr-FR,Questions,Questions,same as English
-fr-FR,Audio,Audio,same as English
-fr-CA,Conclusion,Conclusion,same as English
-fr-CA,Pause,Pause,same as English
-fr-CA,Pauses,Pauses,same as English
-fr-CA,Signal,Signal,same as English
-fr-CA,Question,Question,same as English
-fr-CA,Options,Options,same as English
-fr-CA,Volume,Volume,same as English
-fr-CA,Version,Version,same as English
-fr-CA,Questions,Questions,same as English
-fr-CA,Audio,Audio,same as English
-de-DE,Teleprompter,Teleprompter,same as English
-de-DE,Pause,Pause,same as English
-de-DE,Timer,Timer,same as English
-de-DE,Signal,Signal,same as English
-de-DE,Premium,Premium,same as English
-de-DE,Name,Name,same as English
-de-DE,Audio,Audio,same as English
-it-IT,Teleprompter,Teleprompter,same as English
-it-IT,Password,Password,same as English
-it-IT,Timer,Timer,same as English
-it-IT,Premium,Premium,same as English
-it-IT,Privacy,Privacy,same as English
-it-IT,Volume,Volume,same as English
-pt-BR,Teleprompter,Teleprompter,same as English
-pt-BR,Volume,Volume,same as English
-pt-PT,Teleprompter,Teleprompter,same as English
-pt-PT,Volume,Volume,same as English
-nl-NL,Teleprompter,Teleprompter,same as English
-nl-NL,Opening,Opening,same as English
-nl-NL,Timer,Timer,same as English
-nl-NL,Privacy,Privacy,same as English
-nl-NL,Volume,Volume,same as English
-nl-NL,Audio,Audio,same as English
-pl-PL,Stop,Stop,same as English
-sv-SE,Teleprompter,Teleprompter,same as English
-sv-SE,Signal,Signal,same as English
-sv-SE,Premium,Premium,same as English
-sv-SE,Version,Version,same as English
-ar,Premium,Premium,same as English
-tr-TR,Teleprompter,Teleprompter,same as English
-id-ID,Teleprompter,Teleprompter,same as English
-id-ID,Target,Target,same as English
-id-ID,Premium,Premium,same as English
-id-ID,Volume,Volume,same as English
-id-ID,Audio,Audio,same as English
+locale,source,text,reason
+es-ES,Premium,Premium,shared or untranslated text
+es-ES,Audio,Audio,shared or untranslated text
+es-ES,Toast,Toast,shared or untranslated text
+es-ES,Ideas,Ideas,shared or untranslated text
+es-ES,Business executive,Business executive,shared or untranslated text
+es-ES,Academic examiner,Academic examiner,shared or untranslated text
+es-ES,Conference attendee,Conference attendee,shared or untranslated text
+es-ES,Podcast interviewer,Podcast interviewer,shared or untranslated text
+es-ES,Add question,Add question,shared or untranslated text
+es-419,Premium,Premium,shared or untranslated text
+es-419,Audio,Audio,shared or untranslated text
+es-419,Toast,Toast,shared or untranslated text
+es-419,Ideas,Ideas,shared or untranslated text
+es-419,Business executive,Business executive,shared or untranslated text
+es-419,Academic examiner,Academic examiner,shared or untranslated text
+es-419,Conference attendee,Conference attendee,shared or untranslated text
+es-419,Podcast interviewer,Podcast interviewer,shared or untranslated text
+es-419,Add question,Add question,shared or untranslated text
+fr-FR,Conclusion,Conclusion,shared or untranslated text
+fr-FR,Pause,Pause,shared or untranslated text
+fr-FR,Pauses,Pauses,shared or untranslated text
+fr-FR,Signal,Signal,shared or untranslated text
+fr-FR,Question,Question,shared or untranslated text
+fr-FR,Options,Options,shared or untranslated text
+fr-FR,Volume,Volume,shared or untranslated text
+fr-FR,Version,Version,shared or untranslated text
+fr-FR,Questions,Questions,shared or untranslated text
+fr-FR,Audio,Audio,shared or untranslated text
+fr-FR,Limitations,Limitations,shared or untranslated text
+fr-FR,Objection,Objection,shared or untranslated text
+fr-FR,Invitation,Invitation,shared or untranslated text
+fr-FR,Toast,Toast,shared or untranslated text
+fr-FR,Transition,Transition,shared or untranslated text
+fr-FR,Page,Page,shared or untranslated text
+fr-FR,Structure,Structure,shared or untranslated text
+fr-CA,Conclusion,Conclusion,shared or untranslated text
+fr-CA,Pause,Pause,shared or untranslated text
+fr-CA,Pauses,Pauses,shared or untranslated text
+fr-CA,Signal,Signal,shared or untranslated text
+fr-CA,Question,Question,shared or untranslated text
+fr-CA,Options,Options,shared or untranslated text
+fr-CA,Volume,Volume,shared or untranslated text
+fr-CA,Version,Version,shared or untranslated text
+fr-CA,Questions,Questions,shared or untranslated text
+fr-CA,Audio,Audio,shared or untranslated text
+fr-CA,Limitations,Limitations,shared or untranslated text
+fr-CA,Objection,Objection,shared or untranslated text
+fr-CA,Invitation,Invitation,shared or untranslated text
+fr-CA,Toast,Toast,shared or untranslated text
+fr-CA,Transition,Transition,shared or untranslated text
+fr-CA,Page,Page,shared or untranslated text
+fr-CA,Structure,Structure,shared or untranslated text
+de-DE,Teleprompter,Teleprompter,shared or untranslated text
+de-DE,Pause,Pause,shared or untranslated text
+de-DE,Timer,Timer,shared or untranslated text
+de-DE,Signal,Signal,shared or untranslated text
+de-DE,Premium,Premium,shared or untranslated text
+de-DE,Name,Name,shared or untranslated text
+de-DE,Audio,Audio,shared or untranslated text
+de-DE,Demonstration,Demonstration,shared or untranslated text
+de-DE,Toast,Toast,shared or untranslated text
+de-DE,Position,Position,shared or untranslated text
+de-DE,Standard,Standard,shared or untranslated text
+de-DE,Investor,Investor,shared or untranslated text
+de-DE,Feedback,Feedback,shared or untranslated text
+de-DE,Status,Status,shared or untranslated text
+de-DE,Countdown,Countdown,shared or untranslated text
+de-DE,Vibration,Vibration,shared or untranslated text
+de-DE,Tags,Tags,shared or untranslated text
+it-IT,Teleprompter,Teleprompter,shared or untranslated text
+it-IT,Password,Password,shared or untranslated text
+it-IT,Timer,Timer,shared or untranslated text
+it-IT,Premium,Premium,shared or untranslated text
+it-IT,Privacy,Privacy,shared or untranslated text
+it-IT,Volume,Volume,shared or untranslated text
+it-IT,Scenario,Scenario,shared or untranslated text
+it-IT,Toast,Toast,shared or untranslated text
+it-IT,Standard,Standard,shared or untranslated text
+it-IT,Feedback,Feedback,shared or untranslated text
+it-IT,Timing,Timing,shared or untranslated text
+it-IT,Tags,Tags,shared or untranslated text
+pt-BR,Teleprompter,Teleprompter,shared or untranslated text
+pt-BR,Volume,Volume,shared or untranslated text
+pt-BR,Feedback,Feedback,shared or untranslated text
+pt-PT,Teleprompter,Teleprompter,shared or untranslated text
+pt-PT,Volume,Volume,shared or untranslated text
+pt-PT,Feedback,Feedback,shared or untranslated text
+nl-NL,Teleprompter,Teleprompter,shared or untranslated text
+nl-NL,Opening,Opening,shared or untranslated text
+nl-NL,Timer,Timer,shared or untranslated text
+nl-NL,Privacy,Privacy,shared or untranslated text
+nl-NL,Volume,Volume,shared or untranslated text
+nl-NL,Audio,Audio,shared or untranslated text
+nl-NL,Toast,Toast,shared or untranslated text
+nl-NL,Feedback,Feedback,shared or untranslated text
+nl-NL,Status,Status,shared or untranslated text
+nl-NL,Tags,Tags,shared or untranslated text
+nl-NL,Filters,Filters,shared or untranslated text
+pl-PL,Stop,Stop,shared or untranslated text
+pl-PL,Toast,Toast,shared or untranslated text
+sv-SE,Teleprompter,Teleprompter,shared or untranslated text
+sv-SE,Signal,Signal,shared or untranslated text
+sv-SE,Premium,Premium,shared or untranslated text
+sv-SE,Version,Version,shared or untranslated text
+sv-SE,Scenario,Scenario,shared or untranslated text
+sv-SE,Situation,Situation,shared or untranslated text
+sv-SE,Demonstration,Demonstration,shared or untranslated text
+sv-SE,Position,Position,shared or untranslated text
+sv-SE,Reason,Reason,shared or untranslated text
+sv-SE,Resume session,Resume session,shared or untranslated text
+sv-SE,Finish session,Finish session,shared or untranslated text
+sv-SE,Feedback,Feedback,shared or untranslated text
+sv-SE,Status,Status,shared or untranslated text
+sv-SE,Timing,Timing,shared or untranslated text
+sv-SE,Vibration,Vibration,shared or untranslated text
+sv-SE,Rehearsal timer,Rehearsal timer,shared or untranslated text
+hi-IN,Rehearsal performance,Rehearsal performance,shared or untranslated text
+hi-IN,Unfinished scripts,Unfinished scripts,shared or untranslated text
+ar,Premium,Premium,shared or untranslated text
+ar,Toast,Toast,shared or untranslated text
+ar,Podcast interviewer,Podcast interviewer,shared or untranslated text
+ar,Include script,Include script,shared or untranslated text
+ar,Save PDF,Save PDF,shared or untranslated text
+ar,Extend,Extend,shared or untranslated text
+ar,Favourite,Favourite,shared or untranslated text
+tr-TR,Teleprompter,Teleprompter,shared or untranslated text
+tr-TR,Scenario,Scenario,shared or untranslated text
+tr-TR,Objection,Objection,shared or untranslated text
+tr-TR,Build script,Build script,shared or untranslated text
+tr-TR,Ideas,Ideas,shared or untranslated text
+tr-TR,Topic,Topic,shared or untranslated text
+tr-TR,Planned,Planned,shared or untranslated text
+tr-TR,Archived,Archived,shared or untranslated text
+tr-TR,End date,End date,shared or untranslated text
+tr-TR,Countdown,Countdown,shared or untranslated text
+tr-TR,Unfinished scripts,Unfinished scripts,shared or untranslated text
+tr-TR,Favourites,Favourites,shared or untranslated text
+tr-TR,All,All,shared or untranslated text
+tr-TR,Favourite,Favourite,shared or untranslated text
+tr-TR,Share summary,Share summary,shared or untranslated text
+id-ID,Teleprompter,Teleprompter,shared or untranslated text
+id-ID,Target,Target,shared or untranslated text
+id-ID,Premium,Premium,shared or untranslated text
+id-ID,Volume,Volume,shared or untranslated text
+id-ID,Audio,Audio,shared or untranslated text
+id-ID,Findings,Findings,shared or untranslated text
+id-ID,Investor,Investor,shared or untranslated text
+id-ID,Feedback,Feedback,shared or untranslated text
+id-ID,Status,Status,shared or untranslated text

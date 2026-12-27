@@ -5,10 +5,10 @@
   "longDescription": "Escreva o texto e ensaie ao seu ritmo. Grave a sua voz e ouça os trechos que escolher. Adicione uma transcrição para estimar a velocidade da fala e rever frases repetidas.\n\nPode guardar cinco gravações e três textos gratuitamente.\n\nAs estimativas usam o nível de som e o texto fornecido. O ruído de fundo pode afetar os resultados.",
   "features": [
     "Estúdio de oratória",
-    "Iniciar ensaio",
-    "Palavras por minuto",
-    "Entrevista de emprego",
-    "Teleprompter"
+    "Construir um ensaio",
+    "Perguntas do público",
+    "Teleprompter",
+    "Progresso"
   ],
   "keywordCandidates": [
     "Falar em público",
@@ -18,7 +18,7 @@
     "Palavras por minuto",
     "Prática de apresentação"
   ],
-  "releaseNotes": "Primeiro lançamento com ensaios privados, scripts e reprodução.",
+  "releaseNotes": "Planeje sua apresentação por seções, pratique respostas a perguntas complementares e escolha o que incluir nos relatórios.",
   "privacyDraft": "As gravações e os textos ficam neste dispositivo, salvo se forem exportados. O serviço de voz do sistema pode enviar a sua voz pela Internet. Utilize apenas se concordar.",
   "support": "Para obter ajuda, verifique a permissão do microfone e o armazenamento disponível.",
   "screens": [

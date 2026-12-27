@@ -5,10 +5,10 @@
   "longDescription": "Napisz tekst i ćwicz we własnym tempie. Nagraj wypowiedź i odsłuchaj wybrane fragmenty. Dodaj transkrypcję, aby oszacować tempo mówienia i sprawdzić powtórzenia.\n\nMożesz bezpłatnie zapisać pięć nagrań i trzy teksty.\n\nSzacunki opierają się na poziomie dźwięku i podanym tekście. Hałas w tle może wpływać na wyniki.",
   "features": [
     "Studio wystąpień",
-    "Rozpocznij próbę",
-    "Słowa na minutę",
-    "Rozmowa o pracę",
-    "Prompter"
+    "Zbuduj próbę",
+    "Pytania publiczności",
+    "Prompter",
+    "Postępy"
   ],
   "keywordCandidates": [
     "Wystąpienia publiczne",
@@ -18,7 +18,7 @@
     "Słowa na minutę",
     "Praktyka prezentacji"
   ],
-  "releaseNotes": "Pierwsze wydanie z prywatnych prób, skryptów i odtwarzania.",
+  "releaseNotes": "Zaplanuj wystąpienie część po części, przećwicz odpowiedzi na dodatkowe pytania i wybierz zawartość raportów.",
   "privacyDraft": "Nagrania i teksty pozostają na urządzeniu do czasu ich wyeksportowania. Systemowa usługa głosowa może przesyłać głos przez internet. Używaj jej tylko za swoją zgodą.",
   "support": "Aby uzyskać pomoc, sprawdź pozwolenie na mikrofon i dostępne przechowywanie.",
   "screens": [

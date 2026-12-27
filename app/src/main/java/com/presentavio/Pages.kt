@@ -200,6 +200,11 @@ fun Item(m: Model, e: Entry) {
 }
 
 fun Model.choose(i: Int) {
+    if (mode != i) {
+        if (selected?.kind == "template" || selected?.meta?.contains("parts") == true)
+            selected = null
+        simulation = null
+    }
     mode = i
     put("mode", "$i")
     task = if (i == 7) (0..9).random() else 0
@@ -295,49 +300,19 @@ fun Practice(m: Model, scripts: List<Entry>) {
                             m.open("Audience")
                         }
                 }
-                if (audience) {
-                    Actions {
-                        listOf("Supportive listener", "Sceptical listener").forEachIndexed { i, k ->
-                            Act(k, m.question == i + 1) { m.question = i + 1 }
+                if (!audience) ExerciseTools(m)
+            }
+            if (audience) {
+                SimulationSetup(m, list)
+                val legacy =
+                    list.filter { it.kind == "answer" && it.mode == m.mode && it.session.isBlank() }
+                if (legacy.isNotEmpty())
+                    Panel {
+                        legacy.forEach {
+                            Text(it.prompt + "\n" + it.body)
+                            Delete(m, it)
                         }
                     }
-                    Field("Your answer", m.answer, 3) { m.answer = it }
-                    Actions {
-                        Act("Save", true, m.answer.isNotBlank()) {
-                            val e =
-                                Entry(
-                                    kind = "answer",
-                                    title = m.title,
-                                    body = m.answer,
-                                    prompt = m.prompt,
-                                    mode = m.mode,
-                                    lang = m.speaking,
-                                )
-                            m.work {
-                                m.dao.save(e)
-                                m.message = "Answer saved"
-                            }
-                        }
-                        Act("Follow-up") {
-                            m.prior = m.answer
-                            m.answer = ""
-                            m.question = 3
-                        }
-                    }
-                    if (m.question == 3 && m.prior.isNotBlank()) {
-                        Text(m.prior)
-                        Act("Previous") {
-                            m.answer = m.prior
-                            m.question = 0
-                        }
-                    }
-                    list
-                        .filter { it.kind == "answer" && it.mode == m.mode }
-                        .forEach { e ->
-                            Text(e.prompt + "\n" + e.body)
-                            Delete(m, e)
-                        }
-                }
             }
         },
         {
@@ -371,13 +346,14 @@ fun Practice(m: Model, scripts: List<Entry>) {
                         }
                     }
                 }
-                Actions {
-                    Act("Record", true, click = RecordAction.current)
-                    Act(if (m.selected == null) "Timer" else "Teleprompter") {
-                        m.open("Teleprompter")
+                if (!audience)
+                    Actions {
+                        Act("Record", true, click = RecordAction.current)
+                        Act(if (m.selected == null) "Timer" else "Teleprompter") {
+                            m.open("Teleprompter")
+                        }
+                        Act("New script") { m.edit(Entry(mode = m.mode)) }
                     }
-                    Act("New script") { m.edit(Entry(mode = m.mode)) }
-                }
                 Text(Tr("Recording stops when you leave the studio."))
                 Text(Tr("Use a quiet room. Each minute needs about 2 MB. Maximum two hours."))
             }
@@ -392,8 +368,20 @@ fun Delete(m: Model, e: Entry) {
     if (show)
         AlertDialog(
             { show = false },
-            title = { Title("Delete permanently?") },
-            text = { Text(Tr("This cannot be undone.")) },
+            title = {
+                Title(
+                    if (e.kind == "simulation") "Delete the session and its answers?"
+                    else "Delete permanently?"
+                )
+            },
+            text = {
+                Text(
+                    Tr(
+                        if (e.kind == "simulation") "Linked recordings will be kept."
+                        else "This cannot be undone."
+                    )
+                )
+            },
             dismissButton = { Act("Cancel") { show = false } },
             confirmButton = {
                 Act("Delete") {
@@ -407,15 +395,29 @@ fun Delete(m: Model, e: Entry) {
 @Composable
 fun Library(m: Model, scripts: List<Entry>) {
     Title("Script library")
+    val items by m.entries.collectAsState()
+    val templates = items.filter { it.kind == "template" }
+    if (templates.isNotEmpty())
+        Panel {
+            Label("Saved templates")
+            templates.forEach { p ->
+                Text(p.title)
+                Actions {
+                    Act("Use template") { if (m.pro) m.newPlan(p) else m.open("Premium") }
+                    Delete(m, p)
+                }
+            }
+        }
     var q by rememberSaveable { mutableStateOf("") }
     Actions {
+        Act("Build a rehearsal") { m.newPlan() }
         Act("New script", true) { m.edit(Entry(mode = m.mode)) }
         Import(m, false)
     }
     Field("Search", q) { q = it }
     Panel {
         if (scripts.isEmpty()) Text(Tr("Create your first script"))
-        scripts.filter { (it.title + it.body + it.note).contains(q, true) }.forEach { Item(m, it) }
+        LibraryResults(m, scripts, q, true)
     }
 }
 
@@ -426,10 +428,17 @@ fun Editor(m: Model) {
     val saved = all.firstOrNull { it.id == e.id }
     Title(if (saved == null) "New script" else "Edit")
     Field("Title", e.title) { m.draft = e.copy(title = it) }
-    Field("Script", e.body, 7) { m.draft = e.copy(body = it) }
+    Field("Script", e.body, 7) {
+        m.draft = e.copy(body = it, meta = e.info().apply { remove("parts") }.toString())
+    }
     Field("Notes", e.note, 2) { m.draft = e.copy(note = it) }
+    Details(m, e)
     Actions {
-        Act("Save", true, e.body.isNotBlank()) {
+        Act(
+            "Save",
+            true,
+            e.body.isNotBlank() && (e.value("date").isBlank() || goalDates(e.value("date"), "")),
+        ) {
             if (saved == null && !m.pro && all.count { it.kind == "script" } >= 3) m.open("Premium")
             else {
                 val updated =
@@ -445,23 +454,12 @@ fun Editor(m: Model) {
             m.selected = e
             m.open("Teleprompter")
         }
-        Act("Outline") {
-            if (!m.pro) m.open("Premium")
-            else
-                m.draft =
-                    e.copy(
-                        body =
-                            e.body +
-                                "\n" +
-                                listOf("Opening", "Main points", "Conclusion").joinToString(
-                                    "\n\n"
-                                ) {
-                                    m.t(it) + "  ·  " + m.num(m.seconds / 3) + " s\n"
-                                }
-                    )
-        }
+        Act("Outline") { m.newPlan(e) }
         if (e.original.isNotBlank())
-            Act("Your previous version") { m.draft = e.copy(body = e.original) }
+            Act("Your previous version") {
+                m.draft =
+                    e.copy(body = e.original, meta = e.info().apply { remove("parts") }.toString())
+            }
         Import(m, false)
         Export(m, e, "Export text")
         if (saved != null) {

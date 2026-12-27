@@ -5,10 +5,10 @@
   "longDescription": "Scrivi il testo e fai le prove al tuo ritmo. Registrati e riascolta i passaggi che preferisci. Aggiungi una trascrizione per stimare la velocità con cui parli e individuare le frasi ripetute.\n\nPuoi salvare gratuitamente cinque registrazioni e tre testi.\n\nLe stime si basano sul livello sonoro e sul testo fornito. I rumori di fondo possono influire sui risultati.",
   "features": [
     "Studio di oratoria",
-    "Inizia la prova",
-    "Parole al minuto",
-    "Colloquio di lavoro",
-    "Teleprompter"
+    "Costruire una prova",
+    "Domande del pubblico",
+    "Teleprompter",
+    "Progressi"
   ],
   "keywordCandidates": [
     "Parlare in pubblico",
@@ -18,7 +18,7 @@
     "Parole al minuto",
     "Pratica di presentazione"
   ],
-  "releaseNotes": "Prima release con prove private, script e riproduzione.",
+  "releaseNotes": "Prepara il tuo intervento sezione per sezione, esercitati con le domande di approfondimento e scegli cosa includere nei resoconti.",
   "privacyDraft": "Le registrazioni e i testi restano sul dispositivo a meno che tu non li esporti. Il servizio vocale del sistema potrebbe inviare la tua voce tramite Internet. Usalo solo se acconsenti.",
   "support": "Per l'aiuto, controllare il permesso del microfono e la memorizzazione disponibile.",
   "screens": [

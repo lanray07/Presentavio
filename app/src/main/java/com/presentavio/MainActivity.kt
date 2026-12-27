@@ -261,6 +261,12 @@ fun StudioUI(m: Model) {
         }
         m.open(
             when (s) {
+                "Reports" ->
+                    m.previous.takeIf {
+                        it in listOf("Review", "Audience", "Practice plans", "Compare", "Insights")
+                    } ?: "Insights"
+                "Practice plans" -> "Insights"
+                "Build a rehearsal" -> "Speech studio"
                 "Edit" -> "Scripts"
                 "Review",
                 "Compare" -> "Insights"
@@ -341,6 +347,11 @@ fun StudioUI(m: Model) {
                                             s == "Edit" -> Editor(m)
                                             s == "Insights" -> History(m, takes)
                                             s == "Review" -> Review(m)
+                                            s == "Reports" -> ReportStudio(m)
+                                            s == "Build a rehearsal" -> Planner(m, list)
+                                            s == "Practice plans" -> Plans(m, list)
+                                            s == "Audience" && m.simulation != null ->
+                                                Simulation(m, m.simulation!!, list)
                                             s == "Compare" -> Compare(m, takes)
                                             s == "Speech studio" || s == "Audience" ->
                                                 Practice(m, scripts)

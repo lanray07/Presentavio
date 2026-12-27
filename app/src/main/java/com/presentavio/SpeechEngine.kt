@@ -267,11 +267,12 @@ fun SpeechResult.applyTo(e: Entry): Entry {
             JSONArray().put(w.startMs).put(w.endMs).put(w.text).put(w.confidence?.toDouble())
         )
     require(timing.toString().length < 600000)
-    return e.copy(
-        body = text,
-        original = text,
-        source = "$model-$version",
-        timing = timing.toString(),
-        updated = System.currentTimeMillis(),
-    )
+    return e.changedText(text)
+        .copy(
+            body = text,
+            original = text,
+            source = "$model-$version",
+            timing = timing.toString(),
+            updated = System.currentTimeMillis(),
+        )
 }

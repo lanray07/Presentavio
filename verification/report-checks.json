@@ -1,0 +1,62 @@
+[
+  {
+    "report": "Rehearsal performance",
+    "pages": 2,
+    "csv_rows": 26,
+    "private_text_absent": true
+  },
+  {
+    "report": "Presentation timing",
+    "pages": 1,
+    "csv_rows": 14,
+    "private_text_absent": true
+  },
+  {
+    "report": "Speaking pace analysis",
+    "pages": 1,
+    "csv_rows": 20,
+    "private_text_absent": true
+  },
+  {
+    "report": "Filler word analysis",
+    "pages": 1,
+    "csv_rows": 18,
+    "private_text_absent": true
+  },
+  {
+    "report": "Pause analysis",
+    "pages": 2,
+    "csv_rows": 25,
+    "private_text_absent": true
+  },
+  {
+    "report": "Rehearsal comparison",
+    "pages": 3,
+    "csv_rows": 58,
+    "private_text_absent": true
+  },
+  {
+    "report": "Practice progress",
+    "pages": 2,
+    "csv_rows": 42,
+    "private_text_absent": true
+  },
+  {
+    "report": "Practice objectives",
+    "pages": 1,
+    "csv_rows": 14,
+    "private_text_absent": true
+  },
+  {
+    "report": "Interview summary",
+    "pages": 2,
+    "csv_rows": 30,
+    "private_text_absent": true
+  },
+  {
+    "report": "Audience simulation summary",
+    "pages": 1,
+    "csv_rows": 19,
+    "private_text_absent": true
+  }
+]

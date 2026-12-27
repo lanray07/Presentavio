@@ -5,10 +5,10 @@
   "longDescription": "Schreibe dein Skript und übe in deinem Tempo. Nimm dich auf und höre einzelne Abschnitte an. Ergänze ein Transkript, um dein Sprechtempo zu schätzen und wiederholte Formulierungen zu prüfen.\n\nFünf Aufnahmen und drei Skripte sind kostenlos.\n\nDie Schätzungen beruhen auf Lautstärke und eingegebenem Text. Hintergrundgeräusche können das Ergebnis beeinflussen.",
   "features": [
     "Redestudio",
-    "Probe starten",
-    "Wörter pro Minute",
-    "Vorstellungsgespräch",
-    "Teleprompter"
+    "Bauen Sie eine Probe",
+    "Publikumsfragen",
+    "Teleprompter",
+    "Fortschritt"
   ],
   "keywordCandidates": [
     "Freies Reden",
@@ -18,7 +18,7 @@
     "Wörter pro Minute",
     "Aufmachungspraxis"
   ],
-  "releaseNotes": "Erste Veröffentlichung mit privaten Proben, Skripten und Playback.",
+  "releaseNotes": "Planen Sie Ihren Vortrag Abschnitt für Abschnitt, üben Sie Rückfragen und wählen Sie die Inhalte Ihrer Berichte aus.",
   "privacyDraft": "Aufnahmen und Texte bleiben auf diesem Gerät, bis du sie exportierst. Der Sprachdienst deines Systems kann deine Stimme online übertragen. Nutze ihn nur, wenn du damit einverstanden bist.",
   "support": "Um Hilfe zu erhalten, überprüfen Sie die Mikrofonberechtigung und den verfügbaren Speicher.",
   "screens": [

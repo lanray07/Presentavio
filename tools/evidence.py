@@ -15,7 +15,7 @@ for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
  suite=ET.parse(p).getroot()
  assert all(suite.attrib[f]=='0' for f in ('failures','errors','skipped'))
  units[suite.attrib['name']]=[t.attrib['name'] for t in suite.findall('testcase')]
-assert sum(map(len,units.values()))==31
+assert sum(map(len,units.values()))==42
 assert text(root/'airplane.log').strip()=='1'
 assert 'BUILD SUCCESSFUL' in text(check/'final-build.log')
 assert 'android.permission.INTERNET' not in text(root/'manifest.log')
@@ -43,7 +43,7 @@ def speech(p):
  values['scriptOffsets']=json.loads(re.search(r'offsets=(\[.*?\])',follow)[1])
  values['lastWord']=int(follow.split('cursor=')[-1])
  return values
-data=dict(version='1.1.0',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',8),sample='One synthetic English SAPI prompt. No human speech benchmark.',coldInstallEarlierBuild=speech(check/'asr-first.log'),finalRun=speech(check/'asr-final.log'),optionalModelImportSecondsEarlierBuild=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
+data=dict(version='1.2.0',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',13),sample='One synthetic English SAPI prompt. No human speech benchmark.',coldInstallEarlierBuild=speech(check/'asr-first.log'),finalRun=speech(check/'asr-final.log'),optionalModelImportSecondsEarlierBuild=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
 (qa/'results.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
 print('Verified',len(apks),'APKs and',len(imports),'optional packs')
 

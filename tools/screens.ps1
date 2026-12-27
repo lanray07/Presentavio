@@ -46,7 +46,7 @@ $manifest=foreach($locale in Get-ChildItem "$root/raw" -Directory){
  $out.Save((Join-Path $dest.FullName $file.Name),[Drawing.Imaging.ImageFormat]::Png)
  $screen.Dispose();$g.Dispose();$out.Dispose()
  }
- [pscustomobject]@{locale=$tag;version='1.1.0';device='Android 36 x86_64 AVD';capture="raw/$tag/$($file.Name)";pixels='1280x800';master="masters/$tag/$($file.Name)";masterPixels='1920x1200';review='NOT TESTED'}
+ [pscustomobject]@{locale=$tag;version='1.2.0';device='Android 36 x86_64 AVD';capture="raw/$tag/$($file.Name)";pixels='1280x800';master="masters/$tag/$($file.Name)";masterPixels='1920x1200';review='NOT TESTED'}
  }
  $layout.Dispose()
 }

@@ -62,6 +62,10 @@ fun Summary(m: Model, takes: List<Entry>) {
 @Composable
 fun History(m: Model, takes: List<Entry>) {
     Title("Speaking progress")
+    Actions {
+        Act("Practice plans") { m.open("Practice plans") }
+        if (takes.isNotEmpty()) Act("Reports") { m.reports(takes.reversed(), 6) }
+    }
     var q by rememberSaveable { mutableStateOf("") }
     Split(
         {
@@ -75,9 +79,7 @@ fun History(m: Model, takes: List<Entry>) {
             Panel {
                 Title("Recording library")
                 Field("Search", q) { q = it }
-                takes
-                    .filter { (it.title + it.note + it.body + it.prompt).contains(q, true) }
-                    .forEach { Item(m, it) }
+                LibraryResults(m, takes, q, false)
             }
         },
     )
@@ -88,9 +90,13 @@ fun Compare(m: Model, takes: List<Entry>) {
     if (takes.size < 2) return
     var i by remember { mutableIntStateOf(1) }
     var j by remember { mutableIntStateOf(0) }
-    val a = remember(i) { Metrics(takes[i]) }
-    val b = remember(j) { Metrics(takes[j]) }
+    i = i.coerceAtMost(takes.lastIndex)
+    j = j.coerceAtMost(takes.lastIndex)
+    if (i == j) i = (j + 1) % takes.size
+    val a = remember(takes[i]) { Metrics(takes[i]) }
+    val b = remember(takes[j]) { Metrics(takes[j]) }
     Title("Compare")
+    Act("Reports") { m.reports(listOf(a.e, b.e), 5) }
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         listOf(a, b).forEachIndexed { k, x ->
             Panel(Modifier.weight(1f)) {
@@ -100,6 +106,32 @@ fun Compare(m: Model, takes: List<Entry>) {
                 Stat("Words per minute", m.num(x.wpm))
                 Stat("Fillers per minute", m.num(x.fillerRate))
                 Stat("Pauses", m.num(x.pauses.size))
+                Stat("Estimated active time", m.clock(x.active))
+                Stat("Words", m.num(x.count))
+                Stat("Active words per minute", m.num(x.activeWpm))
+                Stat("Possible fillers", m.num(x.fillers))
+                Stat(
+                    "Long pauses",
+                    m.num(
+                        x.pauses.count {
+                            (it.last - it.first + 1) >= (m.get("long").toIntOrNull() ?: 2) * 1000
+                        }
+                    ),
+                )
+                if (x.e.target > 0)
+                    Stat("Difference in seconds", m.num(variance(x.e.duration, x.e.target)))
+                x.coverage?.let { Stat("Script vocabulary covered", m.num(it) + " %") }
+                Text(x.e.goal)
+                Text(x.e.note)
+                Act("Play") { m.edit(x.e) }
+                Pick(
+                    "Select a recording",
+                    takes.map { it.title + "  ·  " + m.date(it) },
+                    if (k == 0) i else j,
+                ) { idx ->
+                    if (k == 0 && idx != j) i = idx
+                    if (k == 1 && idx != i) j = idx
+                }
                 Act("Next") { if (k == 0) i = (i + 1) % takes.size else j = (j + 1) % takes.size }
             }
         }
@@ -118,6 +150,7 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
     var begin by remember { mutableIntStateOf(0) }
     var end by remember { mutableIntStateOf(e.duration.toInt()) }
     var playing by remember { mutableStateOf(false) }
+    var loop by remember { mutableStateOf(false) }
     var speed by remember { mutableFloatStateOf(1f) }
     val p =
         remember(e.id) {
@@ -143,8 +176,14 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
         }
         life.lifecycle.addObserver(o)
         p.setOnCompletionListener {
-            playing = false
-            pos = end
+            if (loop && playing) {
+                p.seekTo(begin.toLong(), MediaPlayer.SEEK_CLOSEST)
+                p.start()
+                pos = begin
+            } else {
+                playing = false
+                pos = end
+            }
         }
         onDispose {
             life.lifecycle.removeObserver(o)
@@ -165,8 +204,13 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
             delay(75)
             pos = p.currentPosition
             if (pos >= end) {
-                p.pause()
-                playing = false
+                if (loop) {
+                    seek(begin)
+                    if (!p.isPlaying) p.start()
+                } else {
+                    p.pause()
+                    playing = false
+                }
             }
         }
     }
@@ -225,6 +269,7 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
         }
         Act(Tr("Start") + " " + m.clock(begin.toLong())) { if (pos < end) begin = pos }
         Act(Tr("End") + " " + m.clock(end.toLong())) { if (pos > begin) end = pos }
+        Act(if (loop) "Stop repeating" else "Repeat section", loop) { loop = !loop }
         Act("Replay section") {
             seek(begin)
             play()
@@ -268,14 +313,26 @@ fun Review(m: Model) {
         Act("Save", true) { m.save(e, "Insights") }
         Export(m, e, "Export audio")
         Export(m, e, "Export text")
-        Export(m, e, "Export report")
-        Export(m, e, "Export table")
+        Act("Reports") { m.reports(listOf(e), 0) }
+        if (e.session.isNotBlank()) {
+            val all by m.entries.collectAsState()
+            all.firstOrNull { it.kind == "simulation" && it.session == e.session }
+                ?.let { s ->
+                    Act("Return to simulation", true, m.recognition == null && !m.busy) {
+                        m.work {
+                            m.dao.save(e)
+                            m.continueRound(s)
+                        }
+                    }
+                }
+        }
         if (m.recognition == null) Delete(m, e)
     }
     Split(
         {
             Panel { Playback(m, e, a) }
             Panel {
+                Details(m, e)
                 Field("Rename", e.title) { m.draft = e.copy(title = it) }
                 Text(e.prompt)
                 Field("Notes", e.note, 2) { m.draft = e.copy(note = it) }
@@ -291,13 +348,14 @@ fun Review(m: Model) {
                     e.body,
                     5,
                 ) {
-                    m.draft = e.copy(body = it)
+                    m.draft = e.changedText(it)
                 }
                 Import(m, true)
+                TranscriptTools(m, e)
                 if (e.original.isNotBlank()) {
                     Label(e.source)
                     Text(e.original)
-                    Act("Use the original text") { m.draft = e.copy(body = e.original) }
+                    Act("Use the original text") { m.draft = e.changedText(e.original) }
                 }
                 Act("Save", true) { m.save(e, "Insights") }
             }
@@ -337,6 +395,7 @@ fun Review(m: Model) {
                     )
                 )
                 Text(Tr("Possible fillers are dictionary matches. Review them in context."))
+                CoveragePanel(m, e)
                 Label("Reflection")
                 val advice =
                     when {

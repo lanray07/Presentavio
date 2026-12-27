@@ -1,8 +1,5 @@
 package com.presentavio
 
-import android.graphics.Color as AColor
-import android.graphics.Paint
-import android.graphics.pdf.PdfDocument
 import androidx.activity.compose.*
 import androidx.activity.result.contract.ActivityResultContracts.*
 import androidx.compose.foundation.*
@@ -57,9 +54,14 @@ fun Import(m: Model, transcript: Boolean) {
                     if (transcript)
                         m.draft =
                             if (m.draft.timing.isEmpty())
-                                m.draft.copy(body = s, original = s, source = "Imported text")
-                            else m.draft.copy(body = s)
-                    else if (m.screen == "Edit") m.draft = m.draft.copy(body = s)
+                                m.draft.changedText(s).copy(original = s, source = "Imported text")
+                            else m.draft.changedText(s)
+                    else if (m.screen == "Edit")
+                        m.draft =
+                            m.draft.copy(
+                                body = s,
+                                meta = m.draft.info().apply { remove("parts") }.toString(),
+                            )
                     else m.edit(Entry(body = s))
                 }
         }
@@ -80,61 +82,8 @@ fun report(e: Entry, include: Boolean): List<Pair<String, String>> {
     }
 }
 
-fun Model.pdf(e: Entry, include: Boolean, out: OutputStream) {
-    val doc = PdfDocument()
-    val paint = android.text.TextPaint(Paint.ANTI_ALIAS_FLAG)
-    var n = 0
-    fun page(): PdfDocument.Page {
-        val p = doc.startPage(PdfDocument.PageInfo.Builder(595, 842, ++n).create())
-        paint.color = AColor.rgb(21, 44, 62)
-        p.canvas.drawRect(0f, 0f, 595f, 110f, paint)
-        paint.color = AColor.WHITE
-        paint.textSize = 28f
-        p.canvas.drawText("Presentavio", 38f, 52f, paint)
-        paint.textSize = 14f
-        p.canvas.drawText(t("Detailed review") + "    " + date(e), 38f, 86f, paint)
-        paint.color = AColor.rgb(20, 89, 80)
-        p.canvas.drawText("$n", 530f, 810f, paint)
-        return p
-    }
-    var p = page()
-    var y = 138
-    for ((k, v) in
-        report(e, include) +
-            ("Estimated values" to
-                t(
-                    "Estimates use sound level and the text you provide. Background noise can affect results."
-                ))) {
-        paint.textSize = 16f
-        val layout =
-            android.text.StaticLayout.Builder.obtain(
-                    t(k) + "\n" + v,
-                    0,
-                    t(k).length + 1 + v.length,
-                    paint,
-                    518,
-                )
-                .build()
-        for (i in 0 until layout.lineCount) {
-            if (y > 760) {
-                doc.finishPage(p)
-                p = page()
-                y = 138
-            }
-            p.canvas.save()
-            p.canvas.translate(38f, y.toFloat())
-            p.canvas.clipRect(0, 0, 518, layout.getLineBottom(i) - layout.getLineTop(i))
-            p.canvas.translate(0f, -layout.getLineTop(i).toFloat())
-            layout.draw(p.canvas)
-            p.canvas.restore()
-            y += 23
-        }
-        y += 17
-    }
-    doc.finishPage(p)
-    doc.writeTo(out)
-    doc.close()
-}
+fun Model.pdf(e: Entry, include: Boolean, out: OutputStream) =
+    writePdf(sheet(listOf(e), 0, if (include) setOf(0) else emptySet()), out)
 
 @Composable
 fun Export(m: Model, e: Entry, label: String) {
@@ -238,6 +187,10 @@ fun pack(e: Entry) =
     JSONObject()
         .apply {
             put("kind", e.kind)
+            put("meta", e.meta)
+            put("session", e.session)
+            put("turn", e.turn)
+            put("confirmed", e.confirmed)
             put("title", e.title)
             put("body", e.body)
             put("note", e.note)
@@ -264,6 +217,10 @@ fun unpack(b: ByteArray) =
     with(JSONObject(b.decodeToString())) {
         Entry(
                 kind = getString("kind"),
+                meta = optString("meta", ""),
+                session = optString("session", ""),
+                turn = optInt("turn", 0),
+                confirmed = optBoolean("confirmed", false),
                 title = getString("title"),
                 body = getString("body"),
                 note = getString("note"),
@@ -283,7 +240,13 @@ fun unpack(b: ByteArray) =
                 gap = getInt("gap"),
                 prompt = getString("prompt"),
             )
-            .also { require(it.mode in 0..9 && it.kind in listOf("take", "answer", "script")) }
+            .also {
+                require(
+                    it.mode in 0..9 &&
+                        it.kind in
+                            listOf("take", "answer", "script", "simulation", "goal", "template")
+                )
+            }
     }
 
 fun Model.backup(list: List<Entry>, pass: String, stream: OutputStream) {
@@ -330,6 +293,7 @@ suspend fun Model.restore(pass: String, stream: InputStream) {
         return cipher(key, iv, index++, Cipher.DECRYPT_MODE)
             .doFinal(ByteArray(size).also(input::readFully))
     }
+    val groups = mutableMapOf<String, String>()
     val records = mutableListOf<Entry>()
     val files = mutableListOf<File>()
     try {
@@ -337,6 +301,14 @@ suspend fun Model.restore(pass: String, stream: InputStream) {
             val b = read()
             if (b.isEmpty()) break
             var e = unpack(b)
+            if (e.session.isNotBlank())
+                e =
+                    e.copy(
+                        session =
+                            groups.getOrPut(e.session) { java.util.UUID.randomUUID().toString() }
+                    )
+            require(e.turn in 0..10 && e.meta.length <= 150000 && e.target in 0..7200)
+            if (e.meta.isNotEmpty()) JSONObject(e.meta)
             if (e.kind == "take") {
                 val f = File(app.filesDir, e.id + ".pending")
                 files.add(f)
