@@ -1,0 +1,44 @@
+"""Validate the real two-hour Android run independently of generated WAV fixtures."""
+import csv
+import json
+import re
+from pathlib import Path
+
+
+def verify(log, rows):
+    if 'OK (1 test)' not in log:
+        raise ValueError('No successful Android endurance test')
+    values = {k:int(v) for k,v in re.findall(r'(durationMs|wallMs|checkpoints|bytes)=(\d+)',log)}
+    if values.get('durationMs') != 7_200_000 or values.get('bytes') != 230_400_044:
+        raise ValueError('Unexpected final duration or WAV size')
+    if values.get('wallMs',0) < 7_190_000 or values.get('checkpoints',0) < 479:
+        raise ValueError('Missing real-time capture or checkpoints')
+    samples = [{k:int(v) for k,v in r.items() if k != 'processPssKB' or int(v)>0} for r in rows]
+    if len(samples)<100 or samples[-1]['pcmFrames']<350_000:
+        raise ValueError('Incomplete independent file measurements')
+    for prev, current in zip(samples,samples[1:]):
+        if current['elapsedSeconds'] <= prev['elapsedSeconds'] or current['pcmFrames'] <= prev['pcmFrames']:
+            raise ValueError('Unexpected clock or sample discontinuity')
+    if any(r['fileBytes'] != 44 + 640*r['pcmFrames'] for r in samples):
+        raise ValueError('Incomplete PCM frame in snapshot')
+    pss = [r['processPssKB'] for r in samples if 'processPssKB' in r]
+    return dict(values, frames=360000, observedPssRangeKB=[min(pss),max(pss)] if pss else None,
+                samples=samples, status='PASS')
+
+
+if __name__ == '__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--version',required=True)
+    parser.add_argument('--page-bytes',type=int,required=True)
+    parser.add_argument('--serial',default='emulator-5590')
+    args=parser.parse_args()
+    log=Path(f'.work/endurance-{args.serial}.log').read_text(encoding='utf-8-sig')
+    with Path('.work/recording7200.csv').open(encoding='utf-8-sig') as f:
+        result=verify(log,csv.DictReader(f))
+    result.update(version=args.version,pageBytes=args.page_bytes,
+                  device='Muted Android 36 tablet emulator. Actual AudioRecord, 16 kHz mono PCM.',
+                  limits='No physical microphone or battery measurement. PSS observations are samples, not a continuous peak. Android instrumentation deletes its temporary recording after verification.')
+    Path('verification/recording-2h.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
+    print('Verified real-time two-hour take', {k:v for k,v in result.items() if k!='samples'})
+
