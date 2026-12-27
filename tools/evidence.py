@@ -17,10 +17,14 @@ for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
  units[suite.attrib['name']]=[t.attrib['name'] for t in suite.findall('testcase')]
 assert sum(map(len,units.values()))==46
 assert text(root/'airplane.log').strip()=='1'
-assert 'BUILD SUCCESSFUL' in text(check/'final-build.log')
+assert 'BUILD SUCCESSFUL' in text(root/'final-build.log')
 assert 'android.permission.INTERNET' not in text(root/'manifest.log')
 assert 'Verifies' in text(root/'signature.log')
-assert 'zipalign exit 0' in text(root/'native-check.txt')
+for report, page in [('native-check.txt',16384), ('native-debug.txt',16384), ('native-legacy32-unsigned.txt',4096)]:
+ content=text(root/report)
+ assert 'zipalign exit 0' in content and 'FAIL' not in content
+ assert content.count(f'PASS required={page}') == 8
+ (qa/report).write_text(content,encoding='utf8')
 apks={}
 for p in sorted(root.glob('*.apk')):
  sha=digest(p)
@@ -44,7 +48,11 @@ def speech(p):
  values['scriptOffsets']=json.loads(re.search(r'offsets=(\[.*?\])',follow)[1])
  values['lastWord']=int(follow.split('cursor=')[-1])
  return values
-data=dict(largeFontSeconds=result(root/'font-scale.log',2),version='1.2.1',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',17),sample='One synthetic English SAPI prompt. No human speech benchmark.',coldInstallEarlierBuild=speech(check/'asr-first.log'),finalRun=speech(check/'asr-final.log'),optionalModelImportSeconds=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
+data=dict(largeFontSeconds=result(root/'font-scale.log',2),version='1.2.1',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',17),sample='One synthetic English SAPI prompt. No human speech benchmark.',finalRun=speech(check/'asr-final.log'),optionalModelImportSeconds=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
+data['devicePageBytes']=int(text(root/'page-size.log').strip())
+data['twoHourFixtureRecoveryMs']=int(re.findall(r'twoHourRecoveryMs=(\d+)',text(root/'recovery.log'))[-1])
+data['nativeChecks']={'default':'16 KiB, arm64-v8a and x86_64','legacy32':'4 KiB only, armeabi-v7a and x86'}
+assert len(apks)==3
 (qa/'results.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
 print('Verified',len(apks),'APKs and',len(imports),'optional packs')
 

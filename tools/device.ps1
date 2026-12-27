@@ -24,6 +24,8 @@ if(!(Select-String -SimpleMatch 'OK (17 tests)' deliverables/android/final-devic
  throw 'Missing instrumentation results or failed test. See deliverables/android/final-device.log'
 }
 
+adb shell getconf PAGE_SIZE > deliverables/android/page-size.log
+adb logcat -d -s PresentavioQA:I | Select-String 'twoHourRecoveryMs=' | Select-Object -Last 1 > deliverables/android/recovery.log
 adb logcat -d -s PresentavioASR:I > .work/asr-final.log
 adb exec-out run-as com.presentavio.studio tar -cf - -C files examples > .work/examples.tar
 tar -xf .work/examples.tar -C deliverables
