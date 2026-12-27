@@ -1,0 +1,9 @@
+lib/arm64-v8a/libandroidx.graphics.path.so 16384 PASS required=16384
+lib/arm64-v8a/libdatastore_shared_counter.so 16384 PASS required=16384
+lib/arm64-v8a/libjnidispatch.so 16384 PASS required=16384
+lib/arm64-v8a/libvosk.so 16384 PASS required=16384
+lib/x86_64/libandroidx.graphics.path.so 16384 PASS required=16384
+lib/x86_64/libdatastore_shared_counter.so 16384 PASS required=16384
+lib/x86_64/libjnidispatch.so 16384 PASS required=16384
+lib/x86_64/libvosk.so 16384 PASS required=16384
+zipalign exit 0

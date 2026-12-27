@@ -1,6 +1,6 @@
-# Presentavio 1.2.0 · release review
+# Presentavio 1.2.1 · release review
 
-**BLOCKED** for submission. This is an engineering build of com.presentavio.studio, version code 3, minimum API 26 and target 36. No verified Fire tablet configuration, store transaction, approved production signature or human speech benchmark. No backend, ads, remote inference or connected inference fees.
+**BLOCKED** for submission. This is an engineering build of com.presentavio.studio, version codes 5 (default) and 4 (legacy), minimum API 26 and target 36. No verified Fire tablet configuration, store transaction, approved production signature or human speech benchmark. No backend, ads, remote inference or connected inference fees.
 
 ## Speech and storage
 
@@ -26,44 +26,44 @@ The [machine-readable results](results.json) contain APK hashes, exact unit case
 |---|---|---|---|
 | 1 | Overview | PASS | Native offline rehearsal studio, speech model manager, recording, playback and script reader |
 | 2 | Project | PASS | Repository root, app/src and app/schemas. Local project D:/App Projects/Presentavio |
-| 3 | Debug APK | PASS | Local deliverables/android/Presentavio-debug.apk, 94,015,583 bytes, debug signature verified |
-| 4 | Release APK | PASS | Local deliverables/android/Presentavio-release-unsigned.apk, 90,672,990 bytes. Production signing BLOCKED |
-| 5 | Build | PASS | JDK 17, SDK 36, Gradle 8.13. After python tools/bootstrap.py run ./gradlew --offline :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:assembleRelease with primed caches. Final build took 4m 53s. The seek synchronization update rebuilt the test APK only |
-| 6 | Automated tests | PASS | 42 unit and 13 Android tests. Eight more model import tests on the same debug build |
+| 3 | Debug APK | PASS | Presentavio-debug.apk, 73,881,646 bytes. Debug signature verified |
+| 4 | Release APK | PASS | Presentavio-release-unsigned.apk, 70,946,420 bytes. Presentavio-legacy32-unsigned.apk, 69,911,128 bytes. Production signing BLOCKED |
+| 5 | Build | PASS | JDK 17, SDK 36, Gradle 8.13. [Build commands and ABI targeting](DEVICE_SUPPORT.md) |
+| 6 | Automated tests | PASS | 46 JVM tests, 17 Android tests, 2 repeated checks at 200% font scale, 8 separate offline pack tests, 1 capture suite and native checker regression tests |
 | 7 | Physical Fire | BLOCKED | Zero Fire configurations verified. Only a muted 1280 × 800 API 36 x86_64 Android emulator |
-| 8 | Recording | PASS | Permission-granted recording, manual pause and resume, duration and WAV length. Real microphone fidelity NOT TESTED |
-| 9 | Playback | PASS | Synthetic WAV position, seeking and pause |
+| 8 | Recording | PASS | Muted recording with pause, activity recreation, periodic checkpoint and resume. Recovered an interrupted fixture across two launches. Hardware interruptions NOT TESTED |
+| 9 | Playback | PASS | Synthetic playback, pause and seek plus a seek to 1:59:55 in a two-hour generated WAV |
 | 10 | Recognition | PASS | Airplane-mode transcription, original text, word timings, backup serialization, unsupported-language result |
 | 11 | Provenance | PASS | Pinned public Vosk models and Maven runtime inputs in tools/bootstrap.py and speech-packs.json |
 | 12 | Licensing | BLOCKED | Upstream model terms checked. Commercial distribution and transitive notices review outstanding |
 | 13 | Languages | PASS | English on a synthetic fixture. Eight other models opened and accepted silence. Their transcription accuracy is NOT TESTED |
-| 14 | ASR performance | PASS | Final run decoded 17.027 s of synthetic English in 8.742 s. Earlier extraction took 10.043 s. Isolated emulator measurement |
+| 14 | ASR performance | PASS | Decoded 17.027 s of synthetic English in 14.309 s on this emulator |
 | 15 | Filler detection | PASS | Manual dictionary fixtures. ASR rendered “Um” as “I'm”. Automated recall on real recordings NOT TESTED |
 | 16 | Pause detection | PASS | Labelled frame tests only. Energy is affected by background noise |
 | 17 | Pace | PASS | Total and active duration, missing and zero cases. Minute buckets require original timed text |
 | 18 | Correction | PASS | Unit preservation and recalculation. Corrected text hides original word links |
-| 19 | Teleprompter | PASS | Automatic scroll, pause, saved position, options and mirror action. Rotation and pixel-level mirror NOT TESTED |
-| 20 | Following | PASS | English replay produced 17 forward offsets ending at word 34. Reader scroll and decoder startup tested separately. Human following NOT TESTED |
+| 19 | Teleprompter | PASS | Scroll, pause, activity recreation and mirror state with 1,400 repeated sentences. Physical rotation and mirror optical quality NOT TESTED |
+| 20 | Following | PASS | Replay produced 17 offsets ending at word 34. Decoder startup and reader scroll tested separately. Live human following NOT TESTED |
 | 21 | Modes | PASS | Ten mode configurations, structural and timing fixtures, interview outline reorder, add section, send to reader, and goal validation. Full rehearsals in every mode NOT TESTED |
 | 22 | Exercises | PASS | 100 distinct English prompts selected by the test, no pedagogical validation |
 | 23 | Audience | PASS | Three typed turns, response-based follow-up, history, summary and recorded answer with manual text on a muted emulator. Rule-based prompts and suggestions. Human relevance NOT TESTED |
 | 24 | Progress | PASS | Compatible and incompatible comparisons, date validation, numeric report samples and practice objectives. Longitudinal real histories NOT TESTED |
 | 25 | Backup | PASS | Encrypted round trip including session links and templates, incorrect password and audio. SQLite migrations from 1 and 2 with fixture rows. Large interrupted restore NOT TESTED |
 | 26 | System voice | BLOCKED | Manual fallback exercised. No compatible system voice engine verified for a production device |
-| 27 | Localization | PASS | 693 effective entries and 100 distinct exercise strings per locale across 19 locales, including fallback. Machine translations need native review |
+| 27 | Localization | PASS | 694 effective entries and 100 distinct exercise strings per locale across 19 locales, including fallback. Machine translations need native review |
 | 28 | Language analytics | NOT TESTED | Unicode and dictionary fixtures only. Verify segmentation, filler handling and bias by locale before claims |
 | 29 | Screenshots | PASS | Eight 1280 × 800 captures and eight 1920 × 1200 compositions per locale. Fire recapture and editorial approval outstanding |
 | 30 | Amazon | BLOCKED | Receipt ledger and unavailable-store fallback tested. No live or sandbox transaction or signed SKU setup |
 | 31 | AI | PASS | Vosk offline acoustic recognition. Coaching and audience logic use local rules. No generative service |
 | 32 | Connected costs | PASS | No remote inference configured, zero per-minute API charge. Distribution and QA costs excluded |
 | 33 | Privacy | PASS | No INTERNET permission, no QA audio in APKs, private models, explicit exports. System services can go online. Independent review NOT TESTED |
-| 34 | Performance | FAIL | ASR PSS 120,609 KB before and 226,605 KB after, not peak. 64-bit ELF and ZIP alignment passed. Both 32-bit Vosk libraries fail the 16 KB ELF check |
+| 34 | Performance | PASS | ASR PSS 120,623 KB before and 224,119 KB after. Default ELF and APK alignment 16 KiB. Compatibility build 4 KiB only. Runtime on 16 KiB systems NOT TESTED |
 | 35 | Remaining gates | BLOCKED | Physical Fire, signed candidate, Amazon setup and tests, rights, editorial, workflow and accuracy gaps |
 | 36 | Submission | BLOCKED | Do not submit this build |
 
 ### Interpretation
 
-The single synthetic English prompt had 34 reference tokens and 2 errors (5.88% word error on one input). This does not establish accuracy for people, rooms or other languages. Each optional model rejected an invalid archive and passed verified import, native decoder startup, silence and removal on the debug build. Repeat on the signed candidate with native speech samples.
+The single synthetic English prompt had 34 reference tokens and 2 errors (5.88% on this input). This does not establish accuracy for people, rooms or other languages. Each optional model rejected an invalid archive and passed verified import, native decoder startup, silence and removal on the debug build. Repeat on the signed candidate with native speech samples.
 
 UI locales are en-GB, en-US, en-AU, es-ES, es-419, fr-FR, fr-CA, de-DE, it-IT, pt-BR, pt-PT, nl-NL, pl-PL, sv-SE, ja-JP, hi-IN, ar, tr-TR and id-ID. APKs and composed assets are local build outputs. Git contains the generation tools, source assets and metadata.
 
@@ -73,10 +73,14 @@ The [example set](./examples/README.md) covers ten report types in Android PDF, 
 
 Local templates cover job interviews, business, speeches, academic presentations, sales, weddings, content creation, impromptu speaking, podcasts and custom practice. The planner supports up to 24 sections. Audience runs allow 1–10 turns, 12 profiles and three difficulty settings. The response prompts use local word overlap, structure and timing rules. They cannot assess truth, personality or suitability for employment. Coverage checks up to 80 lines. A lexical match can miss a paraphrase or overcount a repetition. Review any suggested match. Save drafts before leaving the app.
 
-## Reliability observations
+## Recording and access
 
-The debug launch sample took 2,506 ms. Post-launch PSS was 75,609 KB. Android classified 3 of 3 startup frames as janky. This is too small a sample to characterize sustained performance. Android timed out two launch attempts on the loaded emulator during intermediate development. Confirm cold starts on constrained Fire hardware before release. The first full run failed one playback timing assertion. The replacement test waits for seek completion on a paused player and checks the requested position within 200 ms. The full rerun passed. The 32-bit Vosk libraries require 4 KB-compatible devices or a newly aligned build.
+WAV data uses complete 20 ms frames. The recorder combines short reads, updates the length header and syncs every 15 seconds, on pause and at completion. It checks available space before starting and once per recorded second. An interrupted recording can still lose buffered data. Failed database inserts leave the file available for recovery. Recovered orphan files cannot reconstruct unsaved titles, script associations or notes. Backgrounding ends microphone capture. Activity recreation preserves it.
 
-Outstanding local QA includes background recovery, long recordings and scripts, large restores, scrolling speed and loop timing under load, complete tier-boundary and permission journeys, and accessibility checks. Re-run the [acceptance matrix](ACCEPTANCE.md) against the signed candidate. No end-to-end production readiness claim.
+The generated two-hour test file contained 360,000 frames, primarily silence, and a final nonzero frame. Repair took 4,705 ms on the emulator. Duration, last frame and playback seek were checked. A different fixture with a stale length header and a partial final frame survived two activity launches with one database entry. These tests do not measure two hours of continuous microphone use, thermal load, battery consumption or flash wear.
 
-The screenshot fixture initially refused to run because automatic recovery found an orphaned test WAV after the failed playback check. The audio bytes matched the synthetic source. The successful capture run used an empty test profile. All 152 captured images and 152 compositions passed file checks. Locale-by-locale visual approval remains outstanding.
+Settings switches and report checkboxes group labels with the control. Headings, recording state, adjustable reader controls, chart descriptions and playback time expose accessibility semantics. The large-font repeat covers the settings switch and the reader controls on the test tablet. Manual TalkBack traversal, keyboard-only navigation, RTL reading order and clipping across all translations remain outstanding.
+
+The debug launch sample took 3,417 ms with 80,247 KB PSS. Android flagged 4 of 4 sampled startup frames as janky. These numbers are observations on an emulator. Cold starts and frame pacing on Fire hardware remain outstanding.
+
+Both 32-bit Vosk libraries still have 4096-byte load alignment and are confined to the separate compatibility APK. The default check rejects that APK. No native library bytes were patched. The test emulator used 4096-byte pages. See [device requirements](DEVICE_SUPPORT.md) for the build matrix and signed-device tests.

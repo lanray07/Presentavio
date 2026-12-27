@@ -1,0 +1,9 @@
+lib/armeabi-v7a/libandroidx.graphics.path.so 16384 PASS required=4096
+lib/armeabi-v7a/libdatastore_shared_counter.so 16384 PASS required=4096
+lib/armeabi-v7a/libjnidispatch.so 16384 PASS required=4096
+lib/armeabi-v7a/libvosk.so 4096 PASS required=4096
+lib/x86/libandroidx.graphics.path.so 16384 PASS required=4096
+lib/x86/libdatastore_shared_counter.so 16384 PASS required=4096
+lib/x86/libjnidispatch.so 16384 PASS required=4096
+lib/x86/libvosk.so 4096 PASS required=4096
+zipalign exit 0

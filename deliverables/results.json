@@ -1,13 +1,18 @@
 {
-  "version": "1.2.0",
+  "largeFontSeconds": 21.891,
+  "version": "1.2.1",
   "artifacts": {
     "Presentavio-debug.apk": {
-      "bytes": 94015583,
-      "sha256": "6602fbbdfa27fda49f1d5d2d2cc2827450782e8ca28dd80f6996dcf8ccba3e98"
+      "bytes": 73881646,
+      "sha256": "72a1f6b36e3df4f8eb283ad9b73fc80ed45d304edcd07f234fed5ce18856a922"
+    },
+    "Presentavio-legacy32-unsigned.apk": {
+      "bytes": 69911128,
+      "sha256": "36ad3a7b60c0311563201602cd9e4541f1a6980b7308020a8ce7ba7fbc19529c"
     },
     "Presentavio-release-unsigned.apk": {
-      "bytes": 90672990,
-      "sha256": "0ba9b3c65bd122c5289cfdbb6b4d2eb01daed325107783c5c4e2985fa35574a5"
+      "bytes": 70946420,
+      "sha256": "2552d32b317aac327c7119f49d243f9296984eaac25ee709692a0d7d5ff845c1"
     }
   },
   "unitTests": {
@@ -18,12 +23,11 @@
       "duplicatePurchases",
       "cancellationWinsAcrossPages"
     ],
-    "com.presentavio.AlignmentTest": [
-      "repeatedPhrase",
-      "boundedMatching",
-      "stablePartial",
-      "skipAndRecover",
-      "badModel"
+    "com.presentavio.SessionTest": [
+      "twoHoursAtFrameResolution",
+      "lowStorageFailsBeforeTheReserveIsSpent",
+      "checkpointThenInterruptedWrite",
+      "invalidCheckpointPreservesFile"
     ],
     "com.presentavio.EngineTest": [
       "invalidImport",
@@ -48,6 +52,13 @@
       "textImport",
       "signedVariance"
     ],
+    "com.presentavio.AlignmentTest": [
+      "repeatedPhrase",
+      "boundedMatching",
+      "stablePartial",
+      "skipAndRecover",
+      "badModel"
+    ],
     "com.presentavio.StudioEngineTest": [
       "tenStructures",
       "uncertainty",
@@ -63,51 +74,19 @@
     ]
   },
   "device": "Android API 36 x86_64 tablet emulator, airplane mode, muted",
-  "instrumentationSeconds": 126.767,
+  "instrumentationSeconds": 224.174,
   "sample": "One synthetic English SAPI prompt. No human speech benchmark.",
-  "coldInstallEarlierBuild": {
-    "installMs": 10043.0,
-    "decodeMs": 16787.0,
-    "durationMs": 17027.0,
-    "reference": 34.0,
-    "errors": 2.0,
-    "WER": 0.058823529411764705,
-    "words": 34.0,
-    "marks": 34.0,
-    "beforeKB": 107822.0,
-    "afterKB": 209410.0,
-    "scriptOffsets": [
-      13,
-      16,
-      21,
-      25,
-      31,
-      35,
-      45,
-      69,
-      73,
-      79,
-      116,
-      121,
-      138,
-      153,
-      157,
-      165,
-      168
-    ],
-    "lastWord": 34
-  },
   "finalRun": {
-    "installMs": 0.0,
-    "decodeMs": 8742.0,
+    "installMs": 6425.0,
+    "decodeMs": 14309.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 120609.0,
-    "afterKB": 226605.0,
+    "beforeKB": 120623.0,
+    "afterKB": 224119.0,
     "scriptOffsets": [
       13,
       16,
@@ -130,14 +109,20 @@
     "lastWord": 34
   },
   "optionalModelImportSeconds": {
-    "es": 6.354,
-    "fr": 5.107,
-    "de": 11.689,
-    "it": 8.293,
-    "pl": 6.795,
-    "nl": 5.066,
-    "hi": 4.586,
-    "ja": 6.286
+    "es": 3.903,
+    "fr": 4.62,
+    "de": 6.377,
+    "it": 5.825,
+    "pl": 8.14,
+    "nl": 5.322,
+    "hi": 5.617,
+    "ja": 7.635
   },
-  "optionalTest": "Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim."
+  "optionalTest": "Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.",
+  "devicePageBytes": 4096,
+  "twoHourFixtureRecoveryMs": 4705,
+  "nativeChecks": {
+    "default": "16 KiB, arm64-v8a and x86_64",
+    "legacy32": "4 KiB only, armeabi-v7a and x86"
+  }
 }

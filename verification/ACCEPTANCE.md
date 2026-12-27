@@ -1,12 +1,12 @@
 # Verification scope
 
-See [release results](RELEASE_1.2.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
+See [release results](RELEASE_1.2.1.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
 | 1 Capture | PASS | Muted emulator, duration versus WAV length and frame count |
 | 2 Denied microphone | PASS | Earlier emulator denial and manual fallback. Repeat on Fire |
-| 3 Interrupted capture | NOT TESTED | Unit repair fixture covers truncated files. Interrupt a real recording |
+| 3 Interrupted capture | PASS | Stale WAV and truncated frame recovered across launches. Real audio focus loss NOT TESTED |
 | 4 Playback | PASS | Android player position, seek and pause on synthetic audio |
 | 5 Waveform | PASS | Synthetic signal peaks |
 | 6 Overall rate | PASS | Unit pace fixture |
@@ -27,7 +27,7 @@ See [release results](RELEASE_1.2.md) for the tested build. PASS in this matrix 
 | 21 Automatic scroll | PASS | Long script, nonzero saved position |
 | 22 Pause | PASS | Reader stops and restores Start action |
 | 23 Mirror | NOT TESTED | Action exercised, pixel parity outstanding |
-| 24 Rotation | NOT TESTED | Verify live position through recreation |
+| 24 Rotation | NOT TESTED | Recreation retained mirror state and a nonzero reading position. Physical orientation change outstanding |
 | 25 Following | PASS | Synthetic replay reached last token |
 | 26 Uncertain following | PASS | Repeated, unrelated and low-confidence phrases rejected |
 | 27 Shared microphone | NOT TESTED | Verify live response to speech on physical Fire while recording |
@@ -48,8 +48,8 @@ See [release results](RELEASE_1.2.md) for the tested build. PASS in this matrix 
 | 42 Encrypted restore | PASS | Android script, audio, session and answer links, templates and incorrect password |
 | 43 Voice commands | BLOCKED | Compatible system speech service needed |
 | 44 Model integrity | PASS | Bad hash rejected and pinned archives loaded in emulator |
-| 45 Low storage | NOT TESTED | Exercise filesystem exhaustion and recovery |
-| 46 Large script | NOT TESTED | Functional scroll checked. Sustained frame and memory profile outstanding |
+| 45 Low storage | PASS | Synthetic available-space boundaries for start and ongoing recording. Actual disk exhaustion NOT TESTED |
+| 46 Large script | PASS | Automatic scrolling and pause on a large script, plus adjustable reader controls at 200% scale. Sustained editing latency NOT TESTED |
 | 47 Report privacy | PASS | Private markers absent from 30 generated examples |
 | 48 Prompt injection | NOT TESTED | Hostile question and formula fixtures passed. Review imported text across all output paths |
 
