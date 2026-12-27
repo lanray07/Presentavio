@@ -7,7 +7,7 @@ from zipfile import ZipFile
 root = Path("deliverables")
 android = root / "android"
 manifest = (android / "manifest.log").read_text(encoding="utf-8-sig")
-assert "name='com.presentavio.studio' versionCode='5' versionName='1.2.1'" in manifest
+assert "name='com.presentavio.studio' versionCode='7' versionName='1.2.2'" in manifest
 assert "application-debuggable" not in manifest
 permissions = set(re.findall(r"uses-permission: name='([^']+)'", manifest))
 assert permissions == {

@@ -15,7 +15,7 @@ for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
  suite=ET.parse(p).getroot()
  assert all(suite.attrib[f]=='0' for f in ('failures','errors','skipped'))
  units[suite.attrib['name']]=[t.attrib['name'] for t in suite.findall('testcase')]
-assert sum(map(len,units.values()))==46
+assert sum(map(len,units.values()))==48
 assert text(root/'airplane.log').strip()=='1'
 assert 'BUILD SUCCESSFUL' in text(root/'final-build.log')
 assert 'android.permission.INTERNET' not in text(root/'manifest.log')
@@ -48,7 +48,7 @@ def speech(p):
  values['scriptOffsets']=json.loads(re.search(r'offsets=(\[.*?\])',follow)[1])
  values['lastWord']=int(follow.split('cursor=')[-1])
  return values
-data=dict(largeFontSeconds=result(root/'font-scale.log',2),version='1.2.1',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',17),sample='One synthetic English SAPI prompt. No human speech benchmark.',finalRun=speech(check/'asr-final.log'),optionalModelImportSeconds=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
+data=dict(largeFontSeconds=result(root/'font-scale.log',2),version='1.2.2',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',17),sample='One synthetic English SAPI prompt. No human speech benchmark.',finalRun=speech(check/'asr-final.log'),optionalModelImportSeconds=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
 data['devicePageBytes']=int(text(root/'page-size.log').strip())
 data['twoHourFixtureRecoveryMs']=int(re.findall(r'twoHourRecoveryMs=(\d+)',text(root/'recovery.log'))[-1])
 data['nativeChecks']={'default':'16 KiB, arm64-v8a and x86_64','legacy32':'4 KiB only, armeabi-v7a and x86'}

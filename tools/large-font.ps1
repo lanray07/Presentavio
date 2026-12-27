@@ -1,7 +1,8 @@
+param([string]$Serial='emulator-5590')
 # Run only on the disposable test AVD. Restore the prior font scale on every exit.
 $ErrorActionPreference='Stop'
 . ./env.ps1
-$env:ANDROID_SERIAL='emulator-5590'
+$env:ANDROID_SERIAL=$Serial
 if((adb shell getprop ro.boot.qemu).Trim() -ne '1'){throw 'Dedicated emulator required'}
 $old=(adb shell settings get system font_scale).Trim()
 if($old -notmatch '^(null|[0-9]+(\.[0-9]+)?)$'){throw 'Cannot determine original font size'}

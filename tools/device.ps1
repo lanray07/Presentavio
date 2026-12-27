@@ -1,5 +1,7 @@
+param([string]$Serial='emulator-5590',[int]$PageBytes=4096)
 . ./env.ps1
-$env:ANDROID_SERIAL="emulator-5590"
+$env:ANDROID_SERIAL=$Serial
+if([int](adb shell getconf PAGE_SIZE) -ne $PageBytes){throw "Unexpected emulator page size"}
 if((adb shell getprop ro.boot.qemu).Trim() -ne '1'){ throw 'Dedicated emulator required' }
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 if($LASTEXITCODE){throw 'App install failed'}
@@ -9,7 +11,7 @@ adb shell cmd connectivity airplane-mode enable
 adb shell settings get global airplane_mode_on > deliverables/android/airplane.log
 adb shell pm grant com.presentavio.studio android.permission.RECORD_AUDIO
 try {
- adb shell am instrument -w -e mutedEmulator yes -e class 'com.presentavio.StudioTest#navigation,com.presentavio.StudioTest#recordsAndAudio,com.presentavio.PracticeTest,com.presentavio.RecognitionTest,com.presentavio.AdvancedTest,com.presentavio.SessionDeviceTest,com.presentavio.RecoveryDeviceTest' com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner *> deliverables/android/final-device.log
+ adb shell am instrument -w -e expectedPageBytes $PageBytes -e mutedEmulator yes -e class 'com.presentavio.StudioTest#navigation,com.presentavio.StudioTest#recordsAndAudio,com.presentavio.PracticeTest,com.presentavio.RecognitionTest,com.presentavio.AdvancedTest,com.presentavio.SessionDeviceTest,com.presentavio.RecoveryDeviceTest' com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner *> deliverables/android/final-device.log
 }finally{
  adb shell pm revoke com.presentavio.studio android.permission.RECORD_AUDIO
 }

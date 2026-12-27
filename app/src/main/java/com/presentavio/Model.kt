@@ -6,7 +6,6 @@ import androidx.compose.runtime.*
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.*
-import androidx.room.Room
 import androidx.room.withTransaction
 import java.io.File
 import java.util.Locale
@@ -21,14 +20,25 @@ val tabs = listOf("Home", "Practise", "Scripts", "Insights", "More")
 fun Application.asset(name: String) = assets.open(name).bufferedReader().use { it.readText() }
 
 class Model(val app: Application) : AndroidViewModel(app) {
-    val db =
-        Room.databaseBuilder(app, Studio::class.java, "studio.db")
-            .addMigrations(migrate1to2, migrate2to3)
-            .build()
-    val dao = db.records()
-    val entries = dao.all().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-    val store = (app as PresentavioApp).billing
-    val speech = OfflineSpeech(app)
+    private val owner = app as PresentavioApp
+    val db
+        get() = owner.studio
+
+    val dao
+        get() = db.records()
+
+    var libraryReady by mutableStateOf(false)
+        private set
+
+    val entries =
+        flow { emitAll(dao.all()) }
+            .flowOn(Dispatchers.IO)
+            .onEach { libraryReady = true }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val store
+        get() = owner.billing
+
+    val speech by lazy { OfflineSpeech(app) }
     var packRevision by mutableIntStateOf(0)
     var match by mutableIntStateOf(-1)
     var preparingReader by mutableStateOf(false)
@@ -76,13 +86,18 @@ class Model(val app: Application) : AndroidViewModel(app) {
         return p.code == "en" || speech.installed(p)
     }
 
-    val modes = JSONArray(app.asset("modes.json"))
-    val langs = app.asset("locales.txt").trim().split(" ")
+    val modes
+        get() = owner.modes
+
+    val langs
+        get() = owner.languages
+
     val device = Locale.getDefault()
-    val defaultLang =
+    val defaultLang by lazy {
         langs.firstOrNull { it == device.toLanguageTag() }
             ?: langs.firstOrNull { it.substringBefore('-') == device.language }
             ?: "en-GB"
+    }
     var prefs by mutableStateOf(emptyPreferences())
 
     fun get(k: String, f: String = "") = prefs[stringPreferencesKey(k)] ?: f
@@ -98,7 +113,8 @@ class Model(val app: Application) : AndroidViewModel(app) {
     val speaking
         get() = get("speech", defaultLang)
 
-    val translations = java.util.concurrent.ConcurrentHashMap<String, JSONObject>()
+    val translations
+        get() = owner.translations
 
     fun t(key: String, language: Locale = locale): String {
         val code =
@@ -228,8 +244,20 @@ class Model(val app: Application) : AndroidViewModel(app) {
         }
     }
 
+    var allowCapture = false
+
     fun start() {
         if (capture != null || busy || recognition != null) return
+        if (!libraryReady) {
+            // Do not lose a record tap or evaluate the free quota against a loading library.
+            val route = screen
+            work {
+                withTimeout(15000) { snapshotFlow { libraryReady }.first { it } }
+                busy = false
+                if (screen == route && allowCapture) start()
+            }
+            return
+        }
         if (mode > 2 && !pro) {
             open("Premium")
             return
@@ -328,6 +356,7 @@ class Model(val app: Application) : AndroidViewModel(app) {
                 val result =
                     withContext(Dispatchers.IO) {
                         try {
+                            writeSession(file(e), e)
                             c.run(e)
                         } catch (failure: Exception) {
                             interrupted = true
@@ -345,6 +374,7 @@ class Model(val app: Application) : AndroidViewModel(app) {
                             else "Microphone unavailable. Check permission and try again."
                     } else {
                         dao.save(result)
+                        withContext(Dispatchers.IO) { sessionFile(file(e)).delete() }
                         edit(result)
                         if (interrupted || c.interrupted)
                             message = "Recording interrupted. Check the recovered audio."
@@ -361,7 +391,10 @@ class Model(val app: Application) : AndroidViewModel(app) {
                 listener?.cancel()
                 alignment = null
                 match = -1
-                if (c.discard) file(e).delete()
+                withContext(NonCancellable + Dispatchers.IO) {
+                    if (c.discard) file(e).delete()
+                    if (!file(e).exists()) sessionFile(file(e)).delete()
+                }
                 capture = null
             }
         }
@@ -369,35 +402,53 @@ class Model(val app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            prefs = app.settings.data.first()
-            mode = get("mode", "2").toInt()
-            // Snapshot orphan candidates before allowing a new recording to start.
             val candidates =
-                withContext(Dispatchers.IO) {
-                    app.filesDir.listFiles()?.filter { it.extension == "wav" }.orEmpty()
+                async(Dispatchers.IO) {
+                    app.filesDir.listFiles().orEmpty().filter {
+                        it.extension == "wav" || it.extension == "pending"
+                    }
                 }
+            prefs = app.settings.data.first()
+            mode = get("mode", "2").toIntOrNull()?.takeIf { it in 0..9 } ?: 2
+            withContext(Dispatchers.IO) { t("Home") }
+            // Snapshot before enabling capture. Never scan a WAV currently being written.
+            val files = candidates.await()
             screen = if (get("ready") == "1") "Home" else "Welcome"
-            if (candidates.isEmpty()) return@launch
-            withContext(Dispatchers.IO) {
-                val ids = dao.all().first().map { it.id }.toSet()
-                candidates
-                    .filter { it.nameWithoutExtension !in ids }
-                    .forEach { f ->
-                        runCatching {
-                            dao.save(
-                                recover(
-                                    f,
-                                    Entry(
-                                        id = f.nameWithoutExtension,
-                                        kind = "take",
-                                        title = t("Recovered recording"),
-                                        lang = speaking,
-                                    ),
-                                )
+            if (files.isNotEmpty())
+                withContext(Dispatchers.IO) {
+                    val ids = dao.recordedIds().toSet()
+                    files
+                        .filter { it.extension == "pending" }
+                        .forEach {
+                            if (
+                                it.nameWithoutExtension in ids ||
+                                    !File(app.filesDir, it.nameWithoutExtension + ".wav").exists()
                             )
+                                it.delete()
+                        }
+                    for (f in files) {
+                        if (f.extension != "wav" || f.nameWithoutExtension in ids) continue
+                        ensureActive()
+                        try {
+                            val fallback =
+                                Entry(
+                                    id = f.nameWithoutExtension,
+                                    kind = "take",
+                                    title = t("Recovered recording"),
+                                    lang = speaking,
+                                )
+                            val take = recover(f, readSession(f, fallback))
+                            dao.save(take)
+                            sessionFile(f).delete()
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            // Preserve unreadable data for retry and keep the rest of the library
+                            // usable.
+                            withContext(Dispatchers.Main) { message = errorText }
                         }
                     }
-            }
+                }
         }
     }
 

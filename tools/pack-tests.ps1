@@ -1,6 +1,7 @@
+param([string]$Serial='emulator-5590')
 . ./env.ps1
 $ErrorActionPreference="Stop"
-$env:ANDROID_SERIAL='emulator-5590'
+$env:ANDROID_SERIAL=$Serial
 if((adb shell getprop ro.boot.qemu).Trim() -ne '1'){throw 'Requires a disposable emulator'}
 $runner='com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner'
 foreach($code in 'es','fr','de','it','pl','nl','hi','ja'){

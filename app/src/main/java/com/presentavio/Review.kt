@@ -63,9 +63,13 @@ fun Summary(m: Model, takes: List<Entry>) {
             )
         }
     }
-    val a = remember(takes.first()) { Metrics(takes.first()) }
-    Stat("Words per minute", m.num(a.wpm))
-    Stat("Possible fillers", m.num(a.fillers))
+    val latest = takes.first()
+    val summary by produceState<Metrics?>(null, latest) {
+        value = null
+        value = withContext(Dispatchers.Default) { Metrics(latest) }
+    }
+    Stat("Words per minute", m.num(summary?.wpm))
+    Stat("Possible fillers", m.num(summary?.fillers))
 }
 
 @Composable

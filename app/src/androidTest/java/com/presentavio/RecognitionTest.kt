@@ -18,6 +18,11 @@ class RecognitionTest {
         runBlocking<Unit> {
             val inst = InstrumentationRegistry.getInstrumentation()
             val app = inst.targetContext
+            val page = android.system.Os.sysconf(android.system.OsConstants._SC_PAGESIZE)
+            Log.i("PresentavioASR", "runtimePageBytes=$page")
+            InstrumentationRegistry.getArguments().getString("expectedPageBytes")?.let {
+                assertEquals(it.toLong(), page)
+            }
             val engine = OfflineSpeech(app)
             val pack = engine.pack("en-GB")!!
             val file = File(app.cacheDir, "garden.wav")

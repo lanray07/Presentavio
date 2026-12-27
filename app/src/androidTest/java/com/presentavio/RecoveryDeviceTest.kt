@@ -17,6 +17,8 @@ class RecoveryDeviceTest {
         val id = UUID.randomUUID().toString()
         val file = File(context.filesDir, "$id.wav")
         check(file.createNewFile())
+        val pending = Entry(id=id, kind="take", title="Lost rehearsal", script="Our town", session="group", turn=2, lang="de-DE", target=95)
+        writeSession(file, pending)
         var cleanup: Records? = null
         try {
             RandomAccessFile(file, "rw").use { out ->
@@ -37,6 +39,12 @@ class RecoveryDeviceTest {
                         }
                     }
                     assertEquals(30000L, take.duration)
+                    assertEquals(pending.title, take.title)
+                    assertEquals(pending.script, take.script)
+                    assertEquals(pending.session, take.session)
+                    assertEquals(pending.turn, take.turn)
+                    assertEquals(pending.lang, take.lang)
+                    assertEquals(pending.target, take.target)
                     assertEquals(1500, take.levels.size)
                     assertEquals(960044L, file.length())
                     val data = ByteArray(44)
@@ -47,6 +55,7 @@ class RecoveryDeviceTest {
                 }
             }
         } finally {
+            sessionFile(file).delete()
             file.delete()
             runBlocking { cleanup?.remove(Entry(id = id)) }
         }

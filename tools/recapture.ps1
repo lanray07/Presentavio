@@ -1,7 +1,8 @@
+param([string]$Serial='emulator-5590')
 # Only rerun failed frames from the dedicated emulator that produced the original batch.
 $ErrorActionPreference='Stop'
 . ./env.ps1
-$env:ANDROID_SERIAL='emulator-5590'
+$env:ANDROID_SERIAL=$Serial
 if((adb shell getprop ro.boot.qemu).Trim() -ne '1'){throw 'Requires dedicated emulator'}
 $redo=([string](Get-Content -Raw .work/redo.txt)).Trim()
 if(!$redo){return}

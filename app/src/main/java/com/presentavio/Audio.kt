@@ -83,7 +83,8 @@ fun requireRecordingSpace(available: Long, starting: Boolean) {
 
 class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)? = null) {
     @Volatile var stop = false
-    @Volatile var interrupted = false
+    @Volatile
+    var interrupted = false
         private set
 
     fun interrupt() {
@@ -125,38 +126,46 @@ class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)
                     rec.startRecording()
                     check(rec.recordingState == AudioRecord.RECORDSTATE_RECORDING)
                     val levels = ByteArrayOutputStream()
-                    while (!stop && levels.size() < MAX_FRAMES) {
-                        if (paused) {
-                            feed?.invoke(shortArrayOf())
-                            rec.stop()
+                    SessionWriter(out).use { writer ->
+                        while (!stop && levels.size() < MAX_FRAMES) {
+                            if (paused) {
+                                feed?.invoke(shortArrayOf())
+                                rec.stop()
+                                filled = 0
+                                writer.pause()
+                                while (paused && !stop) {
+                                    writer.checkHealth()
+                                    Thread.sleep(40)
+                                }
+                                if (stop) break
+                                rec.startRecording()
+                                check(rec.recordingState == AudioRecord.RECORDSTATE_RECORDING)
+                            }
+                            val n = rec.read(raw, filled, raw.size - filled)
+                            check(n > 0)
+                            if (paused) {
+                                filled = 0
+                                continue
+                            }
+                            filled += n
+                            if (filled < raw.size) continue
                             filled = 0
-                            out.checkpoint(levels.size())
-                            while (paused && !stop) Thread.sleep(40)
-                            if (stop) break
-                            rec.startRecording()
-                            check(rec.recordingState == AudioRecord.RECORDSTATE_RECORDING)
+                            pcm.rewind()
+                            pcm.put(raw)
+                            writer.append(b.array())
+                            if (feed != null) feed.invoke(raw.copyOf())
+                            val level = rms(raw, raw.size)
+                            levels.write(level)
+                            if (levels.size() % 5 == 0) meter.value = levels.size() * 20 to level
+
+                            if (levels.size() % 50 == 0)
+                                requireRecordingSpace(
+                                    file.parentFile!!.usableSpace,
+                                    starting = false,
+                                )
                         }
-                        val n = rec.read(raw, filled, raw.size - filled)
-                        check(n > 0)
-                        if (paused) {
-                            filled = 0
-                            continue
-                        }
-                        filled += n
-                        if (filled < raw.size) continue
-                        filled = 0
-                        pcm.rewind()
-                        pcm.put(raw)
-                        out.write(b.array())
-                        if (feed != null) feed.invoke(raw.copyOf())
-                        val level = rms(raw, raw.size)
-                        levels.write(level)
-                        if (levels.size() % 5 == 0) meter.value = levels.size() * 20 to level
-                        if (levels.size() % CHECKPOINT_FRAMES == 0) out.checkpoint(levels.size())
-                        if (levels.size() % 50 == 0) requireRecordingSpace(file.parentFile!!.usableSpace, starting = false)
+                        require(levels.size() > 0)
                     }
-                    require(levels.size() > 0)
-                    out.checkpoint(levels.size())
                     return e.copy(levels = levels.toByteArray(), duration = levels.size() * 20L)
                 }
             } finally {

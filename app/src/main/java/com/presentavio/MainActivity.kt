@@ -27,18 +27,42 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
+import androidx.lifecycle.lifecycleScope
 import java.text.DateFormat
 import java.util.Locale
 import kotlin.math.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     val m: Model by viewModels()
     var engine: TextToSpeech? = null
 
+    private var refresh: Job? = null
+
     override fun onResume() {
         super.onResume()
-        m.store.connect()
+        m.allowCapture = true
+        // Billing is not needed to render the first screen.
+        refresh =
+            lifecycleScope.launch {
+                snapshotFlow { m.screen.isNotEmpty() }.first { it }
+                val choreographer = android.view.Choreographer.getInstance()
+                kotlinx.coroutines.suspendCancellableCoroutine<Unit> { continuation ->
+                    choreographer.postFrameCallback {
+                        if (continuation.isActive) continuation.resumeWith(Result.success(Unit))
+                    }
+                }
+                m.store.connect()
+            }
+    }
+
+    override fun onPause() {
+        m.allowCapture = false
+        refresh?.cancel()
+        super.onPause()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,7 +70,18 @@ class MainActivity : ComponentActivity() {
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         if (BuildConfig.DEBUG)
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
-        setContent { StudioUI(m) }
+        val model = m
+        setContent {
+            // Avoid constructing navigation, settings and the full theme for an empty route.
+            if (model.screen.isEmpty()) {
+                Box(Modifier.fillMaxSize().background(navy), contentAlignment = Alignment.Center) {
+                    Image(painterResource(R.drawable.logo), null, Modifier.size(72.dp))
+                }
+            } else {
+                StudioUI(model)
+                androidx.activity.compose.ReportDrawnWhen { model.libraryReady }
+            }
+        }
     }
 
     fun say(text: String) {

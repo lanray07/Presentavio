@@ -40,6 +40,8 @@ data class Entry(
 
 @Dao
 interface Records {
+    @Query("SELECT id FROM Entry WHERE kind = 'take'") suspend fun recordedIds(): List<String>
+
     @Query("SELECT * FROM Entry ORDER BY created DESC") fun all(): Flow<List<Entry>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun save(vararg e: Entry)

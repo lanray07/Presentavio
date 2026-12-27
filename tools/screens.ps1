@@ -1,6 +1,6 @@
 python tools/check_shots.py
 if($LASTEXITCODE){throw 'Frame check failed'}
-if((Get-Item .work/redo.txt).Length){./tools/recapture.ps1}
+if((Get-Item .work/redo.txt).Length){./tools/recapture.ps1 -Serial $env:ANDROID_SERIAL}
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $root=Join-Path $pwd 'deliverables/store-assets'
@@ -46,7 +46,7 @@ $manifest=foreach($locale in Get-ChildItem "$root/raw" -Directory){
  $out.Save((Join-Path $dest.FullName $file.Name),[Drawing.Imaging.ImageFormat]::Png)
  $screen.Dispose();$g.Dispose();$out.Dispose()
  }
- [pscustomobject]@{locale=$tag;version='1.2.1';device='Android 36 x86_64 AVD';capture="raw/$tag/$($file.Name)";pixels='1280x800';master="masters/$tag/$($file.Name)";masterPixels='1920x1200';review='NOT TESTED'}
+ [pscustomobject]@{locale=$tag;version='1.2.2';device='Android 36 x86_64 AVD';capture="raw/$tag/$($file.Name)";pixels='1280x800';master="masters/$tag/$($file.Name)";masterPixels='1920x1200';review='NOT TESTED'}
  }
  $layout.Dispose()
 }

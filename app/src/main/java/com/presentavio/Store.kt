@@ -2,12 +2,35 @@ package com.presentavio
 
 import android.app.Application
 import androidx.compose.runtime.*
+import androidx.room.Room
 import com.amazon.device.iap.*
 import com.amazon.device.iap.model.*
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.first
 
 const val SKU = "presentavio_premium_lifetime"
 
 class PresentavioApp : Application() {
+    // One connection pool and one asset cache per process, including activity recreation.
+    val studio by lazy {
+        Room.databaseBuilder(this, Studio::class.java, "studio.db")
+            .addMigrations(migrate1to2, migrate2to3)
+            .build()
+    }
+    val translations = java.util.concurrent.ConcurrentHashMap<String, org.json.JSONObject>()
+    val modes by lazy { org.json.JSONArray(asset("modes.json")) }
+    val languages by lazy { asset("locales.txt").trim().split(" ") }
+    private val startup = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    override fun onCreate() {
+        super.onCreate()
+        startup.launch { settings.data.first() }
+        startup.launch {
+            languages
+            modes
+        }
+    }
+
     val billing by lazy { Store(this) }
 }
 
