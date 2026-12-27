@@ -1,0 +1,58 @@
+{
+  "locale": "de-DE",
+  "title": "Presentavio – Aufmachungspraxis",
+  "shortDescription": "Übe Vorstellungsgespräche und Reden in Ruhe mit Aufnahmefunktion und einstellbarem Teleprompter.",
+  "longDescription": "Schreibe dein Skript und übe in deinem Tempo. Nimm dich auf und höre einzelne Abschnitte an. Ergänze ein Transkript, um dein Sprechtempo zu schätzen und wiederholte Formulierungen zu prüfen.\n\nFünf Aufnahmen und drei Skripte sind kostenlos.\n\nDie Schätzungen beruhen auf Lautstärke und eingegebenem Text. Hintergrundgeräusche können das Ergebnis beeinflussen.",
+  "features": [
+    "Redestudio",
+    "Probe starten",
+    "Wörter pro Minute",
+    "Vorstellungsgespräch",
+    "Teleprompter"
+  ],
+  "keywordCandidates": [
+    "Freies Reden",
+    "Teleprompter",
+    "Vorstellungsgespräch",
+    "Skriptbibliothek",
+    "Wörter pro Minute",
+    "Aufmachungspraxis"
+  ],
+  "releaseNotes": "Erste Veröffentlichung mit privaten Proben, Skripten und Playback.",
+  "privacyDraft": "Aufnahmen und Texte bleiben auf diesem Gerät, bis du sie exportierst. Der Sprachdienst deines Systems kann deine Stimme online übertragen. Nutze ihn nur, wenn du damit einverstanden bist.",
+  "support": "Um Hilfe zu erhalten, überprüfen Sie die Mikrofonberechtigung und den verfügbaren Speicher.",
+  "screens": [
+    {
+      "headline": "Bereite deinen Vortrag vor",
+      "caption": "Redestudio"
+    },
+    {
+      "headline": "Nimm deine Probe in Ruhe auf",
+      "caption": "Probe starten"
+    },
+    {
+      "headline": "Prüfe dein Sprechtempo",
+      "caption": "Wörter pro Minute"
+    },
+    {
+      "headline": "Übe Antworten fürs Vorstellungsgespräch",
+      "caption": "Vorstellungsgespräch"
+    },
+    {
+      "headline": "Lies vom Teleprompter ab",
+      "caption": "Teleprompter"
+    },
+    {
+      "headline": "Übe mit Publikumsfragen",
+      "caption": "Publikumsfragen"
+    },
+    {
+      "headline": "Verfolge deine Übungszeit",
+      "caption": "Fortschritt"
+    },
+    {
+      "headline": "Entdecke die Sprachbefehle",
+      "caption": "Sprachbefehle"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "en": {
+    "id": "vosk-model-small-en-us-0.15",
+    "bytes": 41205931,
+    "installed": 70898967,
+    "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498"
+  },
+  "es": {
+    "id": "vosk-model-small-es-0.42",
+    "bytes": 39817833,
+    "installed": 60286598,
+    "sha256": "09b239888f633ef2f0b4e09736e3d9936acfd810bc65d53fad45261762c6511f"
+  },
+  "fr": {
+    "id": "vosk-model-small-fr-0.22",
+    "bytes": 42233323,
+    "installed": 68483807,
+    "sha256": "cabf6180e177eb9b3a9a9d43a437bd5e549f3a7d09525e5d69a3fed787be12ad"
+  },
+  "de": {
+    "id": "vosk-model-small-de-0.15",
+    "bytes": 46499967,
+    "installed": 95621761,
+    "sha256": "b7e53c90b1f0a38456f4cd62b366ecd58803cd97cd42b06438e2c131713d5e43"
+  },
+  "it": {
+    "id": "vosk-model-small-it-0.22",
+    "bytes": 49665141,
+    "installed": 91299150,
+    "sha256": "9ec65e75861d1c6c2e457cccd932705340dcdf233f5b239f00733b4de0bf3267"
+  },
+  "pl": {
+    "id": "vosk-model-small-pl-0.22",
+    "bytes": 52979372,
+    "installed": 95652517,
+    "sha256": "c4cd16498ea544f446f9e9a55cbd602b71cfe5a2b6f2b0834d81e1b6fce15f0d"
+  },
+  "nl": {
+    "id": "vosk-model-small-nl-0.22",
+    "bytes": 40441176,
+    "installed": 68738604,
+    "sha256": "039811c3b829de64e4f123a9f684a53784005b212a346ac0b899dc7efce2ed0a"
+  },
+  "hi": {
+    "id": "vosk-model-small-hi-0.22",
+    "bytes": 44458845,
+    "installed": 82084166,
+    "sha256": "7c50a10866889f0ac21d912c20537a055a597ed09fc1d3e5bcd798f9f0017e48"
+  },
+  "ja": {
+    "id": "vosk-model-small-ja-0.22",
+    "bytes": 49704573,
+    "installed": 98852853,
+    "sha256": "efa092d280153a77615e9e0c7d7283e93e600de3d19d3bec686c57ef19d52eac"
+  }
+}

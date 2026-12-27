@@ -1,0 +1,16 @@
+component,source,purpose,packaged,supported_ASR,licence_or_dependency,status
+Android system recognition,https://developer.android.com/reference/android/speech/RecognizerIntent,voice commands only,no,none verified,device service terms,NOT TESTED
+Android TextToSpeech,https://developer.android.com/reference/android/speech/tts/TextToSpeech,local voice prompts,no,none,installed voice required,BLOCKED
+Argos packages,https://github.com/argosopentech/argospm-index,development translation only,no,none,check upstream package terms before regeneration,NOT TESTED
+Windows SAPI,local Windows QA,synthetic English playback fixture,androidTest only,none,exclude test assets from store distribution,NOT TESTED
+vosk-model-small-en-us-0.15,https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip,offline speech,yes,en,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+vosk-model-small-es-0.42,https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip,offline speech,optional ZIP,es,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+vosk-model-small-fr-0.22,https://alphacephei.com/vosk/models/vosk-model-small-fr-0.22.zip,offline speech,optional ZIP,fr,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+vosk-model-small-de-0.15,https://alphacephei.com/vosk/models/vosk-model-small-de-0.15.zip,offline speech,optional ZIP,de,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+vosk-model-small-it-0.22,https://alphacephei.com/vosk/models/vosk-model-small-it-0.22.zip,offline speech,optional ZIP,it,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+vosk-model-small-pl-0.22,https://alphacephei.com/vosk/models/vosk-model-small-pl-0.22.zip,offline speech,optional ZIP,pl,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+vosk-model-small-nl-0.22,https://alphacephei.com/vosk/models/vosk-model-small-nl-0.22.zip,offline speech,optional ZIP,nl,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+vosk-model-small-hi-0.22,https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip,offline speech,optional ZIP,hi,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+vosk-model-small-ja-0.22,https://alphacephei.com/vosk/models/vosk-model-small-ja-0.22.zip,offline speech,optional ZIP,ja,"Apache-2.0 per catalog, publisher review pending",NOT TESTED
+Vosk Android 0.3.75,https://github.com/alphacep/vosk-api,decoder,yes,see catalog,"Apache-2.0, native notices REVIEW",NOT TESTED
+JNA 5.18.1,https://github.com/java-native-access/jna,native bridge,yes,see catalog,"Apache-2.0 option, transitive review pending",NOT TESTED

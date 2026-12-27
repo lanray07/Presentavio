@@ -1,0 +1,11 @@
+es|Script=Guion|Restart=Reiniciar|Mirror=Espejo|Signal=Señal|Scroll=Desplazamiento|Rename=Cambiar nombre|Reset=Restablecer|Audio waveform=Forma de onda
+ar|Paused=متوقف مؤقتًا|Restart=إعادة التشغيل|Reflection=تأمل|Scroll=تمرير|Edit=تعديل|Confirm=تأكيد|Volume=مستوى الصوت|Audio waveform=الموجة الصوتية|Audio=الصوت|Impromptu speaking=خطابة مرتجلة|Podcast rehearsal=تدريب البودكاست
+de|Script=Skript|Scroll=Bildlauf|Edit=Bearbeiten
+hi|Corrected text=संशोधित पाठ
+id|Reset=Atur ulang|Pause timer=Jeda pewaktu
+it|Script=Testo|Outline=Scaletta|Paused=In pausa
+nl|Script=Tekst|Include transcript=Transcriptie opnemen|Follow-up=Vervolgvraag|Scroll=Schuiven|Reset=Herstellen
+pl|Paused=Wstrzymano|Reset=Resetuj|Audio=Dźwięk
+pt|Replay section=Repetir trecho
+sv|Delete=Ta bort|Outline=Disposition|Paused=Pausad|Finish=Avsluta|Restart=Börja om|Mirror=Spegla|Audience=Publik|Spoken feedback=Talad återkoppling|Scroll=Rulla|Edit=Redigera|Session=Pass|Practice session=Övningspass|Audio=Ljud
+tr|Time=Süre|Close=Kapat|Delete=Sil|Notes=Notlar|Outline=Taslak|Main points=Ana noktalar|Export text=Metni dışa aktar|Restore backup=Yedeği geri yükle|Resume=Devam et|Replay section=Bölümü yeniden oynat|Previous=Önceki|Reflection=Değerlendirme|Scroll=Kaydır|Duplicate=Çoğalt|Ready=Hazır|Add a note=Not ekle|Rename=Yeniden adlandır|Line spacing=Satır aralığı|Help=Yardım|Pause timer=Zamanlayıcıyı duraklat|Name=Ad|Transcript source=Döküm kaynağı|Questions=Sorular|Start over=Baştan başla

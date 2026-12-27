@@ -1,0 +1,58 @@
+{
+  "locale": "id-ID",
+  "title": "Presentavio – Praktek presentasi",
+  "shortDescription": "Berlatihlah untuk wawancara dan pidato secara pribadi dengan perekam dan teleprompter yang dapat disesuaikan.",
+  "longDescription": "Tulis naskah dan berlatihlah sesuai kecepatan Anda. Rekam dan dengarkan bagian yang dipilih. Tambahkan transkrip untuk memperkirakan kecepatan bicara dan meninjau frasa yang diulang.\n\nAnda dapat menyimpan lima rekaman dan tiga naskah secara gratis.\n\nPerkiraan menggunakan tingkat suara dan teks yang Anda berikan. Suara latar dapat memengaruhi hasil.",
+  "features": [
+    "Studio pidato",
+    "Mulai latihan",
+    "Kata per menit",
+    "Wawancara kerja",
+    "Teleprompter"
+  ],
+  "keywordCandidates": [
+    "Berbicara di depan umum",
+    "Teleprompter",
+    "Wawancara kerja",
+    "Pustaka naskah",
+    "Kata per menit",
+    "Praktek presentasi"
+  ],
+  "releaseNotes": "Pelepasan pertama dengan latihan pribadi, skrip dan pemutaran.",
+  "privacyDraft": "Rekaman dan teks tetap di perangkat ini kecuali Anda mengekspornya. Layanan suara sistem dapat mengirim suara Anda melalui internet. Gunakan hanya jika Anda setuju.",
+  "support": "Untuk bantuan, periksa ijin mikrofon dan penyimpanan yang tersedia.",
+  "screens": [
+    {
+      "headline": "Siapkan presentasi Anda",
+      "caption": "Studio pidato"
+    },
+    {
+      "headline": "Rekam latihan secara pribadi",
+      "caption": "Mulai latihan"
+    },
+    {
+      "headline": "Periksa kecepatan bicara Anda",
+      "caption": "Kata per menit"
+    },
+    {
+      "headline": "Berlatih untuk wawancara kerja",
+      "caption": "Wawancara kerja"
+    },
+    {
+      "headline": "Baca naskah dengan teleprompter",
+      "caption": "Teleprompter"
+    },
+    {
+      "headline": "Siapkan jawaban untuk audiens",
+      "caption": "Pertanyaan audiens"
+    },
+    {
+      "headline": "Pantau waktu latihan",
+      "caption": "Kemajuan berbicara"
+    },
+    {
+      "headline": "Jelajahi perintah suara",
+      "caption": "Perintah suara"
+    }
+  ]
+}

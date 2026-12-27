@@ -1,0 +1,333 @@
+package com.presentavio
+
+import android.app.Application
+import android.content.Context
+import androidx.compose.runtime.*
+import androidx.datastore.preferences.core.*
+import androidx.datastore.preferences.preferencesDataStore
+import androidx.lifecycle.*
+import androidx.room.Room
+import java.io.File
+import java.util.Locale
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+import org.json.*
+
+val Context.settings by preferencesDataStore("settings")
+const val errorText = "Could not complete this action. Check storage, permissions and file format."
+val tabs = listOf("Home", "Practise", "Scripts", "Insights", "More")
+
+fun Application.asset(name: String) = assets.open(name).bufferedReader().use { it.readText() }
+
+class Model(val app: Application) : AndroidViewModel(app) {
+    val db =
+        Room.databaseBuilder(app, Studio::class.java, "studio.db")
+            .addMigrations(migrate1to2)
+            .build()
+    val dao = db.records()
+    val entries = dao.all().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val store = (app as PresentavioApp).billing
+    val speech = OfflineSpeech(app)
+    var packRevision by mutableIntStateOf(0)
+    var match by mutableIntStateOf(-1)
+    var alignment by mutableStateOf<ScriptAlignment?>(null)
+    var recognition by mutableStateOf<Job?>(null)
+
+    fun transcribe(take: Entry) {
+        if (recognition != null || capture != null) return
+        progress = 0
+        recognition =
+            viewModelScope.launch {
+                try {
+                    val result =
+                        speech.process(file(take), take.lang) { n ->
+                            if (n != progress) progress = n
+                        }
+                    when (result) {
+                        is Processing.Complete -> {
+                            if (
+                                draft.id == take.id &&
+                                    screen == "Review" &&
+                                    draft.body == take.body &&
+                                    draft.original == take.original
+                            ) {
+                                val updated = result.result.applyTo(draft)
+                                draft = updated
+                                dao.save(updated)
+                            }
+                        }
+                        else -> message = "Automatic transcription is unavailable."
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    message = errorText
+                } finally {
+                    recognition = null
+                    packRevision++
+                }
+            }
+    }
+
+    fun followReady(): Boolean {
+        val p = speech.pack(speaking) ?: return false
+        return p.code == "en" || speech.installed(p)
+    }
+
+    val modes = JSONArray(app.asset("modes.json"))
+    val langs = app.asset("locales.txt").trim().split(" ")
+    val device = Locale.getDefault()
+    val defaultLang =
+        langs.firstOrNull { it == device.toLanguageTag() }
+            ?: langs.firstOrNull { it.substringBefore('-') == device.language }
+            ?: "en-GB"
+    var prefs by mutableStateOf(emptyPreferences())
+
+    fun get(k: String, f: String = "") = prefs[stringPreferencesKey(k)] ?: f
+
+    fun put(k: String, v: String) {
+        prefs = prefs.toMutablePreferences().apply { this[stringPreferencesKey(k)] = v }
+        viewModelScope.launch { app.settings.edit { it[stringPreferencesKey(k)] = v } }
+    }
+
+    val locale
+        get() = Locale.forLanguageTag(get("ui", defaultLang))
+
+    val speaking
+        get() = get("speech", defaultLang)
+
+    val translations = java.util.concurrent.ConcurrentHashMap<String, JSONObject>()
+
+    fun t(key: String, language: Locale = locale): String {
+        val code =
+            language.toLanguageTag().takeIf {
+                it in listOf("en-US", "en-AU", "es-419", "fr-CA", "pt-BR")
+            } ?: language.language.let { if (it == "in") "id" else it }
+        return translations
+            .getOrPut(code) {
+                runCatching { JSONObject(app.asset(code + ".json")) }.getOrDefault(JSONObject())
+            }
+            .optString(key, key)
+    }
+
+    var screen by mutableStateOf("")
+    var previous = "Home"
+    var draft by mutableStateOf(Entry())
+    var selected by mutableStateOf<Entry?>(null)
+    var mode by mutableIntStateOf(2)
+    var task by mutableIntStateOf(0)
+    var question by mutableIntStateOf(0)
+    var answer by mutableStateOf("")
+    var prior by mutableStateOf("")
+    var capture by mutableStateOf<Capture?>(null)
+    var message by mutableStateOf("")
+    var busy by mutableStateOf(false)
+    var progress by mutableIntStateOf(0)
+    var running by mutableStateOf(false)
+    val pro
+        get() = store.premium
+
+    val detail
+        get() = modes.getJSONObject(mode)
+
+    val title
+        get() = t(detail.getString("name"))
+
+    val exercise
+        get() =
+            get("role" + mode).let { role ->
+                val taskText =
+                    t(detail.getJSONArray("tasks").getString(task), Locale.forLanguageTag(speaking))
+                if (role.isBlank()) taskText else if (mode == 9) role else role + " · " + taskText
+            }
+
+    val seconds
+        get() = get("target").toIntOrNull() ?: detail.getInt("seconds")
+
+    val prompt
+        get() =
+            when (question) {
+                0 -> exercise
+                1,
+                2 ->
+                    t(
+                        detail.getJSONArray("questions").getString(question - 1),
+                        Locale.forLanguageTag(speaking),
+                    )
+                else -> followUp(prior, speaking) { t(it, Locale.forLanguageTag(speaking)) }
+            }
+
+    fun file(e: Entry) = File(app.filesDir, e.id + ".wav")
+
+    fun open(s: String) {
+        if (screen == "Review") recognition?.cancel()
+        previous = screen
+        screen = s
+        running = false
+    }
+
+    fun edit(e: Entry) {
+        draft = e
+        open(if (e.kind == "take") "Review" else "Edit")
+    }
+
+    fun work(block: suspend () -> Unit) {
+        viewModelScope.launch {
+            busy = true
+            try {
+                block()
+            } catch (x: Exception) {
+                message = errorText
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    fun save(e: Entry, next: String) {
+        work {
+            dao.save(e.copy(updated = System.currentTimeMillis()))
+            open(next)
+        }
+    }
+
+    fun delete(e: Entry) {
+        work {
+            if (file(e).exists()) check(file(e).delete())
+            dao.remove(e)
+            if (selected?.id == e.id) selected = null
+            open(if (e.kind == "take") "Insights" else "Scripts")
+        }
+    }
+
+    fun start() {
+        if (capture != null || busy || recognition != null) return
+        if (mode > 2 && !pro) {
+            open("Premium")
+            return
+        }
+        if (!pro && entries.value.count { it.kind == "take" } >= 5) {
+            open("Premium")
+            return
+        }
+        val e =
+            Entry(
+                kind = "take",
+                mode = mode,
+                title = selected?.title ?: title,
+                lang = speaking,
+                goal = get("goal"),
+                pace = get("pace").toIntOrNull() ?: 0,
+                target = seconds,
+                script = selected?.body.orEmpty(),
+                prompt = if (screen == "Audience") prompt else exercise,
+                dictionary = get("dict" + speaking),
+                threshold = get("threshold").toIntOrNull() ?: 400,
+                gap = get("gap").toIntOrNull() ?: 500,
+            )
+        val follow =
+            screen == "Teleprompter" &&
+                e.script.isNotBlank() &&
+                get("follow") == "1" &&
+                followReady()
+        val frames = if (follow) kotlinx.coroutines.channels.Channel<ShortArray>(150) else null
+        match = -1
+        val aligner = if (follow) ScriptAlignment(e.script, e.lang) else null
+        alignment = aligner
+        val c =
+            Capture(
+                app,
+                file(e),
+                frames?.let { queue ->
+                    { frame ->
+                        if (queue.trySend(frame).isFailure) {
+                            while (queue.tryReceive().isSuccess) {}
+                            queue.trySend(shortArrayOf())
+                        }
+                    }
+                },
+            )
+        val listener =
+            if (frames != null && aligner != null)
+                viewModelScope.launch {
+                    try {
+                        speech.follow(speech.pack(e.lang)!!, frames) { hypothesis, confidence ->
+                            if (!c.paused && !c.stop && alignment === aligner)
+                                aligner.advance(hypothesis, confidence)?.let { match = it }
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        message = "Automatic transcription is unavailable."
+                    } catch (e: LinkageError) {
+                        message = "Automatic transcription is unavailable."
+                    } finally {
+                        if (alignment === aligner) alignment = null
+                        packRevision++
+                    }
+                }
+            else null
+        capture = c
+        viewModelScope.launch {
+            try {
+                val result = withContext(Dispatchers.IO) { c.run(e) }
+                if (!c.discard) {
+                    dao.save(result)
+                    edit(result)
+                }
+            } catch (x: Exception) {
+                val recovered =
+                    withContext(Dispatchers.IO) { runCatching { recover(file(e), e) }.getOrNull() }
+                if (!c.discard && recovered != null) {
+                    dao.save(recovered)
+                    edit(recovered)
+                    message = "Recording interrupted. Check the recovered audio."
+                } else {
+                    file(e).delete()
+                    message = "Microphone unavailable. Check permission and try again."
+                }
+            } finally {
+                frames?.cancel()
+                listener?.cancel()
+                alignment = null
+                match = -1
+                if (c.discard) file(e).delete()
+                capture = null
+            }
+        }
+    }
+
+    init {
+        viewModelScope.launch {
+            prefs = app.settings.data.first()
+            mode = get("mode", "2").toInt()
+            screen = if (get("ready") == "1") "Home" else "Welcome"
+
+            withContext(Dispatchers.IO) {
+                val ids = dao.all().first().map { it.id }.toSet()
+                app.filesDir
+                    .listFiles()
+                    ?.filter { it.extension == "wav" && it.nameWithoutExtension !in ids }
+                    ?.forEach { f ->
+                        runCatching {
+                            dao.save(
+                                recover(
+                                    f,
+                                    Entry(
+                                        id = f.nameWithoutExtension,
+                                        kind = "take",
+                                        title = t("Recovered recording"),
+                                        lang = speaking,
+                                    ),
+                                )
+                            )
+                        }
+                    }
+            }
+        }
+    }
+
+    override fun onCleared() {
+        capture?.stop = true
+    }
+}

@@ -1,0 +1,58 @@
+{
+  "locale": "pt-BR",
+  "title": "Presentavio – Prática de apresentação",
+  "shortDescription": "Ensaie entrevistas e discursos em privado com um gravador e um teleprompter ajustável.",
+  "longDescription": "Escreva o texto e ensaie ao seu ritmo. Grave a sua voz e ouça os trechos que escolher. Adicione uma transcrição para estimar a velocidade da fala e rever frases repetidas.\n\nPode guardar cinco gravações e três textos gratuitamente.\n\nAs estimativas usam o nível de som e o texto fornecido. O ruído de fundo pode afetar os resultados.",
+  "features": [
+    "Estúdio de oratória",
+    "Iniciar ensaio",
+    "Palavras por minuto",
+    "Entrevista de emprego",
+    "Teleprompter"
+  ],
+  "keywordCandidates": [
+    "Falar em público",
+    "Teleprompter",
+    "Entrevista de emprego",
+    "Biblioteca de textos",
+    "Palavras por minuto",
+    "Prática de apresentação"
+  ],
+  "releaseNotes": "Primeiro lançamento com ensaios privados, scripts e reprodução.",
+  "privacyDraft": "As gravações e os textos ficam neste dispositivo, salvo se forem exportados. O serviço de voz do sistema pode enviar a sua voz pela Internet. Utilize apenas se concordar.",
+  "support": "Para obter ajuda, verifique a permissão do microfone e o armazenamento disponível.",
+  "screens": [
+    {
+      "headline": "Prepare sua apresentação",
+      "caption": "Estúdio de oratória"
+    },
+    {
+      "headline": "Grave um ensaio em privado",
+      "caption": "Iniciar ensaio"
+    },
+    {
+      "headline": "Confira o ritmo da fala",
+      "caption": "Palavras por minuto"
+    },
+    {
+      "headline": "Treine para entrevistas de emprego",
+      "caption": "Entrevista de emprego"
+    },
+    {
+      "headline": "Leia com o teleprompter",
+      "caption": "Teleprompter"
+    },
+    {
+      "headline": "Ensaie respostas ao público",
+      "caption": "Perguntas do público"
+    },
+    {
+      "headline": "Acompanhe o tempo de prática",
+      "caption": "Progresso"
+    },
+    {
+      "headline": "Explore os comandos de voz",
+      "caption": "Comandos de voz"
+    }
+  ]
+}

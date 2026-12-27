@@ -1,0 +1,58 @@
+{
+  "locale": "it-IT",
+  "title": "Presentavio – Pratica di presentazione",
+  "shortDescription": "Preparati a colloqui e discorsi in privato con il registratore e il teleprompter regolabile.",
+  "longDescription": "Scrivi il testo e fai le prove al tuo ritmo. Registrati e riascolta i passaggi che preferisci. Aggiungi una trascrizione per stimare la velocità con cui parli e individuare le frasi ripetute.\n\nPuoi salvare gratuitamente cinque registrazioni e tre testi.\n\nLe stime si basano sul livello sonoro e sul testo fornito. I rumori di fondo possono influire sui risultati.",
+  "features": [
+    "Studio di oratoria",
+    "Inizia la prova",
+    "Parole al minuto",
+    "Colloquio di lavoro",
+    "Teleprompter"
+  ],
+  "keywordCandidates": [
+    "Parlare in pubblico",
+    "Teleprompter",
+    "Colloquio di lavoro",
+    "Raccolta testi",
+    "Parole al minuto",
+    "Pratica di presentazione"
+  ],
+  "releaseNotes": "Prima release con prove private, script e riproduzione.",
+  "privacyDraft": "Le registrazioni e i testi restano sul dispositivo a meno che tu non li esporti. Il servizio vocale del sistema potrebbe inviare la tua voce tramite Internet. Usalo solo se acconsenti.",
+  "support": "Per l'aiuto, controllare il permesso del microfono e la memorizzazione disponibile.",
+  "screens": [
+    {
+      "headline": "Prepara la presentazione",
+      "caption": "Studio di oratoria"
+    },
+    {
+      "headline": "Registra una prova in privato",
+      "caption": "Inizia la prova"
+    },
+    {
+      "headline": "Controlla la velocità del parlato",
+      "caption": "Parole al minuto"
+    },
+    {
+      "headline": "Esercitati per un colloquio",
+      "caption": "Colloquio di lavoro"
+    },
+    {
+      "headline": "Leggi dal teleprompter",
+      "caption": "Teleprompter"
+    },
+    {
+      "headline": "Preparati alle domande del pubblico",
+      "caption": "Domande del pubblico"
+    },
+    {
+      "headline": "Tieni traccia del tempo di pratica",
+      "caption": "Progressi"
+    },
+    {
+      "headline": "Scopri i comandi vocali",
+      "caption": "Comandi vocali"
+    }
+  ]
+}

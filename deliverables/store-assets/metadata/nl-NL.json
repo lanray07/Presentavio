@@ -1,0 +1,58 @@
+{
+  "locale": "nl-NL",
+  "title": "Presentavio – Presentatiepraktijk",
+  "shortDescription": "Oefen sollicitaties en toespraken in alle rust met een recorder en een instelbare teleprompter.",
+  "longDescription": "Schrijf je tekst en oefen in je eigen tempo. Neem jezelf op en beluister de delen die je kiest. Voeg een transcriptie toe om je spreektempo te schatten en herhalingen te bekijken.\n\nJe kunt vijf opnamen en drie teksten gratis opslaan.\n\nDe schattingen gebruiken het geluidsniveau en je tekst. Achtergrondgeluid kan de resultaten beïnvloeden.",
+  "features": [
+    "Spreekstudio",
+    "Oefening starten",
+    "Woorden per minuut",
+    "Sollicitatiegesprek",
+    "Teleprompter"
+  ],
+  "keywordCandidates": [
+    "Spreken in het openbaar",
+    "Teleprompter",
+    "Sollicitatiegesprek",
+    "Teksten",
+    "Woorden per minuut",
+    "Presentatiepraktijk"
+  ],
+  "releaseNotes": "Eerste release met privé repetities, scripts en afspelen.",
+  "privacyDraft": "Opnamen en teksten blijven op dit apparaat tenzij je ze exporteert. De spraakdienst van je apparaat kan je stem via internet versturen. Gebruik deze alleen als je daarmee akkoord gaat.",
+  "support": "Voor hulp, controleer microfoon toestemming en beschikbare opslag.",
+  "screens": [
+    {
+      "headline": "Bereid je presentatie voor",
+      "caption": "Spreekstudio"
+    },
+    {
+      "headline": "Neem je oefensessie op",
+      "caption": "Oefening starten"
+    },
+    {
+      "headline": "Bekijk je spreektempo",
+      "caption": "Woorden per minuut"
+    },
+    {
+      "headline": "Oefen je sollicitatiegesprek",
+      "caption": "Sollicitatiegesprek"
+    },
+    {
+      "headline": "Lees van de teleprompter",
+      "caption": "Teleprompter"
+    },
+    {
+      "headline": "Oefen met publieksvragen",
+      "caption": "Publieksvragen"
+    },
+    {
+      "headline": "Houd je oefentijd bij",
+      "caption": "Voortgang"
+    },
+    {
+      "headline": "Ontdek de spraakopdrachten",
+      "caption": "Spraakopdrachten"
+    }
+  ]
+}

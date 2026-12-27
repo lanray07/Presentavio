@@ -1,0 +1,25 @@
+from pathlib import Path
+from zipfile import ZipFile,ZIP_DEFLATED,ZIP_STORED
+import json,csv
+from PIL import Image
+r=Path('deliverables')
+tags=Path('app/src/main/assets/locales.txt').read_text().split()
+assert len(tags)==19
+with (r/'store-assets/screenshots.csv').open(encoding='utf-8-sig') as f:assert len(list(csv.DictReader(f)))==152
+for tag in tags:
+ for kind,size in [('masters',(1920,1200)),('raw',(1280,800))]:
+  for i in range(1,9):
+   with Image.open(r/'store-assets'/kind/tag/f'0{i}.png') as im:
+    assert im.size==size
+    im.verify()
+print('PASS 152 captures and 152 masters')
+with ZipFile('Presentavio-source.zip','w',ZIP_DEFLATED) as z:
+ for k in ['.env.example','.gitignore','README.md','verification','.gitattributes','settings.gradle.kts','gradle.properties','gradlew','gradlew.bat','env.ps1','app/build.gradle.kts','app/src','app/schemas','gradle/wrapper','tools','deliverables/brand-assets','deliverables/AMAZON.md','deliverables/PRIVACY.md','deliverables/ASSETS.md','deliverables/ANALYSIS.md','deliverables/RELEASE_READINESS.md']:
+  p=Path(k)
+  for f in ([p] if p.is_file() else sorted(p.rglob('*'))):
+   if f.is_file() and f.suffix.lower() not in ('.pem','.wav','.jks','.p12','.keystore') and '__pycache__' not in str(f):z.write(f)
+with ZipFile('Presentavio-deliverables.zip','w',ZIP_STORED) as z:
+ for p in sorted(r.rglob('*')):
+  if p.is_file():z.write(p)
+for p in Path('.').glob('Presentavio-*.zip'):
+ with ZipFile(p) as z:assert not z.testzip();print(p,len(z.namelist()),p.stat().st_size)

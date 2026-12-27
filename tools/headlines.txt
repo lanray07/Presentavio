@@ -1,0 +1,14 @@
+en|Prepare your presentation|Record a private rehearsal|Check your speaking pace|Practise interview answers|Read from your teleprompter|Rehearse audience questions|Track your practice time|Explore voice shortcuts
+es|Prepara tu presentación|Graba un ensayo en privado|Revisa tu ritmo al hablar|Practica para una entrevista|Lee con el teleprónter|Ensaya preguntas del público|Consulta tu tiempo de práctica|Explora los comandos de voz
+fr|Préparez votre présentation|Enregistrez une répétition en privé|Vérifiez votre débit de parole|Préparez vos réponses en entretien|Lisez votre texte au prompteur|Anticipez les questions du public|Suivez votre temps de répétition|Découvrez les commandes vocales
+de|Bereite deinen Vortrag vor|Nimm deine Probe in Ruhe auf|Prüfe dein Sprechtempo|Übe Antworten fürs Vorstellungsgespräch|Lies vom Teleprompter ab|Übe mit Publikumsfragen|Verfolge deine Übungszeit|Entdecke die Sprachbefehle
+it|Prepara la presentazione|Registra una prova in privato|Controlla la velocità del parlato|Esercitati per un colloquio|Leggi dal teleprompter|Preparati alle domande del pubblico|Tieni traccia del tempo di pratica|Scopri i comandi vocali
+pt|Prepare a sua apresentação|Grave um ensaio em privado|Confira o ritmo da fala|Treine para entrevistas de emprego|Leia com o teleprompter|Ensaie respostas ao público|Acompanhe o tempo de prática|Explore os comandos de voz
+nl|Bereid je presentatie voor|Neem je oefensessie op|Bekijk je spreektempo|Oefen je sollicitatiegesprek|Lees van de teleprompter|Oefen met publieksvragen|Houd je oefentijd bij|Ontdek de spraakopdrachten
+pl|Przygotuj prezentację|Nagraj próbę w zaciszu domowym|Sprawdź tempo mówienia|Przećwicz rozmowę o pracę|Czytaj z promptera|Przećwicz pytania od publiczności|Śledź czas ćwiczeń|Poznaj polecenia głosowe
+sv|Förbered din presentation|Spela in när du övar|Kontrollera ditt taltempo|Öva inför jobbintervjun|Läs från din teleprompter|Öva på frågor från publiken|Följ din övningstid|Utforska röstkommandon
+ja|プレゼンの準備を始めよう|一人で練習して録音|話す速さをチェック|面接の受け答えを練習|プロンプターで原稿を読む|聴衆の質問に備えよう|練習時間を振り返る|音声コマンドを確認
+ar|حضّر عرضك التقديمي|سجّل تدريبك بخصوصية|راجع سرعة الإلقاء|تدرّب على مقابلات العمل|اقرأ من شاشة التلقين|استعدّ لأسئلة الجمهور|تابع وقت التدريب|استكشف الأوامر الصوتية
+hi|अपनी प्रस्तुति तैयार करें|अकेले अभ्यास करें और रिकॉर्ड करें|बोलने की गति देखें|इंटरव्यू के जवाबों का अभ्यास करें|टेलीप्रॉम्प्टर से पढ़ें|श्रोताओं के सवालों की तैयारी करें|अभ्यास का समय देखें|वॉइस कमांड जानें
+tr|Sunumunuzu hazırlayın|Provanızı kaydedin|Konuşma hızınızı kontrol edin|İş görüşmesine hazırlanın|Teleprompter ile okuyun|Dinleyici sorularına hazırlanın|Çalışma sürenizi izleyin|Sesli komutları keşfedin
+id|Siapkan presentasi Anda|Rekam latihan secara pribadi|Periksa kecepatan bicara Anda|Berlatih untuk wawancara kerja|Baca naskah dengan teleprompter|Siapkan jawaban untuk audiens|Pantau waktu latihan|Jelajahi perintah suara

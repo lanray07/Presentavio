@@ -1,0 +1,58 @@
+{
+  "locale": "fr-CA",
+  "title": "Presentavio – Pratique de présentation",
+  "shortDescription": "Préparez vos entretiens et vos discours en privé avec un enregistreur et un prompteur réglable.",
+  "longDescription": "Rédigez votre texte et répétez à votre rythme. Enregistrez une prise et réécoutez les passages de votre choix. Ajoutez une transcription pour estimer votre débit et repérer les expressions répétées.\n\nVous pouvez enregistrer gratuitement cinq prises et trois textes.\n\nLes estimations reposent sur le niveau sonore et le texte fourni. Le bruit ambiant peut influencer les résultats.",
+  "features": [
+    "Studio de prise de parole",
+    "Commencer la répétition",
+    "Mots par minute",
+    "Entrevue d’embauche",
+    "Prompteur"
+  ],
+  "keywordCandidates": [
+    "Prise de parole en public",
+    "Prompteur",
+    "Entrevue d’embauche",
+    "Bibliothèque de textes",
+    "Mots par minute",
+    "Pratique de présentation"
+  ],
+  "releaseNotes": "Première sortie avec répétitions privées, scripts et lecture.",
+  "privacyDraft": "Vos enregistrements et vos textes restent sur cet appareil sauf si vous les exportez. Le service vocal du système peut transmettre votre voix par Internet. Ne l’utilisez que si vous êtes d’accord.",
+  "support": "Pour obtenir de l'aide, vérifiez la permission du microphone et le stockage disponible.",
+  "screens": [
+    {
+      "headline": "Préparez votre présentation",
+      "caption": "Studio de prise de parole"
+    },
+    {
+      "headline": "Enregistrez une répétition en privé",
+      "caption": "Commencer la répétition"
+    },
+    {
+      "headline": "Vérifiez votre débit de parole",
+      "caption": "Mots par minute"
+    },
+    {
+      "headline": "Préparez vos réponses en entrevue",
+      "caption": "Entrevue d’embauche"
+    },
+    {
+      "headline": "Lisez votre texte au prompteur",
+      "caption": "Prompteur"
+    },
+    {
+      "headline": "Anticipez les questions du public",
+      "caption": "Questions du public"
+    },
+    {
+      "headline": "Suivez votre temps de répétition",
+      "caption": "Votre progression"
+    },
+    {
+      "headline": "Découvrez les commandes vocales",
+      "caption": "Commandes vocales"
+    }
+  ]
+}

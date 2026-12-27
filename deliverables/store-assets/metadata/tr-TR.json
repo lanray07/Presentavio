@@ -1,0 +1,58 @@
+{
+  "locale": "tr-TR",
+  "title": "Presentavio – Sunum uygulamaları",
+  "shortDescription": "Ses kaydedici ve ayarlanabilir teleprompter ile görüşme ve konuşmalarınızı kendi başınıza prova edin.",
+  "longDescription": "Metninizi yazın ve kendi hızınızda çalışın. Kayıt yapın ve seçtiğiniz bölümleri dinleyin. Konuşma hızınızı tahmin etmek ve tekrarlanan ifadeleri incelemek için döküm ekleyin.\n\nBeş kayıt ve üç metin ücretsizdir.\n\nTahminler ses düzeyine ve girdiğiniz metne dayanır. Arka plan gürültüsü sonuçları etkileyebilir.",
+  "features": [
+    "Konuşma stüdyosu",
+    "Provaya başla",
+    "Dakikadaki kelime sayısı",
+    "İş görüşmesi",
+    "Teleprompter"
+  ],
+  "keywordCandidates": [
+    "Topluluk önünde konuşma",
+    "Teleprompter",
+    "İş görüşmesi",
+    "Metin kitaplığı",
+    "Dakikadaki kelime sayısı",
+    "Sunum uygulamaları"
+  ],
+  "releaseNotes": "İlk olarak özel provalar, senaryolar ve oyun gerisi ile serbest bırakılır.",
+  "privacyDraft": "Dışa aktarmadığınız sürece kayıtlar ve metinler bu cihazda kalır. Sistem ses hizmeti sesinizi internet üzerinden gönderebilir. Yalnızca kabul ediyorsanız kullanın.",
+  "support": "Yardım için, mikrofon izni kontrol edin ve mevcut depolama.",
+  "screens": [
+    {
+      "headline": "Sunumunuzu hazırlayın",
+      "caption": "Konuşma stüdyosu"
+    },
+    {
+      "headline": "Provanızı kaydedin",
+      "caption": "Provaya başla"
+    },
+    {
+      "headline": "Konuşma hızınızı kontrol edin",
+      "caption": "Dakikadaki kelime sayısı"
+    },
+    {
+      "headline": "İş görüşmesine hazırlanın",
+      "caption": "İş görüşmesi"
+    },
+    {
+      "headline": "Teleprompter ile okuyun",
+      "caption": "Teleprompter"
+    },
+    {
+      "headline": "Dinleyici sorularına hazırlanın",
+      "caption": "Dinleyici soruları"
+    },
+    {
+      "headline": "Çalışma sürenizi izleyin",
+      "caption": "İlerleme"
+    },
+    {
+      "headline": "Sesli komutları keşfedin",
+      "caption": "Sesli komutlar"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "locale": "es-419",
+  "title": "Presentavio – Práctica de presentación",
+  "shortDescription": "Ensaya entrevistas y discursos en privado con una grabadora y un teleprónter ajustable.",
+  "longDescription": "Escribe tu guion y ensaya a tu ritmo. Grábate y escucha los fragmentos que elijas. Añade una transcripción para estimar la velocidad del habla y revisar frases repetidas.\n\nPuedes guardar cinco grabaciones y tres guiones gratis.\n\nLas estimaciones usan el nivel de sonido y el texto que proporcionas. El ruido de fondo puede afectar a los resultados.",
+  "features": [
+    "Estudio de oratoria",
+    "Empezar ensayo",
+    "Palabras por minuto",
+    "Entrevista laboral",
+    "Teleprónter"
+  ],
+  "keywordCandidates": [
+    "Hablar en público",
+    "Teleprónter",
+    "Entrevista laboral",
+    "Biblioteca de guiones",
+    "Palabras por minuto",
+    "Práctica de presentación"
+  ],
+  "releaseNotes": "Primer lanzamiento con ensayos privados, scripts y reproducción.",
+  "privacyDraft": "Las grabaciones y los textos permanecen en este dispositivo a menos que los exportes. El servicio de voz del sistema puede enviar tu voz por Internet. Úsalo solo si estás de acuerdo.",
+  "support": "Para obtener ayuda, consultar el permiso de micrófono y el almacenamiento disponible.",
+  "screens": [
+    {
+      "headline": "Prepara tu presentación",
+      "caption": "Estudio de oratoria"
+    },
+    {
+      "headline": "Graba un ensayo en privado",
+      "caption": "Empezar ensayo"
+    },
+    {
+      "headline": "Revisa tu ritmo al hablar",
+      "caption": "Palabras por minuto"
+    },
+    {
+      "headline": "Practica para una entrevista",
+      "caption": "Entrevista laboral"
+    },
+    {
+      "headline": "Lee con el teleprónter",
+      "caption": "Teleprónter"
+    },
+    {
+      "headline": "Ensaya preguntas del público",
+      "caption": "Preguntas del público"
+    },
+    {
+      "headline": "Consulta tu tiempo de práctica",
+      "caption": "Progreso al hablar"
+    },
+    {
+      "headline": "Explora los comandos de voz",
+      "caption": "Comandos de voz"
+    }
+  ]
+}

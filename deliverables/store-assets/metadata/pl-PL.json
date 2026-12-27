@@ -1,0 +1,58 @@
+{
+  "locale": "pl-PL",
+  "title": "Presentavio – Praktyka prezentacji",
+  "shortDescription": "Ćwicz rozmowy kwalifikacyjne i przemówienia w zaciszu domowym z dyktafonem i regulowanym prompterem.",
+  "longDescription": "Napisz tekst i ćwicz we własnym tempie. Nagraj wypowiedź i odsłuchaj wybrane fragmenty. Dodaj transkrypcję, aby oszacować tempo mówienia i sprawdzić powtórzenia.\n\nMożesz bezpłatnie zapisać pięć nagrań i trzy teksty.\n\nSzacunki opierają się na poziomie dźwięku i podanym tekście. Hałas w tle może wpływać na wyniki.",
+  "features": [
+    "Studio wystąpień",
+    "Rozpocznij próbę",
+    "Słowa na minutę",
+    "Rozmowa o pracę",
+    "Prompter"
+  ],
+  "keywordCandidates": [
+    "Wystąpienia publiczne",
+    "Prompter",
+    "Rozmowa o pracę",
+    "Biblioteka tekstów",
+    "Słowa na minutę",
+    "Praktyka prezentacji"
+  ],
+  "releaseNotes": "Pierwsze wydanie z prywatnych prób, skryptów i odtwarzania.",
+  "privacyDraft": "Nagrania i teksty pozostają na urządzeniu do czasu ich wyeksportowania. Systemowa usługa głosowa może przesyłać głos przez internet. Używaj jej tylko za swoją zgodą.",
+  "support": "Aby uzyskać pomoc, sprawdź pozwolenie na mikrofon i dostępne przechowywanie.",
+  "screens": [
+    {
+      "headline": "Przygotuj prezentację",
+      "caption": "Studio wystąpień"
+    },
+    {
+      "headline": "Nagraj próbę w zaciszu domowym",
+      "caption": "Rozpocznij próbę"
+    },
+    {
+      "headline": "Sprawdź tempo mówienia",
+      "caption": "Słowa na minutę"
+    },
+    {
+      "headline": "Przećwicz rozmowę o pracę",
+      "caption": "Rozmowa o pracę"
+    },
+    {
+      "headline": "Czytaj z promptera",
+      "caption": "Prompter"
+    },
+    {
+      "headline": "Przećwicz pytania od publiczności",
+      "caption": "Pytania publiczności"
+    },
+    {
+      "headline": "Śledź czas ćwiczeń",
+      "caption": "Postępy"
+    },
+    {
+      "headline": "Poznaj polecenia głosowe",
+      "caption": "Polecenia głosowe"
+    }
+  ]
+}

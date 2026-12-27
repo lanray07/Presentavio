@@ -1,0 +1,21 @@
+. ./env.ps1
+$env:ANDROID_SERIAL="emulator-5590"
+if((adb shell getprop ro.boot.qemu).Trim() -ne '1'){ throw 'Dedicated emulator required' }
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+if($LASTEXITCODE){throw 'App install failed'}
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+if($LASTEXITCODE){throw 'Test install failed'}
+adb shell cmd connectivity airplane-mode enable
+adb shell settings get global airplane_mode_on > deliverables/android/airplane.log
+adb shell pm grant com.presentavio.studio android.permission.RECORD_AUDIO
+try {
+ adb shell am instrument -w -e mutedEmulator yes -e class 'com.presentavio.StudioTest#navigation,com.presentavio.StudioTest#recordsAndAudio,com.presentavio.PracticeTest,com.presentavio.RecognitionTest' com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner *> deliverables/android/final-device.log
+}finally{
+ adb shell pm revoke com.presentavio.studio android.permission.RECORD_AUDIO
+}
+Get-Content deliverables/android/final-device.log -First 15
+adb exec-out run-as com.presentavio.studio cat files/report.pdf > deliverables/REHEARSAL_PERFORMANCE.pdf
+adb shell am start -W -n com.presentavio.studio/com.presentavio.MainActivity > deliverables/android/launch.log
+Start-Sleep -Seconds 3
+adb shell dumpsys meminfo com.presentavio.studio > deliverables/android/memory.log
+adb shell dumpsys gfxinfo com.presentavio.studio > deliverables/android/rendering.log
