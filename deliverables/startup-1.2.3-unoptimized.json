@@ -1,0 +1,198 @@
+{
+  "order": [
+    "1.2.1",
+    "1.2.2",
+    "1.2.3",
+    "1.2.3",
+    "1.2.2",
+    "1.2.1"
+  ],
+  "runs": {
+    "1.2.1": {
+      "samples": [
+        {
+          "launchMs": 1238,
+          "frames": 4,
+          "janky": 2,
+          "group": 1
+        },
+        {
+          "launchMs": 947,
+          "frames": 4,
+          "janky": 4,
+          "group": 1
+        },
+        {
+          "launchMs": 1650,
+          "frames": 1,
+          "janky": 1,
+          "group": 1
+        },
+        {
+          "launchMs": 1178,
+          "frames": 3,
+          "janky": 3,
+          "group": 1
+        },
+        {
+          "launchMs": 1005,
+          "frames": 3,
+          "janky": 3,
+          "group": 6
+        },
+        {
+          "launchMs": 835,
+          "frames": 4,
+          "janky": 3,
+          "group": 6
+        },
+        {
+          "launchMs": 980,
+          "frames": 4,
+          "janky": 3,
+          "group": 6
+        },
+        {
+          "launchMs": 1049,
+          "frames": 4,
+          "janky": 4,
+          "group": 6
+        }
+      ],
+      "medianLaunchMs": 1027.0,
+      "frames": 27,
+      "janky": 23
+    },
+    "1.2.2": {
+      "samples": [
+        {
+          "launchMs": 1274,
+          "frames": 2,
+          "janky": 2,
+          "group": 2,
+          "fullyDrawnMs": 1445
+        },
+        {
+          "launchMs": 908,
+          "frames": 2,
+          "janky": 2,
+          "group": 2,
+          "fullyDrawnMs": 1021
+        },
+        {
+          "launchMs": 1128,
+          "frames": 2,
+          "janky": 2,
+          "group": 2,
+          "fullyDrawnMs": 1238
+        },
+        {
+          "launchMs": 1024,
+          "frames": 2,
+          "janky": 2,
+          "group": 2,
+          "fullyDrawnMs": 1105
+        },
+        {
+          "launchMs": 1297,
+          "frames": 1,
+          "janky": 1,
+          "group": 5,
+          "fullyDrawnMs": 1297
+        },
+        {
+          "launchMs": 947,
+          "frames": 2,
+          "janky": 2,
+          "group": 5,
+          "fullyDrawnMs": 1056
+        },
+        {
+          "launchMs": 1116,
+          "frames": 2,
+          "janky": 2,
+          "group": 5,
+          "fullyDrawnMs": 1216
+        },
+        {
+          "launchMs": 1030,
+          "frames": 2,
+          "janky": 2,
+          "group": 5,
+          "fullyDrawnMs": 1141
+        }
+      ],
+      "medianLaunchMs": 1073.0,
+      "medianFullyDrawnMs": 1178.5,
+      "frames": 15,
+      "janky": 15
+    },
+    "1.2.3": {
+      "samples": [
+        {
+          "launchMs": 1059,
+          "frames": 3,
+          "janky": 2,
+          "group": 3,
+          "fullyDrawnMs": 1199
+        },
+        {
+          "launchMs": 1228,
+          "frames": 2,
+          "janky": 2,
+          "group": 3,
+          "fullyDrawnMs": 1245
+        },
+        {
+          "launchMs": 1207,
+          "frames": 3,
+          "janky": 2,
+          "group": 3,
+          "fullyDrawnMs": 1341
+        },
+        {
+          "launchMs": 1061,
+          "frames": 3,
+          "janky": 3,
+          "group": 3,
+          "fullyDrawnMs": 1250
+        },
+        {
+          "launchMs": 1334,
+          "frames": 1,
+          "janky": 1,
+          "group": 4,
+          "fullyDrawnMs": 1334
+        },
+        {
+          "launchMs": 1237,
+          "frames": 2,
+          "janky": 2,
+          "group": 4,
+          "fullyDrawnMs": 1238
+        },
+        {
+          "launchMs": 1014,
+          "frames": 3,
+          "janky": 2,
+          "group": 4,
+          "fullyDrawnMs": 1140
+        },
+        {
+          "launchMs": 940,
+          "frames": 3,
+          "janky": 2,
+          "group": 4,
+          "fullyDrawnMs": 1047
+        }
+      ],
+      "medianLaunchMs": 1134.0,
+      "medianFullyDrawnMs": 1241.5,
+      "frames": 20,
+      "janky": 16
+    }
+  },
+  "startupComparison": "FAIL",
+  "method": "Same API 36 x86_64 4 KiB emulator. Software graphics, preserved app data. Locally test-signed release copies. Install and compile speed-profile, one warm-up then four am start -S -W cold starts per group. Five seconds settled before gfxinfo.",
+  "limits": "Initial display includes the loading view. Fully drawn requires the destination composition and initial library. 1.2.1 lacks this signal. Emulator timings include host load. Physical devices and frame pacing need separate testing."
+}

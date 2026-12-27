@@ -1,18 +1,18 @@
 {
-  "largeFontSeconds": 16.467,
-  "version": "1.2.2",
+  "largeFontSeconds": 8.062,
+  "version": "1.2.3",
   "artifacts": {
     "Presentavio-debug.apk": {
-      "bytes": 73898030,
-      "sha256": "55e32d3bfc0408c84fb203643bd818c32c1eeb088b20fb5b9a9d965b5351e354"
+      "bytes": 77341732,
+      "sha256": "145daf3afc3ce93f71bcbf9e3c124820f3f82ff8b0fb22b6d9f585acee971682"
     },
     "Presentavio-legacy32-unsigned.apk": {
-      "bytes": 69927508,
-      "sha256": "62e41a85bcdeb4d7dd75323607be8fb0ad8cda18fc986e3128993b271e868e01"
+      "bytes": 63947316,
+      "sha256": "2e626cd2892f8f1fdaa77f4dd3d1a74457276e4802dfa13f1a5cddbc226b470f"
     },
     "Presentavio-release-unsigned.apk": {
-      "bytes": 70962800,
-      "sha256": "d8ca0c5db312959f01e5ea3fd44a31e8446a03dbad167bbe14a92e2045b84b64"
+      "bytes": 64982608,
+      "sha256": "1fdc165b35754f4104664707160c95113a045c55568413d52283f935c4a774c5"
     }
   },
   "unitTests": {
@@ -21,13 +21,6 @@
       "lowStorageFailsBeforeTheReserveIsSpent",
       "checkpointThenInterruptedWrite",
       "invalidCheckpointPreservesFile"
-    ],
-    "com.presentavio.BillingTest": [
-      "rejectWrongItem",
-      "repurchase",
-      "otherAccount",
-      "duplicatePurchases",
-      "cancellationWinsAcrossPages"
     ],
     "com.presentavio.AlignmentTest": [
       "repeatedPhrase",
@@ -75,22 +68,29 @@
       "customQuestion",
       "reorder",
       "summariesUseOnlyInput"
+    ],
+    "com.presentavio.BillingTest": [
+      "rejectWrongItem",
+      "repurchase",
+      "otherAccount",
+      "duplicatePurchases",
+      "cancellationWinsAcrossPages"
     ]
   },
   "device": "Android API 36 x86_64 tablet emulator, airplane mode, muted",
-  "instrumentationSeconds": 157.925,
+  "instrumentationSeconds": 119.757,
   "sample": "One synthetic English SAPI prompt. No human speech benchmark.",
   "finalRun": {
-    "installMs": 3268.0,
-    "decodeMs": 7380.0,
+    "installMs": 0.0,
+    "decodeMs": 7311.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 129350.0,
-    "afterKB": 235485.0,
+    "beforeKB": 128150.0,
+    "afterKB": 234399.0,
     "scriptOffsets": [
       13,
       16,
@@ -113,23 +113,23 @@
     "lastWord": 34
   },
   "optionalModelImportSeconds": {
-    "es": 5.726,
-    "fr": 8.881,
-    "de": 7.514,
-    "it": 5.26,
-    "pl": 10.734,
-    "nl": 4.394,
-    "hi": 4.975,
-    "ja": 11.531
+    "es": 2.851,
+    "fr": 2.949,
+    "de": 3.13,
+    "it": 3.04,
+    "pl": 3.091,
+    "nl": 2.318,
+    "hi": 2.608,
+    "ja": 3.05
   },
   "optionalTest": "Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.",
   "devicePageBytes": 16384,
-  "enduranceSeconds": 126.492,
+  "enduranceSeconds": 123.292,
   "endurance": {
-    "durationMs": 120500,
-    "wallMs": 120840,
+    "durationMs": 120200,
+    "wallMs": 120142,
     "checkpoints": 8,
-    "bytes": 3856044
+    "bytes": 3846444
   },
   "acceleratedWriter": {
     "frames": 360000,
@@ -139,15 +139,15 @@
   "arm64TranslationSmoke": "PASS",
   "arm64TranslatedRun": {
     "installMs": 0.0,
-    "decodeMs": 38581.0,
+    "decodeMs": 12484.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 100329.0,
-    "afterKB": 236339.0,
+    "beforeKB": 100238.0,
+    "afterKB": 241420.0,
     "scriptOffsets": [
       13,
       16,
@@ -169,9 +169,24 @@
     ],
     "lastWord": 34
   },
-  "twoHourFixtureRecoveryMs": 2868,
+  "twoHourFixtureRecoveryMs": 1824,
   "nativeChecks": {
     "default": "16 KiB, arm64-v8a and x86_64",
     "legacy32": "4 KiB only, armeabi-v7a and x86"
-  }
+  },
+  "layout": {
+    "white": 3412.0,
+    "mirrored": 3178.0,
+    "original": 376.0,
+    "editedCharacters": 57424.0,
+    "editMs": 1446.0,
+    "rotationBefore": 2600.0,
+    "rotationAfter": 3824.0
+  },
+  "releaseSpeechPages": [
+    4096,
+    16384
+  ],
+  "realtimeRecording": "recording-2h.json",
+  "startup": "startup-1.2.3.json"
 }

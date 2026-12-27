@@ -1,13 +1,13 @@
 # Device compatibility and release checks
 
-Presentavio 1.2.2 uses two separate APK builds. Both require Android API 26 or later. Receipt and signing setup are identical. The publisher must verify the actual ABIs and page size on each intended Fire model before assigning a build. A 64-bit processor can run a 32-bit operating system.
+Presentavio 1.2.3 uses two separate APK builds. Both require Android API 26 or later. Receipt and signing setup are identical. The publisher must verify the actual ABIs and page size on each intended Fire model before assigning a build. A 64-bit processor can run a 32-bit operating system.
 
 | Build | Version code | Android ABIs | Native page alignment target |
 |---|---:|---|---|
-| Default | 7 | arm64-v8a, x86_64 | 16 KiB |
-| Compatibility | 6 | armeabi-v7a, x86 | 4 KiB only |
+| Default | 9 | arm64-v8a, x86_64 | 16 KiB |
+| Compatibility | 8 | armeabi-v7a, x86 | 4 KiB only |
 
-The default build excludes the two upstream Vosk 32-bit objects with 4096-byte load alignment. They remain unmodified in the compatibility build. Nothing rewrites the ELF header, disables a failed check or assumes that ZIP padding can fix load segments. Use the compatibility build only for older 4 KiB devices supporting a listed 32-bit ABI. On devices supporting both APKs the newer version code belongs to the 64-bit build. Both builds upgrade from version 3 when signed with the same authorized key. Do not use the compatibility APK to downgrade version 7.
+The default build excludes the two upstream Vosk 32-bit objects with 4096-byte load alignment. They remain unmodified in the compatibility build. Nothing rewrites the ELF header, disables a failed check or assumes that ZIP padding can fix load segments. Use the compatibility build only for older 4 KiB devices supporting a listed 32-bit ABI. On devices supporting both APKs the newer version code belongs to the 64-bit build. Both builds upgrade from version 3 when signed with the same authorized key. Do not use the compatibility APK to downgrade version 9.
 
 ## Reproduce
 
@@ -31,19 +31,21 @@ Create a disposable tablet AVD. The Windows scripts expect PowerShell 7 and `env
 
 Run `./tools/verify16.ps1 -Serial emulator-5592 -Seconds 120` with the optional speech packs already staged. This suite requires an empty library and changes test device permissions and airplane mode. It checks the page size again using sysconf inside the speech test, verifies reporting and runs real-time muted capture. Use `./tools/translated-arm.ps1` only on a disposable emulator with ARM64 translation. It reinstalls the debug and test APKs for that architecture and restores x86_64 afterwards. Translation cannot establish physical ARM64 support.
 
-Use `./tools/startup.ps1 -Tag original` and `./tools/startup.ps1 -Tag updated` on the same 4 KiB AVD before and after upgrading from 1.2.1. Give each version one prior launch. Use the same protocol for the release pair below, then run `python tools/startup_results.py` to create the combined comparison. Keep the emulator idle and do not touch the controls during sampling.
-
 ## Startup profiles
 
 The release baseline profile includes Presentavio startup classes and methods alongside the libraries’ profiles. After a set of cold starts on a disposable Android 36 emulator, use `adb shell pm dump-profiles --dump-classes-and-methods com.presentavio.studio` and `adb pull /data/misc/profman/com.presentavio.studio-primary.prof.txt .work/profile.txt`. Run `python tools/startup_profile.py .work/profile.txt` to regenerate application rules. Review the diff and rebuild both release APKs. The filter retains startup-marked app, AndroidX and Kotlin methods and declaring classes, excludes the debug BuildConfig initializer, and rejects a dump missing the activity launch. Run `python tools/check_profile.py` after building both variants with the pinned Android Gradle plugin.
 
-For release timing, keep a copy of the 1.2.1 default unsigned release. Use Android Build Tools apksigner to sign disposable copies of that APK and the 1.2.2 default unsigned release with the same Android test key as the debug app. Store only those temporary copies as `.work/previous-test.apk` and `.work/current-test.apk`. Do not use distribution keys. On the dedicated 4 KiB userdebug AVD run `./tools/release-startup.ps1`. This installs 1.2.2 first, then 1.2.1 using the emulator’s downgrade support, and restores the debug APK in a finally block. Each sample group requires a successful ProfileInstaller broadcast and speed-profile compilation. The initial app-only profile trial is archived as the first-current and first-previous sample groups. To reproduce those inputs, filter to com/presentavio classes and methods and repeat the release pair before measuring the final profile. Repeat on physical devices before making launch-time claims. Fresh sideloads may not have compiled profiles on first use.
+For the 1.2.3 comparison, sign only disposable copies of the default release builds using the same debug key as the emulator's debug app. Store the copies in `.work/previous-test.apk` (1.2.1), `.work/current-expanded.apk` (1.2.2) and `.work/new16.apk` (1.2.3). Never use distribution keys. With an idle 4 KiB userdebug AVD and the debug app installed, run `./tools/compare-startup.ps1`. It preserves app data during upgrades and downgrades and restores the debug build on exit. Each group checks ProfileInstaller and Android compilation, warms the version once and collects four cold starts. The second pass reverses the order. The full studio signal requires settings, destination composition and initial library readiness. App version 1.2.1 has no full studio signal. The older pairwise scripts reproduce the archived 1.2.2 experiment only.
+
+Run `./tools/layout-tests.ps1` on an idle 1280 × 800 disposable emulator with both debug APKs installed. This suite rotates the emulator, compares rendered text pixels, measures a large imported edit, and checks Arabic layout. Always run it separately from recording.
 
 ## Recording stress checks
 
 After assembling debug with JDK 17, run `./tools/writer-stress.ps1` from the project root on Windows. Keep 250 MB free on the project drive. This starts a small JVM using the compiled app classes. It writes a unique sequence number into each 20 ms frame, waits for disk progress every 100 frames, then verifies the final WAV header, length and all PCM bytes. It removes the temporary audio on exit. This checks the two-hour frame limit at accelerated speed. It excludes AudioRecord, UI, battery and timing behavior.
 
 For real-time testing on a muted disposable emulator with no saved sessions, run `./tools/endurance.ps1 -Serial emulator-5592 -Seconds 7200`. It grants microphone access for the test and restores the previous grant on exit. The test deletes its own take. Use the shorter 120 second run for routine regression checks.
+
+For independent monitoring, run `Get-Date -Format o | Set-Content .work/start7200.txt` just before starting the 7,200-second test. Once recording starts, run `./tools/watch-recording.ps1 -Serial emulator-5590` in a second PowerShell session, replacing the serial if needed. Use an empty test library. Run `python tools/recording_evidence.py --version 1.2.2 --page-bytes 4096 --serial emulator-5590` with the actual installed version, page size and emulator serial. The validator rejects short tests, missing checkpoints, inconsistent WAV lengths and stalled sample counts. The trace stores sizes, timestamps and occasional memory readings. No audio is exported.
 
 ## Device validation
 

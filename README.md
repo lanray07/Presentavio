@@ -1,6 +1,10 @@
 # Presentavio
 
-Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.2.md) before installing or distributing. This is an engineering build.
+Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.3.md) before installing or distributing. This is an engineering build.
+
+## Rehearsal reliability and launch time
+
+The [two-hour test](verification/recording-2h.json) is a real-time muted AudioRecord session on a 4 KiB Android 36 emulator running 1.2.2. The 1.2.3 update uses the same capture and disk writer. It publishes the initial library after interrupted takes have been reconciled. The reader tracks the character at the top of the viewport across reflow. The [startup comparison](verification/startup-1.2.3.json) separates initial display from the full studio. See [device checks](verification/DEVICE_SUPPORT.md) for reproduction and scope.
 
 ## Device compatibility
 

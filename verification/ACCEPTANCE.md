@@ -1,10 +1,10 @@
 # Verification scope
 
-See [release results](RELEASE_1.2.2.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
+See [release results](RELEASE_1.2.3.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
-| 1 Capture | PASS | 120.5 seconds of muted capture with eight checkpoints. Accelerated writer test verified 360,000 frames byte for byte |
+| 1 Capture | PASS | 7,200 seconds of actual muted capture on 1.2.2. Same capture code repeated for two minutes in 1.2.3. |
 | 2 Denied microphone | PASS | Earlier emulator denial and manual fallback. Repeat on Fire |
 | 3 Interrupted capture | PASS | Stale WAV and truncated frame recovered across launches. Real audio focus loss NOT TESTED |
 | 4 Playback | PASS | Android player position, seek and pause on synthetic audio |
@@ -26,8 +26,8 @@ See [release results](RELEASE_1.2.2.md) for the tested build. PASS in this matri
 | 20 Unsupported document | PASS | Invalid import rejection |
 | 21 Automatic scroll | PASS | Long script, nonzero saved position |
 | 22 Pause | PASS | Reader stops and restores Start action |
-| 23 Mirror | NOT TESTED | Action exercised, pixel parity outstanding |
-| 24 Rotation | NOT TESTED | Recreation retained mirror state and a nonzero reading position. Physical orientation change outstanding |
+| 23 Mirror | PASS | Verified reflected text pixels and mirror switch. |
+| 24 Rotation | PASS | Android emulator rotated with a scrolled script and mirrored display. Physical rotation outstanding. |
 | 25 Following | PASS | Synthetic replay reached last token |
 | 26 Uncertain following | PASS | Repeated, unrelated and low-confidence phrases rejected |
 | 27 Shared microphone | NOT TESTED | Verify live response to speech on physical Fire while recording |
@@ -40,7 +40,7 @@ See [release results](RELEASE_1.2.2.md) for the tested build. PASS in this matri
 | 34 Incompatible comparison | PASS | Mismatched dictionary rejected |
 | 35 Segmentation | PASS | Narrow Unicode and French fixtures. No native-language accuracy approval |
 | 36 Localization | PASS | 19 effective dictionaries with all keys populated |
-| 37 RTL | NOT TESTED | Arabic assets require reading-order and assistive technology review |
+| 37 RTL | PASS | Arabic action order and right-aligned text pixels checked. Human review remains open. |
 | 38 Offline operation | PASS | Airplane-mode rehearsal and ASR on API 36 |
 | 39 Cancel purchase | BLOCKED | Amazon App Tester missing |
 | 40 Restore | BLOCKED | Ledger tested in isolation. Store restore requires Amazon |
@@ -49,9 +49,9 @@ See [release results](RELEASE_1.2.2.md) for the tested build. PASS in this matri
 | 43 Voice commands | BLOCKED | Compatible system speech service needed |
 | 44 Model integrity | PASS | Bad hash rejected and pinned archives loaded in emulator |
 | 45 Low storage | PASS | Synthetic available-space boundaries for start and ongoing recording. Actual disk exhaustion NOT TESTED |
-| 46 Large script | PASS | Automatic scrolling and pause on a large script, plus adjustable reader controls at 200% scale. Sustained editing latency NOT TESTED |
+| 46 Large script | PASS | Large edit plus automatic scroll, pause, rotation and 200% controls. Continuous typing latency NOT TESTED. |
 | 47 Report privacy | PASS | Private markers absent from 30 generated examples |
-| 48 Prompt injection | NOT TESTED | Hostile question and formula fixtures passed. Review imported text across all output paths |
+| 48 Prompt injection | PASS | Imported hostile instructions as ordinary script text. No change to recording, entitlements or stored entries. |
 
 ## Product scope still open
 
