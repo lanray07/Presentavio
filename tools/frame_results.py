@@ -54,10 +54,10 @@ def collect(sustained=False):
             raw = read(name)
             assert "versionName="+version in raw and "KFTRWI" in raw
             assert "pageBytes=4096" in raw and "INSTRUMENTATION_CODE: -1" in raw
-            assert "speech=PASS" in raw and "reader=PASS" in raw
+            assert "reader=PASS" in raw
             assert "Cleanup verified" in read(name+"-run")
-            if tag == "after":
-                assert "amazonApi=PASS" in raw
+            if not sustained:
+                assert "speech=PASS" in raw and "amazonApi=PASS" in raw
             launch = [int(x) for x in re.findall("TotalTime: (\\d+)",raw)]
             assert len(launch) == 4
             windows = samples(raw)

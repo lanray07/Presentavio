@@ -1,0 +1,14 @@
+{
+  "version": "1.2.6",
+  "device": "Fire KFTRWI, API 28, USB power",
+  "purpose": "Second attempt at a continuous 7,200-second microphone recording",
+  "status": "FAIL",
+  "lastSampleSeconds": 2415,
+  "lastSampleFrames": 120790,
+  "lastFileBytes": 77305644,
+  "observations": [
+    "Android reported that microphone permission was revoked and killed the application process.",
+    "The test harness detected the failed run and verified removal of both packages."
+  ],
+  "limits": "The system log does not identify the cause of revocation. A process kill prevented the in-app file checks. No audio was exported. The interval cannot be added to a separate run."
+}

@@ -1,0 +1,15 @@
+{
+  "version": "1.2.6",
+  "device": "Fire KFTRWI, API 28, USB power",
+  "purpose": "First attempt at a continuous 7,200-second microphone recording",
+  "status": "FAIL",
+  "lastMeterMs": 2272900,
+  "completedSizeSamples": 38,
+  "lastFileBytes": 71539244,
+  "observations": [
+    "ActivityManager recorded userLeaving=true, pause, then stop for the app.",
+    "The audio service reported a microphone stop and audio focus release.",
+    "The test failed its progress check and verified removal of both packages."
+  ],
+  "limits": "The app stops when it leaves the foreground. The event log cannot establish why another activity came forward. No interrupted audio was exported or retained. This interval does not count toward a later attempt."
+}

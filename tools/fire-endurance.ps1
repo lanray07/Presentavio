@@ -40,8 +40,7 @@ try {
     if($size -notmatch 'KernelPageSize:\s+(\d+) kB'){throw 'Cannot verify device page size'}
     $page=[int]$Matches[1] * 1024
     @($version,"apkSha256=$hash","sdk=$sdk","pageBytes=$page") | Set-Content $log
-    adb shell pm grant $pkg android.permission.RECORD_AUDIO
-    if($LASTEXITCODE){throw 'Unable to grant microphone to the temporary app'}
+    # The user grants access on the tablet. Never re-grant a revoked permission here.
     adb shell am instrument -w -r -e physicalMicrophone authorized -e durationSeconds $Seconds -e class com.presentavio.EnduranceTest "$test/androidx.test.runner.AndroidJUnitRunner" |
         ForEach-Object { Add-Content -LiteralPath $log -Value $_ }
     if($LASTEXITCODE -or !(Select-String 'OK \(1 test\)' $log) -or !(Select-String 'capture=durationMs=' $log)){throw "Check $log"}

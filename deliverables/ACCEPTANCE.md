@@ -4,7 +4,7 @@ See [release results](RELEASE_READINESS.md) for the tested build. PASS in this m
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
-| 1 Capture | PASS | 7,200 seconds of real-time muted capture on 1.2.5 with installed APK hash checks and a separate 16 KiB repeat. |
+| 1 Capture | FAIL | Two interrupted physical Fire attempts. A permission prompt timed out before the third run. The earlier two-hour muted emulator run is separate. |
 | 2 Denied microphone | PASS | Earlier emulator denial and manual fallback. Repeat on Fire |
 | 3 Interrupted capture | PASS | Stale WAV and truncated frame recovered across launches. Real audio focus loss NOT TESTED |
 | 4 Playback | PASS | Android player position, seek and pause on synthetic audio |
@@ -44,7 +44,7 @@ See [release results](RELEASE_READINESS.md) for the tested build. PASS in this m
 | 38 Offline operation | PASS | Airplane-mode rehearsal and ASR on API 36 |
 | 39 Cancel purchase | BLOCKED | Requires configured Amazon test account, product and key |
 | 40 Restore | BLOCKED | Ledger tested in isolation. Store restore requires Amazon |
-| 41 Privacy | PASS | Android UID counters stayed zero during sampled capture and across offline recording and analysis on emulators. Independent assessment outstanding. |
+| 41 Privacy | PASS | Android UID counters stayed zero across offline recording and analysis on the emulator. No monitoring of personal tablet network traffic. Independent assessment outstanding. |
 | 42 Encrypted restore | PASS | Android script, audio, session and answer links, templates and incorrect password |
 | 43 Voice commands | PASS | Controlled speech-service results opened Scripts for a recognized command and rejected an unknown command. Real service compatibility outstanding. |
 | 44 Model integrity | PASS | Bad hash rejected and pinned archives loaded in emulator |

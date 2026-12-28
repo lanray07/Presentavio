@@ -31,7 +31,20 @@ class EnduranceTest {
         rule.waitUntil(30000) { m.screen.isNotEmpty() && m.libraryReady }
         require(m.entries.value.isEmpty())
         val reserve = 256L * 1024 * 1024
-        if (physical) require(m.app.filesDir.usableSpace > reserve + seconds * 32000L)
+        if (physical) {
+            require(m.app.filesDir.usableSpace > reserve + seconds * 32000L)
+            val permission = android.Manifest.permission.RECORD_AUDIO
+            fun allowed() = m.app.checkSelfPermission(permission) ==
+                android.content.pm.PackageManager.PERMISSION_GRANTED
+            if (!allowed()) {
+                rule.runOnUiThread { rule.activity.requestPermissions(arrayOf(permission), 881) }
+                val status = android.os.Bundle()
+                status.putString("permission", "Waiting for the tablet microphone prompt")
+                InstrumentationRegistry.getInstrumentation().sendStatus(2, status)
+                rule.waitUntil(600000) { allowed() && m.allowCapture }
+            }
+            require(allowed())
+        }
         rule.runOnIdle { m.choose(2); m.open("Speech studio"); m.start() }
         val recording = requireNotNull(m.capture)
         try {

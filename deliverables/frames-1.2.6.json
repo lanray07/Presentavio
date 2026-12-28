@@ -1,0 +1,251 @@
+{
+  "fire": {
+    "1.2.5": {
+      "sessions": [
+        {
+          "launchMs": [
+            529,
+            460,
+            466,
+            438
+          ],
+          "fullyDrawnMs": [
+            601,
+            541,
+            542,
+            497
+          ],
+          "windows": [
+            {
+              "frames": 720,
+              "over16ms": 5,
+              "p50us": 9400,
+              "p95us": 11343,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 7,
+              "p50us": 9579,
+              "p95us": 11641,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 4,
+              "p50us": 9413,
+              "p95us": 11815,
+              "lost": 0
+            }
+          ]
+        },
+        {
+          "launchMs": [
+            517,
+            451,
+            450,
+            448
+          ],
+          "fullyDrawnMs": [
+            602,
+            527,
+            506,
+            525
+          ],
+          "windows": [
+            {
+              "frames": 720,
+              "over16ms": 5,
+              "p50us": 9255,
+              "p95us": 11535,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 4,
+              "p50us": 9444,
+              "p95us": 11311,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 3,
+              "p50us": 9470,
+              "p95us": 11394,
+              "lost": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "frames": 4320,
+        "over16ms": 28,
+        "lost": 0,
+        "medianOfP50us": 9428.5,
+        "medianOfP95us": 11464.5,
+        "medianLaunchMs": 455.5,
+        "medianFullyDrawnMs": 534.0
+      }
+    },
+    "1.2.6": {
+      "sessions": [
+        {
+          "launchMs": [
+            155,
+            135,
+            129,
+            131
+          ],
+          "fullyDrawnMs": [
+            550,
+            521,
+            538,
+            521
+          ],
+          "windows": [
+            {
+              "frames": 720,
+              "over16ms": 6,
+              "p50us": 9411,
+              "p95us": 11635,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 6,
+              "p50us": 9469,
+              "p95us": 11591,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 7,
+              "p50us": 9437,
+              "p95us": 11276,
+              "lost": 0
+            }
+          ]
+        },
+        {
+          "launchMs": [
+            156,
+            129,
+            134,
+            126
+          ],
+          "fullyDrawnMs": [
+            552,
+            516,
+            521,
+            517
+          ],
+          "windows": [
+            {
+              "frames": 719,
+              "over16ms": 4,
+              "p50us": 9438,
+              "p95us": 11686,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 4,
+              "p50us": 9410,
+              "p95us": 11543,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 7,
+              "p50us": 9571,
+              "p95us": 11598,
+              "lost": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "frames": 4319,
+        "over16ms": 34,
+        "lost": 0,
+        "medianOfP50us": 9437.5,
+        "medianOfP95us": 11594.5,
+        "medianLaunchMs": 132.5,
+        "medianFullyDrawnMs": 521.0
+      }
+    }
+  },
+  "emulator": {
+    "1.2.5": {
+      "windows": [
+        {
+          "frames": 688,
+          "over16ms": 688,
+          "p50us": 34256,
+          "p95us": 53253,
+          "lost": 0
+        },
+        {
+          "frames": 690,
+          "over16ms": 690,
+          "p50us": 46278,
+          "p95us": 50495,
+          "lost": 0
+        },
+        {
+          "frames": 688,
+          "over16ms": 688,
+          "p50us": 46211,
+          "p95us": 60217,
+          "lost": 0
+        }
+      ],
+      "summary": {
+        "frames": 2066,
+        "over16ms": 2066,
+        "lost": 0,
+        "medianOfP50us": 46211,
+        "medianOfP95us": 53253
+      },
+      "elapsedMs": 36019,
+      "distancePx": 3837.0
+    },
+    "1.2.6": {
+      "windows": [
+        {
+          "frames": 561,
+          "over16ms": 561,
+          "p50us": 52514,
+          "p95us": 76722,
+          "lost": 0
+        },
+        {
+          "frames": 547,
+          "over16ms": 547,
+          "p50us": 55697,
+          "p95us": 82603,
+          "lost": 0
+        },
+        {
+          "frames": 489,
+          "over16ms": 489,
+          "p50us": 66828,
+          "p95us": 101363,
+          "lost": 0
+        }
+      ],
+      "summary": {
+        "frames": 1597,
+        "over16ms": 1597,
+        "lost": 0,
+        "medianOfP50us": 55697,
+        "medianOfP95us": 82603
+      },
+      "elapsedMs": 36017,
+      "distancePx": 3853.0
+    }
+  },
+  "device": "Amazon KFTRWI, Android API 28, arm64-v8a, 4096-byte pages",
+  "method": "Fresh test-signed release installs in order 1.2.5, 1.2.6, 1.2.6, 1.2.5. Each used four force-stopped launches, including first open, then synthetic English transcription and the same 45-sentence script. Three seconds of scrolling before three 12-second windows per session. FrameMetrics.TOTAL_DURATION. Values are microseconds. over16ms counts frames over 16,666,667 ns.",
+  "limits": "Window percentiles summarized by median, not pooled. Frame duration is not presentation latency. Initial display includes the brand view. Fully drawn uses Android's first reported duration for the destination and initial library. Emulator runs used debug builds with a 500-sentence fixture, 100 dp/s and software rendering at different times. No purchase or microphone use during timing."
+}

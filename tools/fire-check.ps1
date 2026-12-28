@@ -32,7 +32,8 @@ try {
     }
     $longRun=if($Sustained){'yes'}else{'no'}
     adb shell am instrument -w -e reader yes -e sustained $longRun "$test/.ReleaseSmoke" >> $log
-    if(!(Select-String 'amazonApi=PASS' $log) -or !(Select-String 'reader=PASS' $log) -or !(Select-String 'speech=PASS' $log)){throw "Review $log"}
+    if(!(Select-String 'reader=PASS' $log)){throw "Review $log"}
+    if(!$Sustained -and (!(Select-String 'amazonApi=PASS' $log) -or !(Select-String 'speech=PASS' $log))){throw "Review $log"}
 } finally {
     foreach($name in $test,$pkg){
         if($installed -contains $name){adb uninstall $name}

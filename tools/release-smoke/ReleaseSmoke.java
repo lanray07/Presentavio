@@ -48,6 +48,14 @@ public final class ReleaseSmoke extends Instrumentation {
             waitForIdleSync();
             if ((screen.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE) == 0)
                 throw new AssertionError("Expected release screenshot protection");
+            if (sustained) {
+                // This run measures only scrolling. Avoid unpacking a recognition
+                // model and keeping a decoder resident on the low-storage tablet.
+                SystemClock.sleep(2500);
+                runReader(screen, report);
+                result=Activity.RESULT_OK;
+                return;
+            }
             work = Files.createTempDirectory(target.getCacheDir().toPath(), "release-check").toFile();
             byte[] bytes = new byte[8192];
             File modelDir = null;

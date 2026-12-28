@@ -1,18 +1,18 @@
 {
-  "largeFontSeconds": 14.911,
-  "version": "1.2.5",
+  "largeFontSeconds": 14.02,
+  "version": "1.2.6",
   "artifacts": {
     "Presentavio-debug.apk": {
-      "bytes": 74242094,
-      "sha256": "65aea22fdf31a188aa36eb3e03398e40e69c74cea4916a192c9ee54c5c81eb1f"
+      "bytes": 77685894,
+      "sha256": "a004618bd3253637c1e1ced9be14ba4a3e23acd2079c1dc5a56caf82dd49266e"
     },
     "Presentavio-legacy32-unsigned.apk": {
       "bytes": 63947320,
-      "sha256": "aa0b154d4efbba264c8da09da3ed058f7e0fbf98c335dda41e109f63387aba55"
+      "sha256": "8f87e701bd7c1734c6362223939c6697dd45756e8cd1923f5c5215247a368d39"
     },
     "Presentavio-release-unsigned.apk": {
       "bytes": 64982608,
-      "sha256": "a8a4fb4fa37d876c996194550b43ba76c82e469d4333ae2bb9a2b9df4f8adc70"
+      "sha256": "c1e3c2c6de69fb093f9d96877905fb1227cd892729ef5bc0ca2e1e8d9a36add5"
     }
   },
   "unitTests": {
@@ -28,6 +28,10 @@
       "stablePartial",
       "skipAndRecover",
       "badModel"
+    ],
+    "com.presentavio.ReaderMotionTest": [
+      "tracksBothSlowAndFastDisplays",
+      "smoothsStallsWithoutAJumpOrPersistentDrift"
     ],
     "com.presentavio.SessionWriterTest": [
       "preservesOrderAcrossPauseAndShortTail",
@@ -78,19 +82,19 @@
     ]
   },
   "device": "Android API 36 x86_64 tablet emulator, airplane mode, muted",
-  "instrumentationSeconds": 184.232,
+  "instrumentationSeconds": 200.34,
   "sample": "One synthetic English SAPI prompt. No human speech benchmark.",
   "finalRun": {
     "installMs": 1.0,
-    "decodeMs": 9723.0,
+    "decodeMs": 13876.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 132948.0,
-    "afterKB": 239742.0,
+    "beforeKB": 144321.0,
+    "afterKB": 251761.0,
     "scriptOffsets": [
       13,
       16,
@@ -113,23 +117,23 @@
     "lastWord": 34
   },
   "optionalModelImportSeconds": {
-    "es": 4.819,
-    "fr": 4.401,
-    "de": 4.648,
-    "it": 4.423,
-    "pl": 4.903,
-    "nl": 4.131,
-    "hi": 4.372,
-    "ja": 5.025
+    "es": 7.269,
+    "fr": 7.651,
+    "de": 12.637,
+    "it": 13.039,
+    "pl": 7.582,
+    "nl": 5.642,
+    "hi": 7.776,
+    "ja": 8.149
   },
   "optionalTest": "Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.",
   "devicePageBytes": 16384,
-  "enduranceSeconds": 126.834,
+  "enduranceSeconds": 128.127,
   "endurance": {
-    "durationMs": 120540,
-    "wallMs": 120416,
+    "durationMs": 120300,
+    "wallMs": 120645,
     "checkpoints": 8,
-    "bytes": 3857324
+    "bytes": 3849644
   },
   "acceleratedWriter": {
     "frames": 360000,
@@ -138,16 +142,16 @@
   },
   "arm64TranslationSmoke": "PASS",
   "arm64TranslatedRun": {
-    "installMs": 0.0,
-    "decodeMs": 21353.0,
+    "installMs": 1.0,
+    "decodeMs": 28430.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 98400.0,
-    "afterKB": 237375.0,
+    "beforeKB": 101083.0,
+    "afterKB": 240981.0,
     "scriptOffsets": [
       13,
       16,
@@ -169,12 +173,12 @@
     ],
     "lastWord": 34
   },
-  "twoHourFixtureRecoveryMs": 1833,
+  "twoHourFixtureRecoveryMs": 5482,
   "nativeChecks": {
     "default": "16 KiB, arm64-v8a and x86_64",
     "legacy32": "4 KiB only, armeabi-v7a and x86"
   },
-  "reviewSafetySeconds": 14.887,
+  "reviewSafetySeconds": 15.713,
   "offlineSuiteUidBytes": {
     "after": {
       "rxBytes": 0,
@@ -185,137 +189,27 @@
       "txBytes": 0
     }
   },
+  "realtimeRecordingStatus": "FAIL",
   "realtimeRecording": "recording-2h.json",
   "layout": {
-    "editedCharacters": 57424.0,
-    "editMs": 1140.0,
-    "rotationBefore": 2600.0,
-    "rotationAfter": 3824.0,
     "white": 3412.0,
     "mirrored": 3178.0,
-    "original": 376.0
+    "original": 376.0,
+    "editedCharacters": 57424.0,
+    "editMs": 2166.0,
+    "rotationBefore": 2600.0,
+    "rotationAfter": 3824.0
   },
   "releaseSpeechPages": [
     4096,
     16384
   ],
-  "recordingUidSamples": [
-    {
-      "elapsedSeconds": 784,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 1084,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 1385,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 1685,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 1986,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 2287,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 2587,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 2887,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 3188,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 3488,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 3788,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 4089,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 4389,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 4689,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 4990,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 5290,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 5591,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 5892,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 6192,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 6492,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 6792,
-      "rxBytes": 0,
-      "txBytes": 0
-    },
-    {
-      "elapsedSeconds": 7093,
-      "rxBytes": 0,
-      "txBytes": 0
-    }
-  ],
-  "frames": "frames-1.2.5.json",
+  "sustained": "sustained-1.2.6.json",
+  "frames": "frames-1.2.6.json",
   "amazonVerifierWarnings": {
     "original": 703,
     "default": 0,
     "legacy": 0
   },
-  "startup": "startup-1.2.5.json"
+  "startup": "startup-1.2.6.json"
 }

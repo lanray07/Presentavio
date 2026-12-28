@@ -1,14 +1,14 @@
 # Presentavio
 
-Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.5.md) before installing or distributing. This is an engineering build.
+Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.6.md) before installing or distributing. This is an engineering build.
 
 ## Rehearsal reliability and launch time
 
-The [two-hour test](verification/recording-2h.json) is a real-time muted AudioRecord session on a 4 KiB Android 36 emulator running 1.2.5. The APK digest in the evidence identifies the debug build. The reader now resolves its text anchor only during reflow and state saving. The app publishes the initial library after interrupted takes have been reconciled. The reader tracks the character at the top of the viewport across reflow. The [startup comparison](verification/startup-1.2.5.json) separates initial display from the full studio. See [device checks](verification/DEVICE_SUPPORT.md) for reproduction and scope.
+The [two-hour physical test](verification/recording-2h.json) did not complete. One attempt left the foreground, the next lost microphone permission and a subsequent permission prompt timed out. The tests used the 1.2.6 debug build on a USB-powered Fire KFTRWI with explicit permission to use the physical microphone. The evidence contains file-size measurements, timing and the tested APK digest. Test audio stayed on the tablet and was deleted. The earlier [muted emulator test](verification/recording-2h-1.2.5.json) is separate. See [device checks](verification/DEVICE_SUPPORT.md) for reproduction and scope.
 
 ## Frame timing and Amazon builds
 
-[Fire tablet and emulator measurements](verification/frames-1.2.5.json) include six 12-second release windows per version on the KFTRWI. Frames above 16.67 ms fell from 32 to 23 out of 4,320 per build. Median window p95 rose from 11.39 to 11.71 ms. The small sample does not establish a general improvement across devices.
+[Short Fire measurements](verification/frames-1.2.6.json) distinguish the native launch view from the first fully drawn destination. Median initial display fell from 455.5 to 132.5 ms and median fully drawn time fell from 534 to 521 ms. Frames over 16.67 ms increased from 28 of 4,320 to 34 of 4,319. [Sustained scrolling](verification/sustained-1.2.6.json) found 89 slow frames on 1.2.5 and 101 on 1.2.6 out of 21,600 each. Neither build had an intended vsync gap over 25 ms. The timing filter reduces the effect of stalls on scroll distance in unit tests. A reduction in device slow frames remains open.
 
 The release pipeline uses Android Gradle Plugin instrumentation to regenerate verifier frames for Amazon classes before R8. The pinned Amazon Appstore SDK stays at 3.0.9. Use `python tools/check_sdk_warnings.py BUILD_LOG` with a minified release build log. CI fails on Amazon SDK or stack-map warnings. Device checks resolve purchase API methods without initiating commerce.
 

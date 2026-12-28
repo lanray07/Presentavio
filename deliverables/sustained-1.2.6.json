@@ -1,0 +1,195 @@
+{
+  "fire": {
+    "1.2.5": {
+      "sessions": [
+        {
+          "launchMs": [
+            1000,
+            511,
+            536,
+            453
+          ],
+          "fullyDrawnMs": [
+            1147,
+            588,
+            614,
+            530
+          ],
+          "windows": [
+            {
+              "frames": 3599,
+              "over16ms": 21,
+              "p50us": 9441,
+              "p95us": 11492,
+              "lost": 0,
+              "gaps25ms": 0
+            },
+            {
+              "frames": 3600,
+              "over16ms": 18,
+              "p50us": 9525,
+              "p95us": 11632,
+              "lost": 0,
+              "gaps25ms": 0
+            },
+            {
+              "frames": 3601,
+              "over16ms": 5,
+              "p50us": 9444,
+              "p95us": 11346,
+              "lost": 0,
+              "gaps25ms": 0
+            }
+          ]
+        },
+        {
+          "launchMs": [
+            973,
+            489,
+            455,
+            449
+          ],
+          "fullyDrawnMs": [
+            1096,
+            566,
+            521,
+            518
+          ],
+          "windows": [
+            {
+              "frames": 3599,
+              "over16ms": 21,
+              "p50us": 9447,
+              "p95us": 11408,
+              "lost": 0,
+              "gaps25ms": 0
+            },
+            {
+              "frames": 3600,
+              "over16ms": 15,
+              "p50us": 9476,
+              "p95us": 11476,
+              "lost": 0,
+              "gaps25ms": 0
+            },
+            {
+              "frames": 3601,
+              "over16ms": 9,
+              "p50us": 9421,
+              "p95us": 11533,
+              "lost": 0,
+              "gaps25ms": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "frames": 21600,
+        "over16ms": 89,
+        "lost": 0,
+        "medianOfP50us": 9445.5,
+        "medianOfP95us": 11484.0,
+        "medianLaunchMs": 500.0,
+        "medianFullyDrawnMs": 577.0,
+        "gaps25ms": 0
+      }
+    },
+    "1.2.6": {
+      "sessions": [
+        {
+          "launchMs": [
+            632,
+            140,
+            131,
+            133
+          ],
+          "fullyDrawnMs": [
+            1248,
+            548,
+            529,
+            526
+          ],
+          "windows": [
+            {
+              "frames": 3599,
+              "over16ms": 25,
+              "p50us": 9454,
+              "p95us": 11468,
+              "lost": 0,
+              "gaps25ms": 0
+            },
+            {
+              "frames": 3600,
+              "over16ms": 18,
+              "p50us": 9393,
+              "p95us": 11364,
+              "lost": 0,
+              "gaps25ms": 0
+            },
+            {
+              "frames": 3601,
+              "over16ms": 7,
+              "p50us": 9566,
+              "p95us": 11487,
+              "lost": 0,
+              "gaps25ms": 0
+            }
+          ]
+        },
+        {
+          "launchMs": [
+            587,
+            344,
+            140,
+            131
+          ],
+          "fullyDrawnMs": [
+            1211,
+            760,
+            539,
+            519
+          ],
+          "windows": [
+            {
+              "frames": 3599,
+              "over16ms": 23,
+              "p50us": 9537,
+              "p95us": 11539,
+              "lost": 0,
+              "gaps25ms": 0
+            },
+            {
+              "frames": 3601,
+              "over16ms": 19,
+              "p50us": 9536,
+              "p95us": 11611,
+              "lost": 0,
+              "gaps25ms": 0
+            },
+            {
+              "frames": 3600,
+              "over16ms": 9,
+              "p50us": 9523,
+              "p95us": 11421,
+              "lost": 0,
+              "gaps25ms": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "frames": 21600,
+        "over16ms": 101,
+        "lost": 0,
+        "medianOfP50us": 9529.5,
+        "medianOfP95us": 11477.5,
+        "medianLaunchMs": 140.0,
+        "medianFullyDrawnMs": 543.5,
+        "gaps25ms": 0
+      }
+    }
+  },
+  "device": "Amazon KFTRWI, API 28, arm64-v8a, 4096-byte pages",
+  "method": "Matched test-signed releases in order 1.2.5, 1.2.6, 1.2.6, 1.2.5. Each scrolled 180 sentences for three one-minute windows after a three-second warmup. Durations in microseconds. over16ms counts FrameMetrics.TOTAL_DURATION over 16,666,667 ns. gaps25ms counts consecutive intended vsync timestamps more than 25 ms apart.",
+  "limits": "Neither metric is actual display presentation time. A slow frame can arrive without a gap. Lost callbacks may cause apparent gaps. Window percentiles summarized by median."
+}

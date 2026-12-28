@@ -74,12 +74,21 @@ traffic=json.loads(text(root/'uid-traffic.json'))
 assert traffic['before']==traffic['after']==dict(rxBytes=0,txBytes=0)
 data['offlineSuiteUidBytes']=traffic
 recording=json.loads(text(qa/'recording-2h.json'))
-assert recording['status']=='PASS' and recording['version']==data['version']
+assert recording['version']==data['version']
 assert recording['apkSha256']==apks['Presentavio-debug.apk']['sha256']
-assert recording['durationMs']==7200000 and recording['frames']==360000
-verified=verify(text(root/'endurance-2h.log'),recording['samples'])
-assert all(recording[k]==v for k,v in verified.items())
+if recording['status']=='PASS':
+ assert recording['durationMs']==7200000 and recording['frames']==360000
+ verified=verify(text(root/'endurance-2h.log'),recording['samples'])
+ assert all(recording[k]==v for k,v in verified.items())
+else:
+ assert recording['status']=='FAIL' and recording['attempts']
+ for attempt in recording['attempts']:
+  failure=json.loads(text(qa/attempt))
+  assert failure['version']==data['version'] and failure['status']=='FAIL'
+data['realtimeRecordingStatus']=recording['status']
 data['realtimeRecording']='recording-2h.json'
 (qa/'results.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
 print('Verified',len(apks),'APKs and',len(imports),'optional packs')
+if recording['status']!='PASS':
+ raise SystemExit('Two-hour recording gate failed. See verification/recording-2h.json')
 

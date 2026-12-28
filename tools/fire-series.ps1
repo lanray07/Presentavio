@@ -6,6 +6,8 @@ $ErrorActionPreference='Stop'
 $prefix=if($Sustained){'sustained19'}else{'fire19'}
 $source=if($Sustained){'sustained'}else{'fire'}
 foreach($round in 'A','B','C','D'){
+    # Allow the package manager to reclaim storage before another install.
+    if ($round -ne 'A') { Start-Sleep -Seconds 65 }
     $before=$round -in 'A','D'
     $tag=if($before){'before'}else{'after'}
     $apk=if($before){$Previous}else{$Current}
