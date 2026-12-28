@@ -4,7 +4,7 @@ See [release results](RELEASE_1.2.6.md) for the tested build. PASS in this matri
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
-| 1 Capture | FAIL | Two interrupted physical Fire attempts. A permission prompt timed out before the third run. The earlier two-hour muted emulator run is separate. |
+| 1 Capture | PASS | A single 7,200-second physical Fire microphone recording on 1.2.6 passed APK identity, WAV length, checkpoint and cleanup checks. |
 | 2 Denied microphone | PASS | Earlier emulator denial and manual fallback. Repeat on Fire |
 | 3 Interrupted capture | PASS | Stale WAV and truncated frame recovered across launches. Real audio focus loss NOT TESTED |
 | 4 Playback | PASS | Android player position, seek and pause on synthetic audio |

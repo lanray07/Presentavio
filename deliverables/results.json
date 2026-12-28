@@ -189,7 +189,7 @@
       "txBytes": 0
     }
   },
-  "realtimeRecordingStatus": "FAIL",
+  "realtimeRecordingStatus": "PASS",
   "realtimeRecording": "recording-2h.json",
   "layout": {
     "white": 3412.0,

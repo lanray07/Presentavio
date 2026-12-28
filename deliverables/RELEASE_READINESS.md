@@ -1,6 +1,6 @@
 # Presentavio 1.2.6 · release review
 
-**BLOCKED** for submission. This is an engineering build of com.presentavio.studio, version codes 15 (default) and 14 (legacy), minimum API 26 and target 36. Limited testing on one Fire tablet. No completed physical two-hour capture, verified store transaction, approved production signature or human speech benchmark. No backend, ads, remote inference or connected inference fees.
+**BLOCKED** for submission. This is an engineering build of com.presentavio.studio, version codes 15 (default) and 14 (legacy), minimum API 26 and target 36. Limited testing on one Fire tablet. No verified store transaction, approved production signature or human speech benchmark. No backend, ads, remote inference or connected inference fees.
 
 ## Speech and storage
 
@@ -30,8 +30,8 @@ The [machine-readable results](results.json) contain APK hashes, exact unit case
 | 4 | Release APK | PASS | Presentavio-release-unsigned.apk, 64,982,608 bytes. Presentavio-legacy32-unsigned.apk, 63,947,320 bytes. Production signing BLOCKED |
 | 5 | Build | PASS | JDK 17, SDK 36, Gradle 8.13. [Build commands and ABI targeting](DEVICE_SUPPORT.md) |
 | 6 | Automated tests | PASS | 50 JVM tests, 17 Android tests, 2 review and command tests, 4 layout checks, 2 repeats at 200% font scale, 8 offline model imports, 1 capture suite, release speech checks on two emulators and Python regression tests. |
-| 7 | Physical Fire | PASS | KFTRWI API 28 ARM64 with 4 KiB pages. Cold startup, scrolling, synthetic English recognition, SDK class checks and two partial physical recordings. See the failed endurance gate below. |
-| 8 | Recording | FAIL | Physical capture failed to reach two hours in two attempts. The 16 KiB emulator passed a short repeat, recreation and recovery checks. |
+| 7 | Physical Fire | PASS | KFTRWI API 28 ARM64 with 4 KiB pages. Cold startup, scrolling, synthetic English recognition, SDK class checks and a continuous two-hour microphone recording. |
+| 8 | Recording | PASS | A single physical Fire microphone recording reached two hours. The 16 KiB emulator passed a short repeat, recreation and recovery checks. |
 | 9 | Playback | PASS | Synthetic playback, pause and seek plus a seek to 1:59:55 in a two-hour generated WAV |
 | 10 | Recognition | PASS | Airplane-mode transcription, original text, word timings, backup serialization, unsupported-language result |
 | 11 | Provenance | PASS | Pinned public Vosk models and Maven runtime inputs in tools/bootstrap.py and speech-packs.json |
@@ -58,7 +58,7 @@ The [machine-readable results](results.json) contain APK hashes, exact unit case
 | 32 | Connected costs | PASS | No remote inference configured, zero per-minute API charge. Distribution and QA costs excluded |
 | 33 | Privacy | PASS | No INTERNET permission, no QA audio in APKs, private models, explicit exports. System services can go online. Independent review NOT TESTED |
 | 34 | Performance | FAIL | Profiled release first display 1332.5 ms and fully drawn 1588 ms. AVD launch comparison PASS. Fire initial display fell from 455.5 to 132.5 ms and fully drawn time fell from 534 to 521 ms. Slow frames increased in both the short and sustained tests. See the sustained measurements below. Speech PSS 144,321 KB before and 251,761 KB after. |
-| 35 | Remaining gates | BLOCKED | Slow-frame regression, full physical endurance, microphone quality, signed candidate, Amazon setup and transactions, rights, editorial and accuracy review. |
+| 35 | Remaining gates | BLOCKED | Slow-frame regression, microphone quality, signed candidate, Amazon setup and transactions, rights, editorial and accuracy review. |
 | 36 | Submission | BLOCKED | Do not submit this build |
 
 ### Interpretation
@@ -77,7 +77,9 @@ Local templates cover job interviews, business, speeches, academic presentations
 
 WAV data uses complete 20 ms frames. The recorder combines short reads, updates the length header and syncs every 15 seconds, on pause and at completion. It checks available space before starting and once per recorded second. An interrupted recording can still lose buffered data. Failed database inserts leave the file available for recovery. A pending metadata file preserves the title, script, target, speaking language and session links when available. An unreadable or missing file falls back to a generic recovered take. Backgrounding ends microphone capture. Activity recreation preserves it.
 
-The [physical recording gate](recording-2h.json) failed. The app was installed with a local debug signature. The test now requires a user-approved system microphone prompt and does not grant permission through adb. The KFTRWI ran the 1.2.6 debug APK on USB power. The [first attempt](fire-interruption-1.2.6.json) stopped at 37 minutes 52.9 seconds after the app left the foreground. During the [second attempt](fire-permission-1.2.6.json), the system revoked microphone permission and killed the process after a last measured 40 minutes 15 seconds. Neither attempt reached two hours. A subsequent on-device microphone prompt timed out without starting a recording. Removal of the temporary packages was verified after each session. No recording was exported. The [1.2.5 muted emulator run](recording-2h-1.2.5.json) is separate evidence.
+The [physical recording gate](recording-2h.json) passed in one uninterrupted run after approval on the tablet. The test verified 7,200 seconds of audio in 7,201.076 seconds of wall time, 360,000 frames, a 230,400,044-byte WAV with a matching header, 120 increasing file sizes and 480 advancing checkpoints. The installed APK hash matched the packaged APK before and after capture. The test verified deletion of the take and removal of both temporary packages. This checks recording continuity and file integrity. Speech quality, battery life and background recording were outside scope.
+
+Earlier attempts are separate from the successful run. The app was installed with a local debug signature. The test now requires a user-approved system microphone prompt and does not grant permission through adb. The KFTRWI ran the 1.2.6 debug APK on USB power. The [first attempt](fire-interruption-1.2.6.json) stopped at 37 minutes 52.9 seconds after the app left the foreground. During the [second attempt](fire-permission-1.2.6.json), the system revoked microphone permission and killed the process after a last measured 40 minutes 15 seconds. Neither attempt reached two hours. A subsequent on-device microphone prompt timed out without starting a recording. Removal of the temporary packages was verified after each session. No recording was exported. The [1.2.5 muted emulator run](recording-2h-1.2.5.json) is separate evidence.
 
 The 16 KiB repeat on this build measured 120.3 seconds and 8 advancing checkpoints. A separate two-hour generated WAV recovery took 5,482 ms. The full-duration accelerated writer check remains separate from both.
 

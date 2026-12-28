@@ -4,7 +4,7 @@ Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later.
 
 ## Rehearsal reliability and launch time
 
-The [two-hour physical test](verification/recording-2h.json) did not complete. One attempt left the foreground, the next lost microphone permission and a subsequent permission prompt timed out. The tests used the 1.2.6 debug build on a USB-powered Fire KFTRWI with explicit permission to use the physical microphone. The evidence contains file-size measurements, timing and the tested APK digest. Test audio stayed on the tablet and was deleted. The earlier [muted emulator test](verification/recording-2h-1.2.5.json) is separate. See [device checks](verification/DEVICE_SUPPORT.md) for reproduction and scope.
+The [two-hour physical test](verification/recording-2h.json) passed in a single uninterrupted run after on-device approval. In earlier tests, one attempt left the foreground, the next lost microphone permission and a subsequent permission prompt timed out. The tests used the 1.2.6 debug build on a USB-powered Fire KFTRWI with explicit permission to use the physical microphone. The evidence contains file-size measurements, timing and the tested APK digest. Test audio stayed on the tablet and was deleted. The earlier [muted emulator test](verification/recording-2h-1.2.5.json) is separate. See [device checks](verification/DEVICE_SUPPORT.md) for reproduction and scope.
 
 ## Frame timing and Amazon builds
 
