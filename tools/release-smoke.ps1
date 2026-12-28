@@ -20,7 +20,7 @@ if($BuildOnly){return}
 if((adb shell getprop ro.boot.qemu).Trim() -ne '1' -or [int](adb shell getconf PAGE_SIZE) -ne $PageBytes){throw 'Unexpected test device'}
 if(adb shell run-as com.presentavio.studio ls files|Select-String '\.pending$'){throw 'Recording pending'}
 try {
- foreach($apk in '.work/new17.apk',"$dir/test-signed.apk"){
+ foreach($apk in '.work/new18.apk',"$dir/test-signed.apk"){
     adb install --no-incremental -r $apk
     if($LASTEXITCODE){throw "Test install failed: $apk"}
  }

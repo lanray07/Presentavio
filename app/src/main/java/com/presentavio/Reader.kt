@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
@@ -99,6 +101,20 @@ private fun ReaderClock(m: Model, active: State<Long>, target: Long, countdown: 
     )
 }
 
+// Resolve the text anchor only when a layout changes or Android saves the activity.
+// Scrolling itself needs neither a snapshotFlow collector nor a line lookup per pixel.
+private class ReaderPosition(val character: Int = -1, val inset: Float = 0f) {
+    var lines: TextLayoutResult? = null
+    var density = 1f
+
+    fun at(y: Int): ReaderPosition {
+        val text = lines ?: return this
+        val top = y - 80 * density
+        val line = text.getLineForVerticalPosition(top.coerceAtLeast(0f))
+        return ReaderPosition(text.getLineStart(line), (top - text.getLineTop(line)) / density)
+    }
+}
+
 @Composable
 fun Reader(m: Model) {
     val e = m.selected
@@ -112,7 +128,7 @@ fun Reader(m: Model) {
     // on every vsync. All cues and formatted labels use integer seconds.
     val elapsed by remember { derivedStateOf { clock.longValue / 1000 * 1000 } }
     val density = LocalDensity.current.density
-    var layout by remember { mutableStateOf<androidx.compose.ui.text.TextLayoutResult?>(null) }
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     var spacing by rememberSaveable { mutableFloatStateOf(m.get("spacing", "1.48").toFloat()) }
     var guide by rememberSaveable { mutableFloatStateOf(m.get("guide", "0.45").toFloat()) }
     var margin by rememberSaveable { mutableFloatStateOf(m.get("margin", "28").toFloat()) }
@@ -182,7 +198,7 @@ fun Reader(m: Model) {
                     clock.longValue = SystemClock.elapsedRealtime() - origin
                     continue
                 }
-                if (scroll.isScrollInProgress) {
+                if (scroll.isScrollInProgress || !scroll.canScrollForward) {
                     delay(50)
                     clock.longValue = SystemClock.elapsedRealtime() - origin
                     continue
@@ -190,11 +206,16 @@ fun Reader(m: Model) {
                 launch {
                     scroll.scroll {
                         var previous = withFrameNanos { it }
-                        while (isActive) {
+                        var nextTick = previous
+                        while (isActive && scroll.canScrollForward) {
                             val frame = withFrameNanos { it }
                             val delta = (frame - previous).coerceIn(0L, 100_000_000L)
                             previous = frame
-                            clock.longValue = SystemClock.elapsedRealtime() - origin
+                            // Avoid invalidating timer observers on every display refresh.
+                            if (frame >= nextTick) {
+                                clock.longValue = SystemClock.elapsedRealtime() - origin
+                                nextTick = frame + 50_000_000L
+                            }
                             scrollBy(speed * density * delta / 1_000_000_000f)
                         }
                     }
@@ -204,25 +225,26 @@ fun Reader(m: Model) {
     }
     val key = "pos" + e?.id
     // Pixel scroll alone loses the current sentence when a rotation changes line wrapping.
-    var firstCharacter by rememberSaveable(e?.id) { mutableIntStateOf(-1) }
-    var lineInset by rememberSaveable(e?.id) { mutableFloatStateOf(0f) }
-    LaunchedEffect(e?.id, layout) {
+    val positionSaver = remember(scroll) {
+        listSaver<ReaderPosition, Any>(
+            save = { it.at(scroll.value).let { anchor -> listOf(anchor.character, anchor.inset) } },
+            restore = { ReaderPosition(it[0] as Int, it[1] as Float) },
+        )
+    }
+    val position = rememberSaveable(e?.id, saver = positionSaver) { ReaderPosition() }
+    LaunchedEffect(e?.id, layout, density) {
         val lines = layout ?: return@LaunchedEffect
         if (e == null) return@LaunchedEffect
-        val padding = 80 * density
-        val position =
-            if (firstCharacter < 0) m.get(key, "0").toIntOrNull() ?: 0
+        val anchor = position.at(scroll.value)
+        val y =
+            if (anchor.character < 0) m.get(key, "0").toIntOrNull() ?: 0
             else {
-                val line = lines.getLineForOffset(firstCharacter.coerceAtMost(e.body.length))
-                (padding + lines.getLineTop(line) + lineInset * density).roundToInt()
+                val line = lines.getLineForOffset(anchor.character.coerceAtMost(e.body.length))
+                (80 * density + lines.getLineTop(line) + anchor.inset * density).roundToInt()
             }
-        scroll.scrollTo(position.coerceAtLeast(0))
-        snapshotFlow { scroll.value }.collect { y ->
-            val top = y - padding
-            val line = lines.getLineForVerticalPosition(top.coerceAtLeast(0f))
-            firstCharacter = lines.getLineStart(line)
-            lineInset = (top - lines.getLineTop(line)) / density
-        }
+        position.lines = lines
+        position.density = density
+        scroll.scrollTo(y.coerceAtLeast(0))
     }
     DisposableEffect(e?.id) { onDispose { if (e != null) m.put(key, scroll.value.toString()) } }
     Column(

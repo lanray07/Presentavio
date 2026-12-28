@@ -44,8 +44,8 @@ android {
   minSdk=26
   ndk { abiFilters += if (legacy32) listOf("armeabi-v7a","x86") else listOf("x86_64","arm64-v8a") }
   targetSdk=36
-  versionCode=if (legacy32) 10 else 11
-  versionName=if (legacy32) "1.2.4-legacy32" else "1.2.4"
+  versionCode=if (legacy32) 12 else 13
+  versionName=if (legacy32) "1.2.5-legacy32" else "1.2.5"
   testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"
  }
  sourceSets["main"].assets.srcDir("speech")

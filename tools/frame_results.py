@@ -32,10 +32,10 @@ def summary(windows):
 
 def collect():
     fire, emulator = {}, {}
-    for tag, version in [("before","1.2.3"),("after","1.2.4")]:
+    for tag, version in [("before","1.2.4"),("after","1.2.5")]:
         sessions = []
-        for suffix in ("-first",""):
-            name = "fire-" + tag + suffix
+        for round_id in ("A","D") if tag == "before" else ("B","C"):
+            name = "fire18-" + round_id
             raw = read(name)
             assert "versionName="+version in raw and "KFTRWI" in raw
             assert "pageBytes=4096" in raw and "INSTRUMENTATION_CODE: -1" in raw
@@ -56,9 +56,9 @@ def collect():
         emulator[version] = dict(windows=data, summary=summary(data), elapsedMs=int(elapsed), distancePx=float(distance))
         print(version, "Fire",combined,"AVD",summary(data))
     return dict(fire=fire, emulator=emulator, device="Amazon KFTRWI, Android API 28, arm64-v8a, 4096-byte pages",
-                method="Fresh test-signed release installs in order 1.2.3, 1.2.4, 1.2.4, 1.2.3. Each used four force-stopped launches, including first open, then synthetic English transcription and the same 45-sentence script. Three seconds of scrolling before three 12-second windows per session. FrameMetrics.TOTAL_DURATION. Values are microseconds. over16ms counts frames over 16,666,667 ns.",
+                method="Fresh test-signed release installs in order 1.2.4, 1.2.5, 1.2.5, 1.2.4. Each used four force-stopped launches, including first open, then synthetic English transcription and the same 45-sentence script. Three seconds of scrolling before three 12-second windows per session. FrameMetrics.TOTAL_DURATION. Values are microseconds. over16ms counts frames over 16,666,667 ns.",
                 limits="Window percentiles summarized by median, not pooled. Frame duration is not presentation latency. The emulator used debug builds with a 500-sentence fixture, 100 dp/s and software rendering. Do not compare absolute timings between devices. No production transaction or real microphone test on the tablet.")
 
 
 if __name__=="__main__":
-    Path("verification/frames-1.2.4.json").write_text(json.dumps(collect(),indent=2)+"\n",encoding="utf8")
+    Path("verification/frames-1.2.5.json").write_text(json.dumps(collect(),indent=2)+"\n",encoding="utf8")

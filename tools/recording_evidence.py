@@ -32,10 +32,15 @@ if __name__ == '__main__':
     parser.add_argument('--version',required=True)
     parser.add_argument('--page-bytes',type=int,required=True)
     parser.add_argument('--serial',default='emulator-5590')
+    parser.add_argument('--apk-sha256')
     args=parser.parse_args()
     log=Path(f'.work/endurance-{args.serial}.log').read_text(encoding='utf-8-sig')
     with Path('.work/recording7200.csv').open(encoding='utf-8-sig') as f:
         result=verify(log,csv.DictReader(f))
+    if args.apk_sha256:
+        if not re.fullmatch('[a-f0-9]{64}', args.apk_sha256):
+            raise ValueError('Invalid APK digest')
+        result['apkSha256'] = args.apk_sha256
     result.update(version=args.version,pageBytes=args.page_bytes,
                   device='Muted Android 36 tablet emulator. Actual AudioRecord, 16 kHz mono PCM.',
                   limits='No physical microphone or battery measurement. PSS observations are samples, not a continuous peak. Android instrumentation deletes its temporary recording after verification.')

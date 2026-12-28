@@ -6,12 +6,12 @@ $env:ANDROID_SERIAL=$Serial
 $pkg='com.presentavio.studio'
 if((adb shell getprop ro.boot.qemu).Trim() -ne '1' -or (adb shell getprop ro.debuggable).Trim() -ne '1' -or [int](adb shell getconf PAGE_SIZE) -ne 4096){throw 'Use a disposable 4 KiB userdebug emulator'}
 $debug='app/build/outputs/apk/debug/app-debug.apk'
-$apk=@{'1.2.3'='.work/old17-release.apk';'1.2.4'='.work/new17.apk'}
+$apk=@{'1.2.4'='.work/old18.apk';'1.2.5'='.work/new18.apk'}
 foreach($file in @($debug)+@($apk.Values)){if(!(Test-Path $file)){throw "Missing $file"}}
 if(adb shell run-as $pkg ls files | Select-String '\.pending$'){throw 'Recording or recovery pending'}
 try {
     $index=0
-    foreach($version in '1.2.3','1.2.4','1.2.4','1.2.3'){
+    foreach($version in '1.2.4','1.2.5','1.2.5','1.2.4'){
         $index++
         $tag="pair-$index"
         adb install --no-incremental -r -d $apk[$version]

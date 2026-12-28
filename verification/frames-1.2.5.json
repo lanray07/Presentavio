@@ -1,0 +1,225 @@
+{
+  "fire": {
+    "1.2.4": {
+      "sessions": [
+        {
+          "launchMs": [
+            772,
+            451,
+            446,
+            446
+          ],
+          "windows": [
+            {
+              "frames": 719,
+              "over16ms": 5,
+              "p50us": 9291,
+              "p95us": 11391,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 6,
+              "p50us": 9280,
+              "p95us": 11396,
+              "lost": 0
+            },
+            {
+              "frames": 721,
+              "over16ms": 5,
+              "p50us": 9324,
+              "p95us": 11304,
+              "lost": 0
+            }
+          ]
+        },
+        {
+          "launchMs": [
+            497,
+            439,
+            435,
+            434
+          ],
+          "windows": [
+            {
+              "frames": 719,
+              "over16ms": 6,
+              "p50us": 9314,
+              "p95us": 11309,
+              "lost": 0
+            },
+            {
+              "frames": 721,
+              "over16ms": 4,
+              "p50us": 9248,
+              "p95us": 11393,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 6,
+              "p50us": 9306,
+              "p95us": 11745,
+              "lost": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "frames": 4320,
+        "over16ms": 32,
+        "lost": 0,
+        "medianOfP50us": 9298.5,
+        "medianOfP95us": 11392.0,
+        "medianLaunchMs": 446.0
+      }
+    },
+    "1.2.5": {
+      "sessions": [
+        {
+          "launchMs": [
+            536,
+            462,
+            447,
+            454
+          ],
+          "windows": [
+            {
+              "frames": 719,
+              "over16ms": 5,
+              "p50us": 9591,
+              "p95us": 11935,
+              "lost": 0
+            },
+            {
+              "frames": 721,
+              "over16ms": 3,
+              "p50us": 9450,
+              "p95us": 11439,
+              "lost": 0
+            },
+            {
+              "frames": 720,
+              "over16ms": 5,
+              "p50us": 9359,
+              "p95us": 11485,
+              "lost": 0
+            }
+          ]
+        },
+        {
+          "launchMs": [
+            515,
+            458,
+            452,
+            468
+          ],
+          "windows": [
+            {
+              "frames": 720,
+              "over16ms": 2,
+              "p50us": 9340,
+              "p95us": 11613,
+              "lost": 0
+            },
+            {
+              "frames": 719,
+              "over16ms": 5,
+              "p50us": 9501,
+              "p95us": 11810,
+              "lost": 0
+            },
+            {
+              "frames": 721,
+              "over16ms": 3,
+              "p50us": 9612,
+              "p95us": 12271,
+              "lost": 0
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "frames": 4320,
+        "over16ms": 23,
+        "lost": 0,
+        "medianOfP50us": 9475.5,
+        "medianOfP95us": 11711.5,
+        "medianLaunchMs": 460.0
+      }
+    }
+  },
+  "emulator": {
+    "1.2.4": {
+      "windows": [
+        {
+          "frames": 609,
+          "over16ms": 609,
+          "p50us": 46349,
+          "p95us": 84737,
+          "lost": 0
+        },
+        {
+          "frames": 611,
+          "over16ms": 611,
+          "p50us": 46012,
+          "p95us": 85762,
+          "lost": 0
+        },
+        {
+          "frames": 652,
+          "over16ms": 652,
+          "p50us": 35233,
+          "p95us": 79324,
+          "lost": 0
+        }
+      ],
+      "summary": {
+        "frames": 1872,
+        "over16ms": 1872,
+        "lost": 0,
+        "medianOfP50us": 46012,
+        "medianOfP95us": 84737
+      },
+      "elapsedMs": 36035,
+      "distancePx": 3883.0
+    },
+    "1.2.5": {
+      "windows": [
+        {
+          "frames": 688,
+          "over16ms": 688,
+          "p50us": 34256,
+          "p95us": 53253,
+          "lost": 0
+        },
+        {
+          "frames": 690,
+          "over16ms": 690,
+          "p50us": 46278,
+          "p95us": 50495,
+          "lost": 0
+        },
+        {
+          "frames": 688,
+          "over16ms": 688,
+          "p50us": 46211,
+          "p95us": 60217,
+          "lost": 0
+        }
+      ],
+      "summary": {
+        "frames": 2066,
+        "over16ms": 2066,
+        "lost": 0,
+        "medianOfP50us": 46211,
+        "medianOfP95us": 53253
+      },
+      "elapsedMs": 36019,
+      "distancePx": 3837.0
+    }
+  },
+  "device": "Amazon KFTRWI, Android API 28, arm64-v8a, 4096-byte pages",
+  "method": "Fresh test-signed release installs in order 1.2.4, 1.2.5, 1.2.5, 1.2.4. Each used four force-stopped launches, including first open, then synthetic English transcription and the same 45-sentence script. Three seconds of scrolling before three 12-second windows per session. FrameMetrics.TOTAL_DURATION. Values are microseconds. over16ms counts frames over 16,666,667 ns.",
+  "limits": "Window percentiles summarized by median, not pooled. Frame duration is not presentation latency. The emulator used debug builds with a 500-sentence fixture, 100 dp/s and software rendering. Do not compare absolute timings between devices. No production transaction or real microphone test on the tablet."
+}

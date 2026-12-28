@@ -9,6 +9,7 @@ adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 if($LASTEXITCODE){throw 'Test install failed'}
 adb shell cmd connectivity airplane-mode enable
 adb shell settings get global airplane_mode_on > deliverables/android/airplane.log
+$before=./tools/uid-traffic.ps1 -Serial $Serial
 adb shell pm grant com.presentavio.studio android.permission.RECORD_AUDIO
 try {
  adb shell am instrument -w -e expectedPageBytes $PageBytes -e mutedEmulator yes -e class 'com.presentavio.StudioTest#navigation,com.presentavio.StudioTest#recordsAndAudio,com.presentavio.PracticeTest,com.presentavio.RecognitionTest,com.presentavio.AdvancedTest,com.presentavio.SessionDeviceTest,com.presentavio.RecoveryDeviceTest' com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner *> deliverables/android/final-device.log
@@ -16,6 +17,11 @@ try {
  adb shell pm revoke com.presentavio.studio android.permission.RECORD_AUDIO
 }
 Get-Content deliverables/android/final-device.log -First 15
+$after=./tools/uid-traffic.ps1 -Serial $Serial
+@{before=$before;after=$after} | ConvertTo-Json | Set-Content deliverables/android/uid-traffic.json
+if($before.rxBytes -ne $after.rxBytes -or $before.txBytes -ne $after.txBytes){
+ throw 'App UID traffic changed during offline instrumentation'
+}
 adb exec-out run-as com.presentavio.studio cat files/report.pdf > deliverables/REHEARSAL_PERFORMANCE.pdf
 adb shell am start -W -n com.presentavio.studio/com.presentavio.MainActivity > deliverables/android/launch.log
 Start-Sleep -Seconds 3

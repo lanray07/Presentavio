@@ -1,6 +1,7 @@
 """Produce public QA evidence without machine paths, signing identities or speech content."""
 from pathlib import Path
 import hashlib,json,re,xml.etree.ElementTree as ET
+from recording_evidence import verify
 root=Path('deliverables/android')
 qa=Path('verification')
 check=Path('.work')
@@ -48,7 +49,7 @@ def speech(p):
  values['scriptOffsets']=json.loads(re.search(r'offsets=(\[.*?\])',follow)[1])
  values['lastWord']=int(follow.split('cursor=')[-1])
  return values
-data=dict(largeFontSeconds=result(root/'font-scale.log',2),version='1.2.4',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',17),sample='One synthetic English SAPI prompt. No human speech benchmark.',finalRun=speech(check/'asr-final.log'),optionalModelImportSeconds=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
+data=dict(largeFontSeconds=result(root/'font-scale.log',2),version='1.2.5',artifacts=apks,unitTests=units,device='Android API 36 x86_64 tablet emulator, airplane mode, muted',instrumentationSeconds=result(root/'final-device.log',17),sample='One synthetic English SAPI prompt. No human speech benchmark.',finalRun=speech(check/'asr-final.log'),optionalModelImportSeconds=imports,optionalTest='Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.')
 data['devicePageBytes']=int(text(root/'page-size.log').strip())
 assert data['devicePageBytes'] == 16384
 assert 'runtimePageBytes=16384' in text(check/'asr-final.log')
@@ -68,6 +69,17 @@ assert data['endurance']['bytes'] == 44 + 32*data['endurance']['durationMs']
 data['twoHourFixtureRecoveryMs']=int(re.findall(r'twoHourRecoveryMs=(\d+)',text(root/'recovery.log'))[-1])
 data['nativeChecks']={'default':'16 KiB, arm64-v8a and x86_64','legacy32':'4 KiB only, armeabi-v7a and x86'}
 assert len(apks)==3
+data['reviewSafetySeconds']=result(root/'review-safety.log',2)
+traffic=json.loads(text(root/'uid-traffic.json'))
+assert traffic['before']==traffic['after']==dict(rxBytes=0,txBytes=0)
+data['offlineSuiteUidBytes']=traffic
+recording=json.loads(text(qa/'recording-2h.json'))
+assert recording['status']=='PASS' and recording['version']==data['version']
+assert recording['apkSha256']==apks['Presentavio-debug.apk']['sha256']
+assert recording['durationMs']==7200000 and recording['frames']==360000
+verified=verify(text(root/'endurance-2h.log'),recording['samples'])
+assert all(recording[k]==v for k,v in verified.items())
+data['realtimeRecording']='recording-2h.json'
 (qa/'results.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
 print('Verified',len(apks),'APKs and',len(imports),'optional packs')
 
