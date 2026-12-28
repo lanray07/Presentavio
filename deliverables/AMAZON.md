@@ -1,5 +1,11 @@
 # Amazon distribution and purchase review
 
+## Draft forms
+
+Open [the local worksheet](Amazon-submission.html) or use [the CSV](Amazon-submission.csv). Regenerate both with `python tools/amazon_forms.py`. The language selector uses the 19 project locales. Confirm the matching Amazon tab before copying any text. Edits in the worksheet are temporary. Nothing is uploaded or submitted. The CSV is for review, not direct console import.
+
+Check the publisher fields and review [pricing and audience](https://developer.amazon.com/docs/app-submission/add-pricing-and-availability-details) and [policy details](https://developer.amazon.com/docs/app-submission/add-policy-and-compliance-details) in the current console. Obtain a public privacy policy URL, confirm support details and review third-party data flows before completing the declaration.
+
 ## Market and positioning
 
 A [teleprompter vendor’s comparison](https://www.teleprompter.com/blog/apps-that-improve-your-public-speaking-confidence) describes overlapping prompting, simulated scenarios and speaking analytics in this category. Treat it as a competitor source, not independent performance evidence. The proposed positioning is private preparation for job interviews, work presentations and community talks with manual control of transcript evidence. Demand, pricing and conversion remain hypotheses. No ranking or keyword volume was measured. An exact-name web search did not establish trademark availability. Obtain formal brand and package clearance.
