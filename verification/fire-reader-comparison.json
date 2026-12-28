@@ -1,0 +1,516 @@
+{
+  "device": "Amazon KFTRWI, API 28, 4 KiB pages",
+  "method": "Matched test-signed release comparisons on the same device. Both builds omit assets/en.zip and x86_64 libraries for storage. Three one-minute windows per run with 180 sentences. Adjacent comparisons share a baseline session. The timer-only and combined trials precede the graphics-only trial. FrameMetrics.TOTAL_DURATION above 16,666,667 ns counts as slow. Percentiles are medians of window percentiles in microseconds. No microphone, audio capture or store access in these sessions.",
+  "runs": {
+    "timerOnly": {
+      "original": {
+        "summary": {
+          "frames": 21600,
+          "over16ms": 71,
+          "lost": 0,
+          "medianOfP50us": 9348.5,
+          "medianOfP95us": 11361.0,
+          "gaps25ms": 0
+        },
+        "sessions": [
+          {
+            "order": "A",
+            "windows": [
+              {
+                "frames": 3599,
+                "over16ms": 14,
+                "p50us": 9295,
+                "p95us": 11057,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 13,
+                "p50us": 9270,
+                "p95us": 11208,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 8,
+                "p50us": 9437,
+                "p95us": 11467,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          },
+          {
+            "order": "D",
+            "windows": [
+              {
+                "frames": 3599,
+                "over16ms": 19,
+                "p50us": 9309,
+                "p95us": 11317,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 10,
+                "p50us": 9466,
+                "p95us": 11636,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 7,
+                "p50us": 9388,
+                "p95us": 11405,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          }
+        ],
+        "benchmarkApkSha256": "c7c7385ec5e2e41322db7ec6185333db8a186aaf5b8f16e58c7e0dbab1eb836d"
+      },
+      "candidate": {
+        "summary": {
+          "frames": 21599,
+          "over16ms": 108,
+          "lost": 0,
+          "medianOfP50us": 9401.5,
+          "medianOfP95us": 11396.0,
+          "gaps25ms": 0
+        },
+        "sessions": [
+          {
+            "order": "B",
+            "windows": [
+              {
+                "frames": 3599,
+                "over16ms": 29,
+                "p50us": 9372,
+                "p95us": 11523,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 14,
+                "p50us": 9390,
+                "p95us": 11342,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 8,
+                "p50us": 9413,
+                "p95us": 11449,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          },
+          {
+            "order": "C",
+            "windows": [
+              {
+                "frames": 3599,
+                "over16ms": 31,
+                "p50us": 9333,
+                "p95us": 11267,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 21,
+                "p50us": 9510,
+                "p95us": 11689,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 5,
+                "p50us": 9495,
+                "p95us": 11343,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          }
+        ],
+        "benchmarkApkSha256": "c49f4e8207b96c22f3f897ecc715a84afa03e2d279916e83105b10dde6006e31"
+      }
+    },
+    "timerAndGraphics": {
+      "original": {
+        "summary": {
+          "frames": 21600,
+          "over16ms": 71,
+          "lost": 0,
+          "medianOfP50us": 9423.0,
+          "medianOfP95us": 11477.0,
+          "gaps25ms": 0
+        },
+        "sessions": [
+          {
+            "order": "A",
+            "windows": [
+              {
+                "frames": 3599,
+                "over16ms": 19,
+                "p50us": 9309,
+                "p95us": 11317,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 10,
+                "p50us": 9466,
+                "p95us": 11636,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 7,
+                "p50us": 9388,
+                "p95us": 11405,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          },
+          {
+            "order": "D",
+            "windows": [
+              {
+                "frames": 3598,
+                "over16ms": 15,
+                "p50us": 9434,
+                "p95us": 11580,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 14,
+                "p50us": 9525,
+                "p95us": 11549,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 6,
+                "p50us": 9412,
+                "p95us": 11226,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          }
+        ],
+        "benchmarkApkSha256": "c7c7385ec5e2e41322db7ec6185333db8a186aaf5b8f16e58c7e0dbab1eb836d"
+      },
+      "candidate": {
+        "summary": {
+          "frames": 21599,
+          "over16ms": 86,
+          "lost": 0,
+          "medianOfP50us": 8948.5,
+          "medianOfP95us": 11203.5,
+          "gaps25ms": 0
+        },
+        "sessions": [
+          {
+            "order": "B",
+            "windows": [
+              {
+                "frames": 3599,
+                "over16ms": 27,
+                "p50us": 8936,
+                "p95us": 11117,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 14,
+                "p50us": 8916,
+                "p95us": 11009,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 5,
+                "p50us": 9083,
+                "p95us": 11317,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          },
+          {
+            "order": "C",
+            "windows": [
+              {
+                "frames": 3599,
+                "over16ms": 17,
+                "p50us": 8973,
+                "p95us": 11254,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 14,
+                "p50us": 8911,
+                "p95us": 11227,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 9,
+                "p50us": 8961,
+                "p95us": 11180,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          }
+        ],
+        "benchmarkApkSha256": "f6c1bdb97a9602dd948e9278edfdea38f0028952dd097a119c01fa6dec3f9679"
+      }
+    },
+    "graphicsOnly": {
+      "original": {
+        "summary": {
+          "frames": 21599,
+          "over16ms": 76,
+          "lost": 0,
+          "medianOfP50us": 9423.0,
+          "medianOfP95us": 11514.5,
+          "gaps25ms": 0
+        },
+        "sessions": [
+          {
+            "order": "A",
+            "windows": [
+              {
+                "frames": 3598,
+                "over16ms": 15,
+                "p50us": 9434,
+                "p95us": 11580,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 14,
+                "p50us": 9525,
+                "p95us": 11549,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 6,
+                "p50us": 9412,
+                "p95us": 11226,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          },
+          {
+            "order": "D",
+            "windows": [
+              {
+                "frames": 3598,
+                "over16ms": 21,
+                "p50us": 9352,
+                "p95us": 11480,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 12,
+                "p50us": 9360,
+                "p95us": 11314,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 8,
+                "p50us": 9510,
+                "p95us": 11581,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          }
+        ],
+        "benchmarkApkSha256": "c7c7385ec5e2e41322db7ec6185333db8a186aaf5b8f16e58c7e0dbab1eb836d"
+      },
+      "candidate": {
+        "summary": {
+          "frames": 21598,
+          "over16ms": 91,
+          "lost": 0,
+          "medianOfP50us": 8973.0,
+          "medianOfP95us": 11198.0,
+          "gaps25ms": 0
+        },
+        "sessions": [
+          {
+            "order": "B",
+            "windows": [
+              {
+                "frames": 3598,
+                "over16ms": 21,
+                "p50us": 8788,
+                "p95us": 10945,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3601,
+                "over16ms": 15,
+                "p50us": 9006,
+                "p95us": 11193,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 12,
+                "p50us": 9074,
+                "p95us": 11368,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          },
+          {
+            "order": "C",
+            "windows": [
+              {
+                "frames": 3599,
+                "over16ms": 23,
+                "p50us": 8896,
+                "p95us": 11148,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 12,
+                "p50us": 8940,
+                "p95us": 11203,
+                "lost": 0,
+                "gaps25ms": 0
+              },
+              {
+                "frames": 3600,
+                "over16ms": 8,
+                "p50us": 9025,
+                "p95us": 11210,
+                "lost": 0,
+                "gaps25ms": 0
+              }
+            ]
+          }
+        ],
+        "benchmarkApkSha256": "a10f143551b64fbe2632d127cf9d10985aff41aa7def6edc5c6647103a648b93"
+      }
+    }
+  },
+  "fullReleaseSha256": "ff7e9386fc5ff113fe6a581c30385041dd9da19c0d1eba3703f5e010b32e61d1",
+  "fullBuildSpotCheck": {
+    "original": {
+      "summary": {
+        "frames": 10799,
+        "over16ms": 38,
+        "lost": 0,
+        "medianOfP50us": 9382,
+        "medianOfP95us": 11338,
+        "gaps25ms": 0
+      },
+      "windows": [
+        {
+          "frames": 3599,
+          "over16ms": 23,
+          "p50us": 9408,
+          "p95us": 11529,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 13,
+          "p50us": 9325,
+          "p95us": 11331,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 2,
+          "p50us": 9382,
+          "p95us": 11338,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ],
+      "testSignedSha256": "d41a2cd0dd50d7045831d2b6c7bfb26ba83c8436e85269d6fae07b1334864976"
+    },
+    "candidate": {
+      "summary": {
+        "frames": 10799,
+        "over16ms": 33,
+        "lost": 0,
+        "medianOfP50us": 8868,
+        "medianOfP95us": 10997,
+        "gaps25ms": 0
+      },
+      "windows": [
+        {
+          "frames": 3598,
+          "over16ms": 14,
+          "p50us": 8868,
+          "p95us": 10997,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3601,
+          "over16ms": 15,
+          "p50us": 8784,
+          "p95us": 10962,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 4,
+          "p50us": 8909,
+          "p95us": 11097,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ],
+      "testSignedSha256": "d8f195b2efeff9e1586c0c26d9f017ea378640721ca4d22162c20a8f2a2f7219"
+    }
+  },
+  "fullBuildMethod": "One three-minute session per complete APK, original first and candidate last. Same script and window length. These builds include the speech model and both 64-bit ABIs. Not interleaved."
+}

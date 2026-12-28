@@ -404,8 +404,12 @@ fun Reader(m: Model) {
                 .fillMaxWidth()
                 .testTag("reader-page")
                 .onSizeChanged { height = it.height }
-                .background(navy, shape)
-                .clip(shape),
+                // The scroll container already clips the moving text. Use a solid
+                // rectangle so the GPU need not mask the whole viewport each frame.
+                .then(
+                    if (e == null) Modifier.background(navy, shape).clip(shape)
+                    else Modifier.background(navy)
+                ),
             contentAlignment = Alignment.Center,
         ) {
             if (preparing) {
@@ -420,7 +424,7 @@ fun Reader(m: Model) {
                 Text(
                     e.body,
                     Modifier.fillMaxSize()
-                        .graphicsLayer { scaleX = if (mirror) -1f else 1f }
+                        .then(if (mirror) Modifier.graphicsLayer(scaleX = -1f) else Modifier)
                         .verticalScroll(scroll)
                         .graphicsLayer()
                         .padding(horizontal = margin.dp, vertical = 80.dp),
