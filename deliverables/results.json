@@ -1,18 +1,18 @@
 {
-  "largeFontSeconds": 9.207,
-  "version": "1.2.4",
+  "largeFontSeconds": 14.911,
+  "version": "1.2.5",
   "artifacts": {
     "Presentavio-debug.apk": {
-      "bytes": 74731631,
-      "sha256": "c40d6621496e157a5f1b26a695b6f99cb478df75bb6588d1602c2e57e5ed3282"
+      "bytes": 74242094,
+      "sha256": "65aea22fdf31a188aa36eb3e03398e40e69c74cea4916a192c9ee54c5c81eb1f"
     },
     "Presentavio-legacy32-unsigned.apk": {
-      "bytes": 63947316,
-      "sha256": "f203c8165154ff8fc542b2306d7bd8320443a0aba718775a414de5a32a53c561"
+      "bytes": 63947320,
+      "sha256": "aa0b154d4efbba264c8da09da3ed058f7e0fbf98c335dda41e109f63387aba55"
     },
     "Presentavio-release-unsigned.apk": {
       "bytes": 64982608,
-      "sha256": "62eb2866ea4a4611c2361fa25ce71fc849b1ac63d77bb6a74a35c8b8b64c211e"
+      "sha256": "a8a4fb4fa37d876c996194550b43ba76c82e469d4333ae2bb9a2b9df4f8adc70"
     }
   },
   "unitTests": {
@@ -78,19 +78,19 @@
     ]
   },
   "device": "Android API 36 x86_64 tablet emulator, airplane mode, muted",
-  "instrumentationSeconds": 134.643,
+  "instrumentationSeconds": 184.232,
   "sample": "One synthetic English SAPI prompt. No human speech benchmark.",
   "finalRun": {
-    "installMs": 0.0,
-    "decodeMs": 11586.0,
+    "installMs": 1.0,
+    "decodeMs": 9723.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 129465.0,
-    "afterKB": 229976.0,
+    "beforeKB": 132948.0,
+    "afterKB": 239742.0,
     "scriptOffsets": [
       13,
       16,
@@ -113,23 +113,23 @@
     "lastWord": 34
   },
   "optionalModelImportSeconds": {
-    "es": 2.636,
-    "fr": 2.526,
-    "de": 2.692,
-    "it": 2.876,
-    "pl": 3.422,
-    "nl": 2.473,
-    "hi": 2.69,
-    "ja": 3.192
+    "es": 4.819,
+    "fr": 4.401,
+    "de": 4.648,
+    "it": 4.423,
+    "pl": 4.903,
+    "nl": 4.131,
+    "hi": 4.372,
+    "ja": 5.025
   },
   "optionalTest": "Invalid archive, pinned ZIP, native decoder with silence, removal. No language accuracy claim.",
   "devicePageBytes": 16384,
-  "enduranceSeconds": 123.993,
+  "enduranceSeconds": 126.834,
   "endurance": {
-    "durationMs": 120420,
-    "wallMs": 120947,
+    "durationMs": 120540,
+    "wallMs": 120416,
     "checkpoints": 8,
-    "bytes": 3853484
+    "bytes": 3857324
   },
   "acceleratedWriter": {
     "frames": 360000,
@@ -139,15 +139,15 @@
   "arm64TranslationSmoke": "PASS",
   "arm64TranslatedRun": {
     "installMs": 0.0,
-    "decodeMs": 14675.0,
+    "decodeMs": 21353.0,
     "durationMs": 17027.0,
     "reference": 34.0,
     "errors": 2.0,
     "WER": 0.058823529411764705,
     "words": 34.0,
     "marks": 34.0,
-    "beforeKB": 100432.0,
-    "afterKB": 237349.0,
+    "beforeKB": 98400.0,
+    "afterKB": 237375.0,
     "scriptOffsets": [
       13,
       16,
@@ -169,14 +169,26 @@
     ],
     "lastWord": 34
   },
-  "twoHourFixtureRecoveryMs": 1795,
+  "twoHourFixtureRecoveryMs": 1833,
   "nativeChecks": {
     "default": "16 KiB, arm64-v8a and x86_64",
     "legacy32": "4 KiB only, armeabi-v7a and x86"
   },
+  "reviewSafetySeconds": 14.887,
+  "offlineSuiteUidBytes": {
+    "after": {
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    "before": {
+      "rxBytes": 0,
+      "txBytes": 0
+    }
+  },
+  "realtimeRecording": "recording-2h.json",
   "layout": {
     "editedCharacters": 57424.0,
-    "editMs": 1018.0,
+    "editMs": 1140.0,
     "rotationBefore": 2600.0,
     "rotationAfter": 3824.0,
     "white": 3412.0,
@@ -187,12 +199,123 @@
     4096,
     16384
   ],
-  "realtimeRecording": "recording-2h.json",
-  "frames": "frames-1.2.4.json",
+  "recordingUidSamples": [
+    {
+      "elapsedSeconds": 784,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 1084,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 1385,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 1685,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 1986,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 2287,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 2587,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 2887,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 3188,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 3488,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 3788,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 4089,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 4389,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 4689,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 4990,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 5290,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 5591,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 5892,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 6192,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 6492,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 6792,
+      "rxBytes": 0,
+      "txBytes": 0
+    },
+    {
+      "elapsedSeconds": 7093,
+      "rxBytes": 0,
+      "txBytes": 0
+    }
+  ],
+  "frames": "frames-1.2.5.json",
   "amazonVerifierWarnings": {
     "original": 703,
     "default": 0,
     "legacy": 0
   },
-  "startup": "startup-1.2.4.json"
+  "startup": "startup-1.2.5.json"
 }

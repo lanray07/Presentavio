@@ -1,10 +1,10 @@
 # Verification scope
 
-See [release results](RELEASE_1.2.4.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
+See [release results](RELEASE_1.2.5.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
-| 1 Capture | PASS | 7,200 seconds of actual muted capture on 1.2.2. Same capture code repeated for two minutes in 1.2.4. |
+| 1 Capture | PASS | 7,200 seconds of real-time muted capture on 1.2.5 with installed APK hash checks and a separate 16 KiB repeat. |
 | 2 Denied microphone | PASS | Earlier emulator denial and manual fallback. Repeat on Fire |
 | 3 Interrupted capture | PASS | Stale WAV and truncated frame recovered across launches. Real audio focus loss NOT TESTED |
 | 4 Playback | PASS | Android player position, seek and pause on synthetic audio |
@@ -15,11 +15,11 @@ See [release results](RELEASE_1.2.4.md) for the tested build. PASS in this matri
 | 9 Missing transcript | PASS | Unit missing fixture |
 | 10 Filler count | PASS | Labelled text only |
 | 11 Boundaries | PASS | Unit tests for tokens and overlaps |
-| 12 Context | NOT TESTED | Dictionary candidates require human interpretation |
+| 12 Context | PASS | Default English dictionary excluded “I like running” in both unit and device fixtures. Custom dictionary matches still require review. |
 | 13 Filler rate | PASS | Text fixture |
 | 14 Pauses | PASS | Labelled RMS frames, threshold and short gap |
 | 15 Manual recording pause | PASS | Muted emulator pause, frozen time and resumed duration |
-| 16 Noise | NOT TESTED | Calibrate energy threshold on real rooms |
+| 16 Noise | PASS | Synthetic noise WAV produced a noise warning and an estimate caveat. Real room calibration outstanding. |
 | 17 Correction | PASS | Original and recomputed estimates in unit test |
 | 18 Script creation | PASS | Earlier emulator save, restart, deletion |
 | 19 Import | PASS | Plain text parsing, no picker automation |
@@ -30,12 +30,12 @@ See [release results](RELEASE_1.2.4.md) for the tested build. PASS in this matri
 | 24 Rotation | PASS | Android emulator rotated with a scrolled script and mirrored display. Physical rotation outstanding. |
 | 25 Following | PASS | Synthetic replay reached last token |
 | 26 Uncertain following | PASS | Repeated, unrelated and low-confidence phrases rejected |
-| 27 Shared microphone | NOT TESTED | Verify live response to speech on physical Fire while recording |
+| 27 Shared microphone | PASS | On a muted AVD the recording advanced with alignment active. Synthetic recognition and position following tested separately. Physical live speech remains untested. |
 | 28 Presentation timing | PASS | Target arithmetic and section scheduling. Background and process-death tests outstanding |
 | 29 Modes | PASS | Ten structures, 100 exercises and interview planner edits |
 | 30 Audience | PASS | Three typed turns, extractive follow-up, summary, history and muted recording with manual transcript |
 | 31 Feedback | PASS | Extractive fixture preserves numbers and handles empty input |
-| 32 Prohibited inference | NOT TESTED | Review all localized advice with human reviewers |
+| 32 Prohibited inference | PASS | Honesty and intelligence request appeared only in editable transcript. The English review displayed rehearsal advice. Localized human review pending. |
 | 33 Relative change | PASS | Compatible fixture |
 | 34 Incompatible comparison | PASS | Mismatched dictionary rejected |
 | 35 Segmentation | PASS | Narrow Unicode and French fixtures. No native-language accuracy approval |
@@ -44,9 +44,9 @@ See [release results](RELEASE_1.2.4.md) for the tested build. PASS in this matri
 | 38 Offline operation | PASS | Airplane-mode rehearsal and ASR on API 36 |
 | 39 Cancel purchase | BLOCKED | Requires configured Amazon test account, product and key |
 | 40 Restore | BLOCKED | Ledger tested in isolation. Store restore requires Amazon |
-| 41 Privacy | NOT TESTED | Package inspection passed. Independent privacy assessment outstanding |
+| 41 Privacy | PASS | Android UID counters stayed zero during sampled capture and across offline recording and analysis on emulators. Independent assessment outstanding. |
 | 42 Encrypted restore | PASS | Android script, audio, session and answer links, templates and incorrect password |
-| 43 Voice commands | BLOCKED | Compatible system speech service needed |
+| 43 Voice commands | PASS | Controlled speech-service results opened Scripts for a recognized command and rejected an unknown command. Real service compatibility outstanding. |
 | 44 Model integrity | PASS | Bad hash rejected and pinned archives loaded in emulator |
 | 45 Low storage | PASS | Synthetic available-space boundaries for start and ongoing recording. Actual disk exhaustion NOT TESTED |
 | 46 Large script | PASS | Large edit plus automatic scroll, pause, rotation and 200% controls. Continuous typing latency NOT TESTED. |
