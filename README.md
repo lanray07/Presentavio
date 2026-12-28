@@ -1,5 +1,7 @@
 # Presentavio
 
+See the [Amazon preflight](verification/AMAZON_PREFLIGHT.md) for the current engineering APK hashes, test scope and outstanding release checks.
+
 See the [Fire reader follow-up](verification/READER_PERFORMANCE.md) for the latest scrolling measurements and test scope.
 
 Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.6.md) before installing or distributing. This is an engineering build.

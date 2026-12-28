@@ -9,13 +9,7 @@ if($LASTEXITCODE -or !($sign -match "certificate SHA-256 digest: $CertificateSHA
 if($LASTEXITCODE){throw 'ZIP alignment failed'}
 python tools/native_check.py $Apk
 if($LASTEXITCODE){throw 'Native alignment failed'}
-$manifest=& "$tools/aapt.exe" dump badging $Apk
-if($LASTEXITCODE -or !($manifest -match "name='com.presentavio.studio'") -or ($manifest -match 'application-debuggable|android.permission.INTERNET')){throw 'Unexpected manifest'}
-$zip=[IO.Compression.ZipFile]::OpenRead((Resolve-Path $Apk).Path)
-try{
- if(!$zip.GetEntry("assets/AppstoreAuthenticationKey.pem").Length){throw 'Amazon authentication key missing'}
- if($zip.GetEntry("assets/sample.wav")){throw 'QA audio in release'}
- if(!$zip.GetEntry("assets/en.zip")){throw 'Bundled model missing'}
-}finally{$zip.Dispose()}
+python tools/check_apk.py --require-key $Apk
+if($LASTEXITCODE){throw 'Release manifest or assets rejected'}
 Get-FileHash $Apk -Algorithm SHA256
 Write-Output 'Package checks passed. Device, store and editorial approval are separate.'

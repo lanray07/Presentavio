@@ -5,7 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.activity.compose.LocalActivity
 import java.util.Locale
 import java.util.UUID
 
@@ -163,7 +163,7 @@ fun SimulationSetup(m: Model, all: List<Entry>) {
 
 @Composable
 fun Simulation(m: Model, s: Entry, all: List<Entry>) {
-    val act = LocalContext.current as MainActivity
+    val act = LocalActivity.current as MainActivity
     val responses =
         all.filter { it.session == s.session && it.kind in listOf("take", "answer") }
             .sortedBy { it.turn }

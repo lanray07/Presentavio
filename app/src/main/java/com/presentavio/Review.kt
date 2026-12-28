@@ -184,7 +184,7 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
         Text(Tr(errorText))
         return
     }
-    val life = LocalContext.current as MainActivity
+    val life = LocalActivity.current as MainActivity
     DisposableEffect(p) {
         val o = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
@@ -439,7 +439,7 @@ fun Review(m: Model) {
                         else -> "Review the recording against your objective."
                     }
                 Text(Tr(advice))
-                val act = LocalContext.current as MainActivity
+                val act = LocalActivity.current as MainActivity
                 Act("Read aloud") { act.say(m.t(advice, Locale.forLanguageTag(m.speaking))) }
             }
         },

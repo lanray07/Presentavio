@@ -1,9 +1,15 @@
 """Build an offline, copyable Amazon submission worksheet from reviewed project files."""
+import argparse
 import csv
+import io
+import re
 import json
 from html import escape
 from pathlib import Path
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--check", action="store_true", help="Verify committed worksheets without overwriting them")
+args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 out = root / "deliverables"
 tags = (root / "app/src/main/assets/locales.txt").read_text().split()
@@ -66,10 +72,25 @@ field("Release", "Release date", "", "Publisher")
 field("Release", "Binary", "Hold for a signed production build, app-specific Amazon configuration and successful purchase tests.", "Review")
 field("Release", "Images", "Use brand-assets/icon114.png and icon512.png. Review the eight screenshots per locale and replace emulator captures with verified Fire images before upload.", "Review")
 
-with (out / "Amazon-submission.csv").open("w", newline="", encoding="utf-8-sig") as stream:
-    writer = csv.writer(stream)
-    writer.writerow(["Section", "Locale", "Field", "Value", "Status"])
-    writer.writerows(rows)
+# Keep store identity and the sandbox fixture in sync without treating its price as approved.
+build_fields = {name: value for _, _, name, value, status in rows if status == "Build"}
+store = (root / "app/src/main/java/com/presentavio/Store.kt").read_text(encoding="utf8")
+sandbox = json.loads((out / "amazon.sdktester.json").read_text(encoding="utf-8-sig"))
+sku = build_fields["SKU"]
+if (not re.search(rf'^const val SKU\s*=\s*"{re.escape(sku)}"\s*$', store, re.M)
+        or sandbox.get(sku, {}).get("itemType") != build_fields["Product type"]):
+    raise ValueError("Amazon SKU or product type differs between worksheet, app and sandbox")
+build = (root / "app/build.gradle.kts").read_text(encoding="utf8")
+for key, regex in [("Package", r'applicationId\s*=\s*"([^"]+)"'),
+                   ("Version", r'versionName\s*=.*else\s+"([^"]+)"')]:
+    match = re.search(regex, build)
+    if not match or match[1] != build_fields[key]:
+        raise ValueError(f"Worksheet {key} differs from the default build")
+
+stream = io.StringIO(newline="")
+writer = csv.writer(stream)
+writer.writerow(["Section", "Locale", "Field", "Value", "Status"])
+writer.writerows(rows)
 
 page = ["""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -122,5 +143,11 @@ document.querySelectorAll('textarea').forEach(box=>{
   box.after(button);
 });
 </script></html>""")
-(out / "Amazon-submission.html").write_text("\n".join(page), encoding="utf-8")
+for suffix, content, encoding in [("csv", stream.getvalue(), "utf-8-sig"), ("html", "\n".join(page), "utf8")]:
+    path = out / f"Amazon-submission.{suffix}"
+    if args.check:
+        if path.read_text(encoding=encoding) != content.replace("\r\n", "\n"):
+            raise ValueError(f"Stale {path.name}. Review changes and regenerate with python tools/amazon_forms.py")
+    else:
+        path.write_text(content, encoding=encoding, newline="")
 print(f"{len(tags)} locales, {len(rows)} fields")

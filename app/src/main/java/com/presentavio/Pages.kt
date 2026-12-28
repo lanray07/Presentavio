@@ -267,7 +267,7 @@ fun ChooseMode(m: Model) {
 @Composable
 fun Practice(m: Model, scripts: List<Entry>) {
     val audience = m.screen == "Audience"
-    val act = LocalContext.current as MainActivity
+    val act = LocalActivity.current as MainActivity
     val list by m.entries.collectAsState()
     Title(if (audience) "Audience questions" else "Speech studio")
     Split(

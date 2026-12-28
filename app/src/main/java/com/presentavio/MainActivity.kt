@@ -299,7 +299,7 @@ fun StudioUI(m: Model) {
                 onSurface = if (contrast) Color.Black else navy,
                 onBackground = navy,
             )
-    val act = LocalContext.current as MainActivity
+    val act = LocalActivity.current as MainActivity
     val permission =
         rememberLauncherForActivityResult(RequestPermission()) {
             if (it && m.screen in listOf("Speech studio", "Audience", "Teleprompter")) m.start()

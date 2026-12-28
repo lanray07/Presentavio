@@ -1,0 +1,121 @@
+"""Inspect the actual release APK without signing, uploading or reading private keys."""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+AMAZON_KEY = "assets/AppstoreAuthenticationKey.pem"
+PERMISSIONS = {
+    "android.permission.RECORD_AUDIO",
+    "android.permission.POST_NOTIFICATIONS",
+    "com.presentavio.studio.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+}
+
+
+def check_manifest(badging, tree, legacy):
+    code, version = ("14", "1.2.6-legacy32") if legacy else ("15", "1.2.6")
+    expected = f"package: name='com.presentavio.studio' versionCode='{code}' versionName='{version}'"
+    if not any(line.startswith(expected) for line in badging.splitlines()):
+        raise ValueError("Unexpected application ID or version")
+    if not {"sdkVersion:'26'", "targetSdkVersion:'36'"} <= set(badging.splitlines()):
+        raise ValueError("Unexpected min or target SDK")
+    if "launchable-activity: name='com.presentavio.MainActivity'" not in badging:
+        raise ValueError("Missing launcher")
+    names = set(re.findall(r"^uses-permission[^:]*: name='([^']+)'", badging, re.M))
+    if names != PERMISSIONS:
+        raise ValueError(f"Permission mismatch: {sorted(names ^ PERMISSIONS)}")
+    if "application-debuggable" in badging:
+        raise ValueError("Debuggable release")
+    for flag in ("allowBackup", "fullBackupContent", "usesCleartextTraffic", "testOnly", "debuggable"):
+        values = re.findall(rf"android:{flag}\(.*?\)=\(type 0x12\)(\S+)", tree)
+        if not values and flag in ("testOnly", "debuggable"):
+            continue
+        if values != ["0x0"]:
+            raise ValueError(f"Release must disable {flag}")
+    receivers = re.split(r"(?m)^\s*E: ", tree)
+    matches = [block for block in receivers if block.startswith("receiver ") and
+               '"com.amazon.device.iap.ResponseReceiver"' in block]
+    if len(matches) != 1 or not re.search(
+            r'android:permission\([^)]+\)="com\.amazon\.inapp\.purchasing\.Permission\.NOTIFY"',
+            matches[0]) or not re.search(r"android:exported\([^)]+\)=\(type 0x12\)0xffffffff", matches[0]):
+        raise ValueError("Missing or incorrectly protected Amazon receiver")
+
+
+def check_assets(apk, model, require_key=False):
+    names = apk.namelist()
+    if len(names) != len(set(names)):
+        raise ValueError("Duplicate archive entry")
+    for name in names:
+        if name.lower().endswith((".wav", ".p12", ".jks", ".keystore", ".key", ".env")):
+            raise ValueError(f"Unexpected asset: {name}")
+        if name.lower().endswith(".pem") and b"PRIVATE KEY" in apk.read(name):
+            raise ValueError("Private key in APK")
+    if apk.getinfo("assets/en.zip").file_size != model["bytes"]:
+        raise ValueError("Wrong English model size")
+    digest = hashlib.sha256()
+    with apk.open("assets/en.zip") as data:
+        for block in iter(lambda: data.read(1024 * 1024), b""):
+            digest.update(block)
+    if digest.hexdigest() != model["sha256"]:
+        raise ValueError("Wrong English model digest")
+    if AMAZON_KEY in names:
+        key = apk.read(AMAZON_KEY).strip()
+        if not key:
+            raise ValueError("Empty Amazon app public key")
+    elif require_key:
+        raise ValueError("Missing Amazon app public key")
+    return AMAZON_KEY in names
+
+
+def check_backup_rules(tree):
+    expected = {"root", "file", "database", "sharedpref", "external",
+                "device_root", "device_file", "device_database", "device_sharedpref"}
+    sections = re.split(r"E: (cloud-backup|device-transfer) ", tree)
+    if len(sections) != 5 or set(sections[1::2]) != {"cloud-backup", "device-transfer"}:
+        raise ValueError("Missing cloud or device-transfer rules")
+    for name, entries in zip(sections[1::2], sections[2::2]):
+        exclusions = set()
+        for block in entries.split("E: exclude ")[1:]:
+            domain = re.search(r'A: domain="([^"]+)"', block)
+            if domain and 'A: path="."' in block:
+                exclusions.add(domain[1])
+        if expected != exclusions:
+            raise ValueError(f"Missing exclusions in {name}: {sorted(expected - exclusions)}")
+
+
+def inspect_apk(path, legacy=False, require_key=False):
+    sdk = os.environ.get("ANDROID_HOME") or os.environ["ANDROID_SDK_ROOT"]
+    aapt = Path(sdk) / "build-tools/36.0.0" / ("aapt.exe" if os.name == "nt" else "aapt")
+
+    def dump(kind, *args):
+        return subprocess.check_output([aapt, "dump", kind, path, *args], encoding="utf8")
+
+    manifest = dump("xmltree", "AndroidManifest.xml")
+    check_manifest(dump("badging"), manifest, legacy)
+    # Release optimization can rename the resource path, so resolve the packaged ID.
+    ref = re.search(r"android:dataExtractionRules\([^)]+\)=@(0x[0-9a-f]+)", manifest)
+    if not ref:
+        raise ValueError("No data extraction rules in manifest")
+    resources = subprocess.check_output([aapt, "dump", "--values", "resources", path], encoding="utf8")
+    file = re.search(rf'(?m)^\s*resource {ref[1]} .*:xml/data_extraction_rules:.*\n\s*\(string\d+\) "([^"]+)"', resources)
+    if not file:
+        raise ValueError("Unable to resolve backup exclusions")
+    check_backup_rules(dump("xmltree", file[1]))
+    model = json.loads((ROOT / "app/src/main/assets/speech-packs.json").read_text(encoding="utf8"))["en"]
+    with ZipFile(path) as archive:
+        present = check_assets(archive, model, require_key)
+    print(path, "PASS manifest and assets. Amazon key:", "present, verify account" if present else "missing, engineering only")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("apk", type=Path)
+    parser.add_argument("--legacy32", action="store_true")
+    parser.add_argument("--require-key", action="store_true")
+    args = parser.parse_args()
+    inspect_apk(args.apk, args.legacy32, args.require_key)

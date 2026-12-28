@@ -39,7 +39,7 @@ class ReminderReceiver : BroadcastReceiver() {
                 .setContentTitle("Presentavio")
                 .setContentText(i.getStringExtra("text"))
                 .setVisibility(Notification.VISIBILITY_SECRET)
-                .setSmallIcon(R.drawable.logo)
+                .setSmallIcon(R.drawable.ic_practice_reminder)
                 .setContentIntent(pi)
                 .setAutoCancel(true)
                 .build(),
