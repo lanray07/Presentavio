@@ -1,10 +1,16 @@
 # Presentavio
 
-Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.3.md) before installing or distributing. This is an engineering build.
+Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.4.md) before installing or distributing. This is an engineering build.
 
 ## Rehearsal reliability and launch time
 
-The [two-hour test](verification/recording-2h.json) is a real-time muted AudioRecord session on a 4 KiB Android 36 emulator running 1.2.2. The 1.2.3 update uses the same capture and disk writer. It publishes the initial library after interrupted takes have been reconciled. The reader tracks the character at the top of the viewport across reflow. The [startup comparison](verification/startup-1.2.3.json) separates initial display from the full studio. See [device checks](verification/DEVICE_SUPPORT.md) for reproduction and scope.
+The [two-hour test](verification/recording-2h.json) is a real-time muted AudioRecord session on a 4 KiB Android 36 emulator running 1.2.2. The 1.2.4 update uses the same capture and disk writer. It publishes the initial library after interrupted takes have been reconciled. The reader tracks the character at the top of the viewport across reflow. The [startup comparison](verification/startup-1.2.4.json) separates initial display from the full studio. See [device checks](verification/DEVICE_SUPPORT.md) for reproduction and scope.
+
+## Frame timing and Amazon builds
+
+[Fire tablet and emulator measurements](verification/frames-1.2.4.json) include both ordinary and slow frames. On the KFTRWI, the median of the six 12-second windows’ 95th-percentile durations fell from 12.57 to 11.05 ms. Frames above 16.67 ms rose from 21 to 27 out of 4,319. Both builds used the same synthetic script. Results may vary across hardware.
+
+The release pipeline uses Android Gradle Plugin instrumentation to regenerate verifier frames for Amazon classes before R8. The pinned Amazon Appstore SDK stays at 3.0.9. Use `python tools/check_sdk_warnings.py BUILD_LOG` with a minified release build log. CI fails on Amazon SDK or stack-map warnings. Device checks resolve purchase API methods without initiating commerce.
 
 ## Device compatibility
 

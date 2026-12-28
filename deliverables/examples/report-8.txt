@@ -1,9 +1,9 @@
 Presentavio    Practice objectives
-    27 Dec 2026 22:17
+    28 Dec 2026 04:25
 
-1   Job interview    en-GB    27 Dec 2026 22:17
+1   Job interview    en-GB    28 Dec 2026 04:25
 Status    In progress
-Start date    2026-12-27
+Start date    2026-12-28
 Target    Sessions
 Progress    1 / 3
 

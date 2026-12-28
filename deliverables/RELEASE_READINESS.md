@@ -1,6 +1,6 @@
-# Presentavio 1.2.3 · release review
+# Presentavio 1.2.4 · release review
 
-**BLOCKED** for submission. This is an engineering build of com.presentavio.studio, version codes 9 (default) and 8 (legacy), minimum API 26 and target 36. No verified Fire tablet configuration, store transaction, approved production signature or human speech benchmark. No backend, ads, remote inference or connected inference fees.
+**BLOCKED** for submission. This is an engineering build of com.presentavio.studio, version codes 11 (default) and 10 (legacy), minimum API 26 and target 36. Limited testing on one Fire tablet. No verified store transaction, approved production signature or human speech benchmark. No backend, ads, remote inference or connected inference fees.
 
 ## Speech and storage
 
@@ -26,18 +26,18 @@ The [machine-readable results](results.json) contain APK hashes, exact unit case
 |---|---|---|---|
 | 1 | Overview | PASS | Native offline rehearsal studio, speech model manager, recording, playback and script reader |
 | 2 | Project | PASS | Native Android project in app/src with Room migration schemas in app/schemas |
-| 3 | Debug APK | PASS | Presentavio-debug.apk, 77,341,732 bytes. Debug signature verified |
+| 3 | Debug APK | PASS | Presentavio-debug.apk, 74,731,631 bytes. Debug signature verified |
 | 4 | Release APK | PASS | Presentavio-release-unsigned.apk, 64,982,608 bytes. Presentavio-legacy32-unsigned.apk, 63,947,316 bytes. Production signing BLOCKED |
 | 5 | Build | PASS | JDK 17, SDK 36, Gradle 8.13. [Build commands and ABI targeting](DEVICE_SUPPORT.md) |
 | 6 | Automated tests | PASS | 48 JVM tests, 17 Android tests, 4 layout checks, 2 repeats at 200% font scale, 8 offline model imports, 1 capture suite, release speech checks on two emulators and Python regression tests. |
-| 7 | Physical Fire | BLOCKED | No physical Fire tablets. Muted Android API 36 emulators with 4 KiB and 16 KiB pages. |
-| 8 | Recording | PASS | Two continuous hours of AudioRecord on 1.2.2. Same recorder and writer in 1.2.3 with a short repeat, recreation and recovery checks. Physical audio interruptions NOT TESTED. |
+| 7 | Physical Fire | PASS | KFTRWI API 28 ARM64 with 4 KiB pages. Cold startup, scrolling, synthetic English recognition and SDK class checks only. |
+| 8 | Recording | PASS | Two continuous hours of AudioRecord on 1.2.2. Same recorder and writer in 1.2.4 with a short repeat, recreation and recovery checks. Physical audio interruptions NOT TESTED. |
 | 9 | Playback | PASS | Synthetic playback, pause and seek plus a seek to 1:59:55 in a two-hour generated WAV |
 | 10 | Recognition | PASS | Airplane-mode transcription, original text, word timings, backup serialization, unsupported-language result |
 | 11 | Provenance | PASS | Pinned public Vosk models and Maven runtime inputs in tools/bootstrap.py and speech-packs.json |
 | 12 | Licensing | BLOCKED | Upstream model terms checked. Commercial distribution and transitive notices review outstanding |
 | 13 | Languages | PASS | English on a synthetic fixture. Eight other models opened and accepted silence. Their transcription accuracy is NOT TESTED |
-| 14 | ASR performance | PASS | Decoded 17.027 s of synthetic English in 7.311 s on 16 KiB x86_64 debug. |
+| 14 | ASR performance | PASS | Decoded 17.027 s of synthetic English in 11.586 s on 16 KiB x86_64 debug. |
 | 15 | Filler detection | PASS | Manual dictionary fixtures. ASR rendered “Um” as “I'm”. Automated recall on real recordings NOT TESTED |
 | 16 | Pause detection | PASS | Labelled frame tests only. Energy is affected by background noise |
 | 17 | Pace | PASS | Total and active duration, missing and zero cases. Minute buckets require original timed text |
@@ -57,8 +57,8 @@ The [machine-readable results](results.json) contain APK hashes, exact unit case
 | 31 | AI | PASS | Vosk offline acoustic recognition. Coaching and audience logic use local rules. No generative service |
 | 32 | Connected costs | PASS | No remote inference configured, zero per-minute API charge. Distribution and QA costs excluded |
 | 33 | Privacy | PASS | No INTERNET permission, no QA audio in APKs, private models, explicit exports. System services can go online. Independent review NOT TESTED |
-| 34 | Performance | PASS | Profiled release first display 1035 ms and fully drawn 1121.5 ms. Frame pacing and Fire performance remain open. Speech PSS 128,150 KB before and 234,399 KB after. |
-| 35 | Remaining gates | BLOCKED | Physical Fire, signed candidate, Amazon setup and tests, rights, editorial, workflow and accuracy gaps |
+| 34 | Performance | PASS | Profiled release first display 1136.5 ms and fully drawn 1144.5 ms. AVD launch comparison PASS. Fire median window p95 fell 12.1% but the slow frame count rose. Speech PSS 129,465 KB before and 229,976 KB after. |
+| 35 | Remaining gates | BLOCKED | Physical microphone, long sessions on Fire, signed candidate, Amazon setup and transactions, rights, editorial and accuracy review. |
 | 36 | Submission | BLOCKED | Do not submit this build |
 
 ### Interpretation
@@ -77,24 +77,29 @@ Local templates cover job interviews, business, speeches, academic presentations
 
 WAV data uses complete 20 ms frames. The recorder combines short reads, updates the length header and syncs every 15 seconds, on pause and at completion. It checks available space before starting and once per recorded second. An interrupted recording can still lose buffered data. Failed database inserts leave the file available for recovery. A pending metadata file preserves the title, script, target, speaking language and session links when available. An unreadable or missing file falls back to a generic recovered take. Backgrounding ends microphone capture. Activity recreation preserves it.
 
-The [two-hour run](recording-2h.json) used AudioRecord on a muted Android 36 x86_64 4 KiB emulator. It ran on the installed 1.2.2 debug build while 1.2.3 was being built. The duration reached exactly 7,200 seconds with 7,201.273 seconds elapsed inside the capture test. The test verified 480 advancing checkpoints, 360,000 full frames, 230,400,044 WAV bytes and a saved take without a pending sidecar. It then removed its own test entry and audio. This measures real time with muted input. It cannot establish acoustic integrity, device heat or battery use.
+The [two-hour run](recording-2h.json) used AudioRecord on a muted Android 36 x86_64 4 KiB emulator. It ran on the installed 1.2.2 debug build in the earlier endurance test. The duration reached exactly 7,200 seconds with 7,201.273 seconds elapsed inside the capture test. The test verified 480 advancing checkpoints, 360,000 full frames, 230,400,044 WAV bytes and a saved take without a pending sidecar. It then removed its own test entry and audio. This measures real time with muted input. It cannot establish acoustic integrity, device heat or battery use.
 
-The recorder and writer sources are unchanged in 1.2.3. The 16 KiB repeat on this build measured 120.2 seconds and 8 advancing checkpoints. A separate two-hour generated WAV recovery took 1,824 ms. The full-duration accelerated writer check remains separate from both.
+The recorder and writer sources are unchanged in 1.2.4. The 16 KiB repeat on this build measured 120.42 seconds and 8 advancing checkpoints. A separate two-hour generated WAV recovery took 1,795 ms. The full-duration accelerated writer check remains separate from both.
 
 ## Layout and accessibility
 
-Rotation now preserves a character and line inset across text reflow. The test observed a nonzero position and the mirror switch across an actual emulator rotation. White text pixels matching the reflected image numbered 3,178 of 3,412. Arabic header order and reader alignment were checked. A 57,424-character edit containing adversarial instructions completed in 1,446 ms and did not trigger recording, change premium access or modify the library. These are fixture checks. Human reading order, TalkBack, prolonged editing and optical review remain open.
+Rotation now preserves a character and line inset across text reflow. The test observed a nonzero position and the mirror switch across an actual emulator rotation. White text pixels matching the reflected image numbered 3,178 of 3,412. Arabic header order and reader alignment were checked. A 57,424-character edit containing adversarial instructions completed in 1,018 ms and did not trigger recording, change premium access or modify the library. These are fixture checks. Human reading order, TalkBack, prolonged editing and optical review remain open.
 
 ## Launch and native speech
 
-[All 24 release starts](startup-1.2.3.json) used one 4 KiB Android 36 AVD and preserved app data. The experiment ran four cold starts per build after a warm-up, then reversed the build order. A locally test-signed release copy received its packaged profile with Android speed-profile compilation before each group. All samples are included.
+[All 16 release starts](startup-1.2.4.json) used one 4 KiB Android 36 AVD and preserved app data. The experiment ran four cold starts per build after a warm-up, then reversed the build order. A locally test-signed release copy received its packaged profile with Android speed-profile compilation before each group. All samples are included.
 
 | App | Median initial display | Median fully drawn | Janky frames |
 |---|---:|---:|---:|
-| 1.2.1 | 1159 ms | Unavailable | 15 of 19 |
-| 1.2.2 | 1046.5 ms | 1149.0 ms | 14 of 14 |
-| 1.2.3 | 1035 ms | 1121.5 ms | 18 of 22 |
+| 1.2.3 | 1229.5 ms | 1232.5 ms | 12 of 18 |
+| 1.2.4 | 1136.5 ms | 1144.5 ms | 16 of 18 |
 
-Initial display includes the brand view. The fully drawn event requires the destination composition and initial library. The [unoptimized 1.2.3 experiment](startup-1.2.3-unoptimized.json) was slower than 1.2.2. The final candidate also uses R8, loads preferences once, builds Compose once for the destination and reconciles recovered takes before the first library snapshot. Device load, JIT and software graphics can affect results. Repeat on physical devices. This test does not demonstrate smooth frame pacing.
+First display includes the brand view. Fully drawn requires the destination composition and initial library. The comparison passes only if both medians improve. Software graphics and host load affect the emulator.
 
-R8 warns about stack map tables in Amazon Appstore SDK 3.0.9. Preserve Amazon, JNA and Vosk runtime names and test store behavior on the exact signed candidate before release. Apache Commons Lang 3.18.0 is pinned for the SDK's runtime references. Review transitive notices. Test-only instrumentation checked FLAG_SECURE and decoded synthetic speech using the optimized release's own packaged English model and bindings on 4 KiB and 16 KiB x86_64. The debug suite verified ARM64 translation on the 16 KiB emulator. Physical ARM and legacy 32-bit installation remain NOT TESTED. Both release variants passed their separate ELF and ZIP checks. The 32-bit build is for 4 KiB devices only.
+## Sustained scrolling
+
+[Window measurements](frames-1.2.4.json) cover two runs per version on a Fire KFTRWI with six 12-second windows per version after warm-up. Median window p95 improved from 12.570 to 11.055 ms. Median window p50 fell from 9.306 to 9.057 ms. Frames above 16.67 ms increased from 21 to 27 of 4,319 each. No frame callbacks were lost. Median cold launch across eight starts per version fell from 476.5 to 456 ms. Both test packages were removed. The software-rendered debug emulator had much higher frame times, with median window p95 moving from 85.651 to 84.737 ms and p50 from 45.817 to 46.012 ms. Neither test establishes sustained performance on other hardware.
+
+## Amazon and native libraries
+
+Release builds recompute stack map frames for Amazon SDK classes before R8 optimization. The 3.0.9 dependency is unchanged. The previous log had 703 verifier warnings. Both optimized builds passed the new warning check with zero. Apache Commons Lang 3.18.0 remains pinned. The test-signed release resolved Amazon API methods, checked FLAG_SECURE and decoded synthetic English on Fire and both emulator page sizes. No store transaction was attempted. The debug suite checked ARM64 translation on the 16 KiB emulator. Both variants passed separate ELF and ZIP checks. The compatibility build is limited to 4 KiB pages and remains untested on physical 32-bit hardware.

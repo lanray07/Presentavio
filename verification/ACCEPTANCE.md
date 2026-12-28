@@ -1,10 +1,10 @@
 # Verification scope
 
-See [release results](RELEASE_1.2.3.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
+See [release results](RELEASE_1.2.4.md) for the tested build. PASS in this matrix applies only to the named assertion. Natural speech quality, accessibility approval, production entitlements, and physical devices need separate evidence.
 
 | Case | Status | Evidence or remaining check |
 |---|---|---|
-| 1 Capture | PASS | 7,200 seconds of actual muted capture on 1.2.2. Same capture code repeated for two minutes in 1.2.3. |
+| 1 Capture | PASS | 7,200 seconds of actual muted capture on 1.2.2. Same capture code repeated for two minutes in 1.2.4. |
 | 2 Denied microphone | PASS | Earlier emulator denial and manual fallback. Repeat on Fire |
 | 3 Interrupted capture | PASS | Stale WAV and truncated frame recovered across launches. Real audio focus loss NOT TESTED |
 | 4 Playback | PASS | Android player position, seek and pause on synthetic audio |
@@ -42,7 +42,7 @@ See [release results](RELEASE_1.2.3.md) for the tested build. PASS in this matri
 | 36 Localization | PASS | 19 effective dictionaries with all keys populated |
 | 37 RTL | PASS | Arabic action order and right-aligned text pixels checked. Human review remains open. |
 | 38 Offline operation | PASS | Airplane-mode rehearsal and ASR on API 36 |
-| 39 Cancel purchase | BLOCKED | Amazon App Tester missing |
+| 39 Cancel purchase | BLOCKED | Requires configured Amazon test account, product and key |
 | 40 Restore | BLOCKED | Ledger tested in isolation. Store restore requires Amazon |
 | 41 Privacy | NOT TESTED | Package inspection passed. Independent privacy assessment outstanding |
 | 42 Encrypted restore | PASS | Android script, audio, session and answer links, templates and incorrect password |
