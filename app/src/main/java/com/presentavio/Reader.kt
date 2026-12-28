@@ -36,7 +36,9 @@ fun Live(m: Model) {
     }
     val data by cap.meter.collectAsState()
     var paused by remember { mutableStateOf(cap.paused) }
-    val remaining = m.seconds * 1000L - data.first
+    // Keep meter changes in the progress drawing phase. Only recompose the clocks per second.
+    val seconds by remember(cap) { derivedStateOf { data.first / 1000 } }
+    val remaining = (m.seconds - seconds) * 1000L
     Actions {
         Text(
             if (paused) Tr("Paused") else Tr("Recording"),
@@ -45,7 +47,7 @@ fun Live(m: Model) {
                 if (paused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             fontWeight = FontWeight.Bold,
         )
-        Text(m.clock(data.first.toLong()), fontSize = 26.sp)
+        Text(m.clock(seconds * 1000L), fontSize = 26.sp)
         Text((if (remaining < 0) "+" else "−") + m.clock(abs(remaining)))
     }
     LinearProgressIndicator(
@@ -86,6 +88,18 @@ fun ReaderToggle(label: String, on: Boolean, click: () -> Unit) {
 }
 
 @Composable
+private fun ReaderClock(m: Model, active: State<Long>, target: Long, countdown: Boolean) {
+    val time = active.value
+    val total = remember(target, m.locale) { m.clock(target) }
+    Text(
+        m.clock(if (countdown) abs(target - time) else time) + " / " + total,
+        color =
+            if (time > target) MaterialTheme.colorScheme.error
+            else MaterialTheme.colorScheme.primary,
+    )
+}
+
+@Composable
 fun Reader(m: Model) {
     val e = m.selected
     val scroll = rememberScrollState()
@@ -93,7 +107,10 @@ fun Reader(m: Model) {
     var font by rememberSaveable { mutableFloatStateOf(m.get("font", "34").toFloat()) }
     var mirror by rememberSaveable { mutableStateOf(false) }
     var options by rememberSaveable { mutableStateOf(false) }
-    var elapsed by rememberSaveable { mutableLongStateOf(0) }
+    val clock = rememberSaveable { mutableLongStateOf(0) }
+    // Preserve millisecond timing for pause and restart without invalidating the whole reader
+    // on every vsync. All cues and formatted labels use integer seconds.
+    val elapsed by remember { derivedStateOf { clock.longValue / 1000 * 1000 } }
     val density = LocalDensity.current.density
     var layout by remember { mutableStateOf<androidx.compose.ui.text.TextLayoutResult?>(null) }
     var spacing by rememberSaveable { mutableFloatStateOf(m.get("spacing", "1.48").toFloat()) }
@@ -135,10 +152,13 @@ fun Reader(m: Model) {
     var timingOptions by rememberSaveable { mutableStateOf(false) }
     val countDown = m.get("countdown") == "1"
     val target = (m.seconds + extra) * 1000L
-    val activeMs = (elapsed - prep).coerceAtLeast(0L)
-    val remaining = target - activeMs
-    val displayMs = if (countDown) kotlin.math.abs(remaining) else activeMs
-    val state = timerState(activeMs, target, m.get("warning", "15").toIntOrNull() ?: 15)
+    val active = remember(prep) { derivedStateOf { (elapsed - prep).coerceAtLeast(0L) } }
+    val preparing by remember(prep) { derivedStateOf { elapsed < prep } }
+    val started by remember { derivedStateOf { clock.longValue > 0 } }
+    val warning = m.get("warning", "15").toIntOrNull() ?: 15
+    val state by remember(active, target, warning) {
+        derivedStateOf { timerState(active.value, target, warning) }
+    }
     val view = LocalView.current
     var alerted by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(state) {
@@ -151,16 +171,34 @@ fun Reader(m: Model) {
     }
     val segments = remember(e?.meta) { e?.parts().orEmpty() }
     val running = m.running
-    LaunchedEffect(running, align) {
+    LaunchedEffect(running, align, prep, e?.id) {
         if (running) {
-            var last = SystemClock.elapsedRealtime()
+            val origin = SystemClock.elapsedRealtime() - clock.longValue
+            // Keep a single scroll mutation until a gesture takes priority. A drag cancels
+            // only the child, so hands-free scrolling can resume when the gesture finishes.
             while (isActive) {
-                if (e == null || elapsed < prep) delay(100) else withFrameNanos {}
-                val now = SystemClock.elapsedRealtime()
-                elapsed += now - last
-                if (elapsed >= prep && e != null && align == null && !scroll.isScrollInProgress)
-                    scroll.scrollBy(speed * density * (now - last).coerceAtMost(100) / 1000)
-                last = now
+                if (e == null || clock.longValue < prep || align != null) {
+                    delay(50)
+                    clock.longValue = SystemClock.elapsedRealtime() - origin
+                    continue
+                }
+                if (scroll.isScrollInProgress) {
+                    delay(50)
+                    clock.longValue = SystemClock.elapsedRealtime() - origin
+                    continue
+                }
+                launch {
+                    scroll.scroll {
+                        var previous = withFrameNanos { it }
+                        while (isActive) {
+                            val frame = withFrameNanos { it }
+                            val delta = (frame - previous).coerceIn(0L, 100_000_000L)
+                            previous = frame
+                            clock.longValue = SystemClock.elapsedRealtime() - origin
+                            scrollBy(speed * density * delta / 1_000_000_000f)
+                        }
+                    }
+                }.join()
             }
         }
     }
@@ -202,17 +240,12 @@ fun Reader(m: Model) {
         ) {
             if (m.capture == null) Act("Back") { m.open("Speech studio") }
             if (align == null) Act(if (running) "Pause" else "Start", true) { m.running = !running }
-            Text(
-                m.clock(displayMs) + " / " + m.clock(target),
-                color =
-                    if (remaining < 0) MaterialTheme.colorScheme.error
-                    else MaterialTheme.colorScheme.primary,
-            )
+            ReaderClock(m, active, target, countDown)
             val scope = rememberCoroutineScope()
             Act("Restart") {
                 align?.reposition(0)
                 m.match = -1
-                elapsed = 0
+                clock.longValue = 0
                 extra = 0
                 alerted = false
                 m.running = false
@@ -227,13 +260,14 @@ fun Reader(m: Model) {
             if (m.capture == null) Act("Record", click = RecordAction.current)
             Act("Rehearsal timer", timingOptions) { timingOptions = !timingOptions }
         }
-        if ((elapsed > 0 || segments.isNotEmpty()) && align == null) {
+        if ((started || segments.isNotEmpty()) && align == null) {
             Row(
                 Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Label(if (elapsed < prep) "Preparation" else state)
+                Label(if (preparing) "Preparation" else state)
                 if (segments.isNotEmpty()) {
+                    val activeMs = active.value
                     val current = currentSection(segments.map { it.seconds }, activeMs)
                     Text(
                         segments[current].title +
@@ -351,13 +385,13 @@ fun Reader(m: Model) {
                 .clip(shape),
             contentAlignment = Alignment.Center,
         ) {
-            if (elapsed < prep) {
+            if (preparing) {
                 Text(m.clock(prep - elapsed), fontSize = 72.sp, color = gold)
             } else if (e == null)
                 Text(
-                    m.clock(displayMs),
+                    m.clock(if (countDown) abs(target - active.value) else active.value),
                     fontSize = 72.sp,
-                    color = if (remaining < 0) gold else mint,
+                    color = if (active.value > target) gold else mint,
                 )
             else {
                 Text(
@@ -365,6 +399,7 @@ fun Reader(m: Model) {
                     Modifier.fillMaxSize()
                         .graphicsLayer { scaleX = if (mirror) -1f else 1f }
                         .verticalScroll(scroll)
+                        .graphicsLayer()
                         .padding(horizontal = margin.dp, vertical = 80.dp),
                     fontSize = font.sp,
                     lineHeight = (font * spacing).sp,

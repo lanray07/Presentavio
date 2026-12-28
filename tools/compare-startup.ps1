@@ -6,12 +6,12 @@ $env:ANDROID_SERIAL=$Serial
 $pkg='com.presentavio.studio'
 if((adb shell getprop ro.boot.qemu).Trim() -ne '1' -or (adb shell getprop ro.debuggable).Trim() -ne '1' -or [int](adb shell getconf PAGE_SIZE) -ne 4096){throw 'Use a disposable 4 KiB userdebug emulator'}
 $debug='app/build/outputs/apk/debug/app-debug.apk'
-$apk=@{'1.2.1'='.work/previous-test.apk';'1.2.2'='.work/current-expanded.apk';'1.2.3'='.work/new16.apk'}
+$apk=@{'1.2.3'='.work/old17-release.apk';'1.2.4'='.work/new17.apk'}
 foreach($file in @($debug)+@($apk.Values)){if(!(Test-Path $file)){throw "Missing $file"}}
 if(adb shell run-as $pkg ls files | Select-String '\.pending$'){throw 'Recording or recovery pending'}
 try {
     $index=0
-    foreach($version in '1.2.1','1.2.2','1.2.3','1.2.3','1.2.2','1.2.1'){
+    foreach($version in '1.2.3','1.2.4','1.2.4','1.2.3'){
         $index++
         $tag="pair-$index"
         adb install --no-incremental -r -d $apk[$version]
@@ -27,7 +27,7 @@ try {
         adb shell am start -S -W -n "$pkg/com.presentavio.MainActivity"
         Start-Sleep -Seconds 8
         ./tools/startup.ps1 -Serial $Serial -Tag $tag -Count 4
-        if($version -ne '1.2.1'){
+        if($version){
             adb logcat -d -s ActivityTaskManager:I | Select-String 'Fully drawn com.presentavio.studio' |
                 Select-Object -Last 4 | ForEach-Object { $_.Line } | Set-Content ".work/startup-drawn-$tag.log"
         }

@@ -11,7 +11,7 @@ foreach($item in 'release-unsigned','debug','legacy32-unsigned'){
         $page=4
         $options=@('--legacy32')
         & "$tools/aapt.exe" dump badging $apk > "$root/legacy-manifest.log"
-        if($LASTEXITCODE -or !(Select-String -SimpleMatch "versionCode='8' versionName='1.2.3-legacy32'" "$root/legacy-manifest.log")){throw 'Legacy version mismatch'}
+        if($LASTEXITCODE -or !(Select-String -SimpleMatch "versionCode='10' versionName='1.2.4-legacy32'" "$root/legacy-manifest.log")){throw 'Legacy version mismatch'}
     }
     $log=if($item -eq 'release-unsigned'){"$root/native-check.txt"}else{"$root/native-$item.txt"}
     python tools/native_check.py @options $apk > $log

@@ -20,14 +20,14 @@ if($BuildOnly){return}
 if((adb shell getprop ro.boot.qemu).Trim() -ne '1' -or [int](adb shell getconf PAGE_SIZE) -ne $PageBytes){throw 'Unexpected test device'}
 if(adb shell run-as com.presentavio.studio ls files|Select-String '\.pending$'){throw 'Recording pending'}
 try {
- foreach($apk in '.work/new16.apk',"$dir/test-signed.apk"){
+ foreach($apk in '.work/new17.apk',"$dir/test-signed.apk"){
     adb install --no-incremental -r $apk
     if($LASTEXITCODE){throw "Test install failed: $apk"}
  }
  $log="deliverables/android/release-smoke-$PageBytes.log"
  adb shell am instrument -w com.presentavio.releasetest/.ReleaseSmoke *> $log
  Get-Content $log -First 7
- if(!(Select-String "pageBytes=$PageBytes" $log) -or !(Select-String 'speech=PASS' $log)){throw "Check $log"}
+ if(!(Select-String 'amazonApi=PASS' $log) -or !(Select-String "pageBytes=$PageBytes" $log) -or !(Select-String 'speech=PASS' $log)){throw "Check $log"}
 } finally {
  adb uninstall com.presentavio.releasetest
  adb install --no-incremental -r app/build/outputs/apk/debug/app-debug.apk

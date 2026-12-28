@@ -235,7 +235,7 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
     val peaks = remember(e.id) { waveform(e.levels, 200) }
     val desc = Tr("Audio waveform")
     val color = MaterialTheme.colorScheme.primary
-    Canvas(
+    Box(
         Modifier.fillMaxWidth()
             .height(100.dp)
             .semantics { contentDescription = desc }
@@ -243,28 +243,33 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
                 detectTapGestures { seek((it.x / size.width * e.duration).toInt()) }
             }
     ) {
-        val step = size.width / peaks.size.coerceAtLeast(1)
-        a.pauses.forEach {
-            drawRect(
-                gold.copy(alpha = .45f),
-                Offset(it.first.toFloat() / e.duration * size.width, 0f),
-                androidx.compose.ui.geometry.Size(
-                    (it.last - it.first + 1f) / e.duration * size.width,
-                    size.height,
-                ),
-            )
+        // The waveform and pause marks do not move. Only repaint the playhead on a tick.
+        Canvas(Modifier.matchParentSize().graphicsLayer()) {
+            val step = size.width / peaks.size.coerceAtLeast(1)
+            a.pauses.forEach {
+                drawRect(
+                    gold.copy(alpha = .45f),
+                    Offset(it.first.toFloat() / e.duration * size.width, 0f),
+                    androidx.compose.ui.geometry.Size(
+                        (it.last - it.first + 1f) / e.duration * size.width,
+                        size.height,
+                    ),
+                )
+            }
+            peaks.forEachIndexed { i, v ->
+                val h = sqrt(v / 255f) * size.height / 2
+                drawLine(
+                    color,
+                    Offset(step * i, center.y - h),
+                    Offset(step * i, center.y + h),
+                    step * .7f,
+                )
+            }
         }
-        peaks.forEachIndexed { i, v ->
-            val h = sqrt(v / 255f) * size.height / 2
-            drawLine(
-                color,
-                Offset(step * i, center.y - h),
-                Offset(step * i, center.y + h),
-                step * .7f,
-            )
+        Canvas(Modifier.matchParentSize()) {
+            val x = size.width * pos / e.duration
+            drawLine(Color(0xffdd5737), Offset(x, 0f), Offset(x, size.height), 4f)
         }
-        val x = size.width * pos / e.duration
-        drawLine(Color(0xffdd5737), Offset(x, 0f), Offset(x, size.height), 4f)
     }
     // Keep playback time moving in the same direction as the waveform.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
