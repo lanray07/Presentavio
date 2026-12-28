@@ -207,9 +207,10 @@ fun Reader(m: Model) {
                     scroll.scroll {
                         var previous = withFrameNanos { it }
                         var nextTick = previous
+                        val motion = ReaderMotion()
                         while (isActive && scroll.canScrollForward) {
                             val frame = withFrameNanos { it }
-                            val delta = (frame - previous).coerceIn(0L, 100_000_000L)
+                            val delta = motion.step(frame - previous)
                             previous = frame
                             // Avoid invalidating timer observers on every display refresh.
                             if (frame >= nextTick) {

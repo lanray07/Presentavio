@@ -41,25 +41,33 @@ class MainActivity : ComponentActivity() {
 
     private var refresh: Job? = null
 
+    private var studioStarted = false
+
     override fun onResume() {
         super.onResume()
+        if (studioStarted) resumeStudio()
+    }
+
+    private fun resumeStudio() {
         m.allowCapture = true
-        // Billing is not needed to render the first screen.
-        refresh =
-            lifecycleScope.launch {
-                m.awaitSettings()
-                val choreographer = android.view.Choreographer.getInstance()
-                kotlinx.coroutines.suspendCancellableCoroutine<Unit> { continuation ->
-                    choreographer.postFrameCallback {
+        refresh?.cancel()
+        refresh = lifecycleScope.launch {
+            m.awaitSettings()
+            // Keep store initialization out of the destination's first layout and draw.
+            val decor = window.decorView
+            suspendCancellableCoroutine<Unit> { continuation ->
+                decor.postOnAnimation {
+                    decor.post {
                         if (continuation.isActive) continuation.resumeWith(Result.success(Unit))
                     }
                 }
-                m.store.connect()
             }
+            m.store.connect()
+        }
     }
 
     override fun onPause() {
-        m.allowCapture = false
+        if (studioStarted) m.allowCapture = false
         refresh?.cancel()
         super.onPause()
     }
@@ -69,17 +77,25 @@ class MainActivity : ComponentActivity() {
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         if (BuildConfig.DEBUG)
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
-        val model = m
-        if (model.screen.isEmpty()) {
-            // Keep the brand visible while preferences are read. Compose only the real destination.
-            val size = (72 * resources.displayMetrics.density).roundToInt()
-            setContentView(android.widget.FrameLayout(this).apply {
-                setBackgroundColor(0xff152c3e.toInt())
-                addView(android.widget.ImageView(context).apply {
-                    setImageResource(R.drawable.logo)
-                }, android.widget.FrameLayout.LayoutParams(size, size, android.view.Gravity.CENTER))
-            })
+        if (savedInstanceState != null) {
+            startStudio()
+            return
         }
+        // Attach the native launch view before initializing Room, the model and Compose.
+        // Android dispatches this post on attachment. No fixed splash delay.
+        val size = (72 * resources.displayMetrics.density).roundToInt()
+        val brand = android.widget.FrameLayout(this).apply {
+            setBackgroundColor(0xff152c3e.toInt())
+            addView(android.widget.ImageView(context).apply { setImageResource(R.drawable.logo) },
+                android.widget.FrameLayout.LayoutParams(size, size, android.view.Gravity.CENTER))
+        }
+        setContentView(brand)
+        brand.post { if (!isDestroyed && !isFinishing) startStudio() }
+    }
+
+    private fun startStudio() {
+        studioStarted = true
+        val model = m
         lifecycleScope.launch {
             model.awaitSettings()
             setContent {
@@ -87,6 +103,7 @@ class MainActivity : ComponentActivity() {
                 ReportDrawnWhen { model.libraryReady }
             }
         }
+        if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) resumeStudio()
     }
 
     fun say(text: String) {
@@ -107,7 +124,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        if (!isChangingConfigurations) {
+        if (studioStarted && !isChangingConfigurations) {
             m.capture?.interrupt()
             m.running = false
         }
@@ -344,14 +361,15 @@ fun StudioUI(m: Model) {
                         if (m.locale.language == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr,
                 ) {
                     val nav = s in tabs
-                    val icons =
-                        listOf(
+                    val icons = remember(nav) {
+                        if (!nav) emptyList() else listOf(
                             Icons.Default.Home,
                             Icons.Default.PlayArrow,
                             Icons.Default.Edit,
                             Icons.Default.DateRange,
                             Icons.Default.MoreVert,
                         )
+                    }
                     Column {
                         Row(Modifier.weight(1f)) {
                             if (wide && nav)

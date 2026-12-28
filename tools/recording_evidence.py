@@ -26,14 +26,43 @@ def verify(log, rows):
                 samples=samples, status='PASS')
 
 
+def physical_capture(log):
+    required = ['Verified installed APK after capture', 'Cleanup verified',
+                'INSTRUMENTATION_CODE: -1']
+    if not all(marker in log for marker in required):
+        raise ValueError('Incomplete Fire test or cleanup')
+    def field(name, pattern):
+        values = re.findall(r'^' + name + '=(' + pattern + ')$', log, re.M)
+        if len(values) != 1:
+            raise ValueError('Missing or ambiguous ' + name)
+        return values[0]
+    rows = [dict(elapsedSeconds=t,pcmFrames=n,fileBytes=size)
+            for t,n,size in re.findall(r'^INSTRUMENTATION_STATUS: sample=(\d+),(\d+),(\d+)$', log, re.M)]
+    result = verify(log, rows)
+    result.update(version=field('versionName', r'\d+\.\d+\.\d+'),
+                  apkSha256=field('apkSha256','[0-9a-f]{64}'),
+                  pageBytes=int(field('pageBytes',r'\d+')),api=int(field('sdk',r'\d+')),
+                  device='Amazon KFTRWI, physical microphone, AudioRecord, 16 kHz mono PCM.',
+                  limits='Test-signed debug build on USB power. File size samples are taken on-device. No acoustic quality or battery-life inference. Test audio and temporary packages removed.')
+    return result
+
+
 if __name__ == '__main__':
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument('--version',required=True)
-    parser.add_argument('--page-bytes',type=int,required=True)
+    parser.add_argument('--fire-log', type=Path)
+    parser.add_argument('--version')
+    parser.add_argument('--page-bytes',type=int)
     parser.add_argument('--serial',default='emulator-5590')
     parser.add_argument('--apk-sha256')
     args=parser.parse_args()
+    if args.fire_log:
+        result=physical_capture(args.fire_log.read_text(encoding='utf-8-sig'))
+        Path('verification/recording-2h.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
+        print('Verified Fire two-hour recording and cleanup',result['version'])
+        raise SystemExit(0)
+    if not args.version or not args.page_bytes:
+        parser.error('Emulator validation requires --version and --page-bytes')
     log=Path(f'.work/endurance-{args.serial}.log').read_text(encoding='utf-8-sig')
     with Path('.work/recording7200.csv').open(encoding='utf-8-sig') as f:
         result=verify(log,csv.DictReader(f))

@@ -2,7 +2,7 @@
 from unittest import TestCase, main
 
 from check_sdk_warnings import verify
-from frame_results import samples, summary
+from frame_results import drawn_times, samples, summary
 
 
 class ReleaseChecks(TestCase):
@@ -14,6 +14,13 @@ class ReleaseChecks(TestCase):
         for incomplete in self.clean.splitlines():
             with self.assertRaises(ValueError):
                 verify(incomplete)
+
+    def test_fire_drawn_events_exclude_parenthesized_total(self):
+        events = [f'{i} Fully drawn com.presentavio.studio/com.presentavio.MainActivity: +{time} (total +300ms)'
+                  for i, time in enumerate(('1s5ms','522ms','1s','497ms'))]
+        self.assertEqual(drawn_times('\n'.join(events)), [1005,522,1000,497])
+        with self.assertRaises(ValueError):
+            drawn_times('\n'.join([events[0]] * 4))
 
     def test_successful_build_with_diagnostics_is_rejected(self):
         for message in ("WARNING: R8: Invalid stack map table",

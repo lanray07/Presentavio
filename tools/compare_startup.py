@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 
 def compare(base):
-    order = ["1.2.4","1.2.5","1.2.5","1.2.4"]
+    order = ["1.2.5","1.2.6","1.2.6","1.2.5"]
     runs = {}
     for group,version in enumerate(order,1):
         tag = f"pair-{group}"
@@ -34,7 +34,7 @@ def compare(base):
         data["frames"] = sum(x["frames"] for x in samples)
         data["janky"] = sum(x["janky"] for x in samples)
         print(version,{k:v for k,v in data.items() if k != "samples"})
-    faster = all(runs["1.2.5"][key] < runs["1.2.4"][key]
+    faster = all(runs["1.2.6"][key] < runs["1.2.5"][key]
                  for key in ("medianLaunchMs","medianFullyDrawnMs"))
     return dict(order=order, runs=runs, startupComparison="PASS" if faster else "FAIL",
                 method="Same API 36 x86_64 4 KiB emulator. Software graphics, preserved app data. Locally test-signed release copies. Install and compile speed-profile, one warm-up then four am start -S -W cold starts per group. Five seconds settled before gfxinfo.",
@@ -42,4 +42,4 @@ def compare(base):
 
 if __name__=="__main__":
     result = compare(Path(".work"))
-    Path("verification/startup-1.2.5.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
+    Path("verification/startup-1.2.6.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")

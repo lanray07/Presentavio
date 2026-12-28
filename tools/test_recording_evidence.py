@@ -1,5 +1,5 @@
 import unittest
-from recording_evidence import verify
+from recording_evidence import physical_capture, verify
 
 
 class DurationGate(unittest.TestCase):
@@ -10,6 +10,20 @@ class DurationGate(unittest.TestCase):
 
     def test_valid(self):
         self.assertEqual(verify(self.log,self.rows)['frames'],360000)
+
+    def test_hardware_trace_requires_cleanup_and_identity(self):
+        meta = ['versionName=1.2.6', 'apkSha256=' + 'a' * 64, 'pageBytes=4096', 'sdk=28',
+                'INSTRUMENTATION_CODE: -1', 'Verified installed APK after capture', 'Cleanup verified']
+        samples = ['INSTRUMENTATION_STATUS: sample={elapsedSeconds},{pcmFrames},{fileBytes}'.format(**row)
+                   for row in self.rows]
+        log = '\n'.join(meta + samples + [self.log])
+        result = physical_capture(log)
+        self.assertEqual(result['version'], '1.2.6')
+        self.assertEqual(len(result['samples']), len(samples))
+        self.assertIsNone(result['observedPssRangeKB'])
+        for marker in meta:
+            with self.subTest(marker=marker), self.assertRaises(ValueError):
+                physical_capture(log.replace(marker, ''))
 
     def test_failures(self):
         for old,new in [('7200000','120000'), ('7200500','120000'), ('480','10'),

@@ -27,7 +27,8 @@ abstract class AmazonVerifierFrames : AsmClassVisitorFactory<InstrumentationPara
 }
 
 androidComponents {
- onVariants(selector().withBuildType("release")) { variant ->
+ // D8 also verifies the dependency when building a fresh debug APK.
+ onVariants(selector().all()) { variant ->
   variant.instrumentation.transformClassesWith(AmazonVerifierFrames::class.java, InstrumentationScope.ALL) {}
   variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_CLASSES)
  }
@@ -44,8 +45,8 @@ android {
   minSdk=26
   ndk { abiFilters += if (legacy32) listOf("armeabi-v7a","x86") else listOf("x86_64","arm64-v8a") }
   targetSdk=36
-  versionCode=if (legacy32) 12 else 13
-  versionName=if (legacy32) "1.2.5-legacy32" else "1.2.5"
+  versionCode=if (legacy32) 14 else 15
+  versionName=if (legacy32) "1.2.6-legacy32" else "1.2.6"
   testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"
  }
  sourceSets["main"].assets.srcDir("speech")

@@ -26,9 +26,11 @@ import java.util.zip.ZipInputStream;
 /** Separate test APK. No release dependency on test code, test speech or a debug flag. */
 public final class ReleaseSmoke extends Instrumentation {
     private boolean measureReader;
+    private boolean sustained;
 
     @Override public void onCreate(Bundle args) {
         measureReader = args != null && "yes".equals(args.getString("reader"));
+        sustained = measureReader && "yes".equals(args.getString("sustained"));
         super.onCreate(args);
         start();
     }
@@ -156,7 +158,8 @@ public final class ReleaseSmoke extends Instrumentation {
         click(ui,"Continue");
         click(ui,"New script");
         StringBuilder script=new StringBuilder();
-        for(int i=0;i<45;i++) script.append("We will practise a clear introduction and a confident conclusion. ");
+        int sentences = sustained ? 180 : 45;
+        for(int i=0;i<sentences;i++) script.append("We will practise a clear introduction and a confident conclusion. ");
         Bundle text=new Bundle();
         text.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,script.toString());
         if (!waitFor(ui,null).performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,text))
@@ -171,27 +174,38 @@ public final class ReleaseSmoke extends Instrumentation {
         thread.start();
         ArrayList<Long> times=new ArrayList<>();
         int[] dropped={0};
+        long[] previous={0};
+        int[] gaps={0};
         Window.OnFrameMetricsAvailableListener listener=(w,metrics,lost)->{
             synchronized(times) {
                 long ns=metrics.getMetric(FrameMetrics.TOTAL_DURATION);
                 if(ns>0) times.add(ns);
+                if (sustained) {
+                    long intended=metrics.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP);
+                    if (previous[0]>0 && intended-previous[0]>25000000L) gaps[0]++;
+                    previous[0]=intended;
+                }
                 dropped[0]+=lost;
             }
         };
         try {
             window.addOnFrameMetricsAvailableListener(listener,new Handler(thread.getLooper()));
             for(int i=0;i<3;i++){
-                SystemClock.sleep(12000);
+                SystemClock.sleep(sustained ? 60000 : 12000);
                 synchronized(times){
                     Collections.sort(times);
                     int count=times.size();
                     if (count<50) throw new AssertionError("Only "+count+" frames");
+                    if (sustained && (count<3000 || previous[0]<=0))
+                        throw new AssertionError("Incomplete sustained measurement");
                     int slow=0;
                     for(long ns:times) if(ns>16666667L) slow++;
                     report.putString("window"+i,"frames="+count+" over16ms="+slow+" p50us="+
-                        times.get(count/2)/1000+" p95us="+times.get(count*95/100)/1000+" lost="+dropped[0]);
+                        times.get(count/2)/1000+" p95us="+times.get(count*95/100)/1000+" lost="+dropped[0]+
+                        (sustained ? " gaps25ms="+gaps[0] : ""));
                     times.clear();
                     dropped[0]=0;
+                    gaps[0]=0;
                 }
             }
         } finally {

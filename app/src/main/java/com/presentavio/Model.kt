@@ -38,6 +38,9 @@ class Model(val app: Application) : AndroidViewModel(app) {
     val entries =
         flow {
             val records = dao
+            // Open and migrate Room on IO while preferences and assets load. Do
+            // not publish any records until interrupted files are reconciled.
+            db.openHelper.writableDatabase
             // The first published library must include recovered takes before checking quotas.
             recovered.await()
             emitAll(records.all())
