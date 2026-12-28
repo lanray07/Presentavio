@@ -15,6 +15,7 @@ python3 tools/bootstrap.py
 python3 tools/check_catalog.py
 python3 tools/check_migrations.py
 python3 tools/test_native_check.py
+python3 tools/test_release_checks.py
 check_build :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
 python3 tools/native_check.py app/build/outputs/apk/release/app-release-unsigned.apk
 "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 app/build/outputs/apk/release/app-release-unsigned.apk

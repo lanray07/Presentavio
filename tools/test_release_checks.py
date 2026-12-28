@@ -1,0 +1,38 @@
+"""Regression cases for the release log guard and frame measurements."""
+from unittest import TestCase, main
+
+from check_sdk_warnings import verify
+from frame_results import samples, summary
+
+
+class ReleaseChecks(TestCase):
+    clean = "> Task :app:minifyReleaseWithR8\nBUILD SUCCESSFUL in 30s"
+    window = "frames=720 over16ms=7 p50us=9000 p95us=12100 lost=1\n"
+
+    def test_success_requires_release_optimizer(self):
+        self.assertTrue(verify(self.clean))
+        for incomplete in self.clean.splitlines():
+            with self.assertRaises(ValueError):
+                verify(incomplete)
+
+    def test_successful_build_with_diagnostics_is_rejected(self):
+        for message in ("WARNING: R8: Invalid stack map table",
+                        "Missing StackMapTable", "WARNING: amazon-appstore-sdk.jar"):
+            with self.subTest(message=message), self.assertRaises(ValueError):
+                verify(message + "\n" + self.clean)
+
+    def test_frame_summary_retains_slow_frames_and_lost_callbacks(self):
+        rows = samples(self.window * 2 + self.window.replace("12100", "50000"))
+        self.assertEqual(summary(rows), dict(frames=2160, over16ms=21, lost=3,
+                                             medianOfP50us=9000, medianOfP95us=12100))
+
+    def test_missing_or_impossible_window_fails(self):
+        for invalid in ("", self.window.replace("720", "0"),
+                        self.window.replace("12100", "8000"),
+                        self.window.replace("lost=1", "")):
+            with self.subTest(window=invalid), self.assertRaises(AssertionError):
+                samples(self.window * 2 + invalid)
+
+
+if __name__ == "__main__":
+    main()

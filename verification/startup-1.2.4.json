@@ -1,0 +1,141 @@
+{
+  "order": [
+    "1.2.3",
+    "1.2.4",
+    "1.2.4",
+    "1.2.3"
+  ],
+  "runs": {
+    "1.2.3": {
+      "samples": [
+        {
+          "launchMs": 1377,
+          "frames": 2,
+          "janky": 1,
+          "group": 1,
+          "fullyDrawnMs": 1381
+        },
+        {
+          "launchMs": 1470,
+          "frames": 2,
+          "janky": 2,
+          "group": 1,
+          "fullyDrawnMs": 1488
+        },
+        {
+          "launchMs": 1280,
+          "frames": 2,
+          "janky": 1,
+          "group": 1,
+          "fullyDrawnMs": 1282
+        },
+        {
+          "launchMs": 1268,
+          "frames": 2,
+          "janky": 1,
+          "group": 1,
+          "fullyDrawnMs": 1269
+        },
+        {
+          "launchMs": 1178,
+          "frames": 2,
+          "janky": 1,
+          "group": 4,
+          "fullyDrawnMs": 1189
+        },
+        {
+          "launchMs": 844,
+          "frames": 3,
+          "janky": 2,
+          "group": 4,
+          "fullyDrawnMs": 979
+        },
+        {
+          "launchMs": 990,
+          "frames": 3,
+          "janky": 2,
+          "group": 4,
+          "fullyDrawnMs": 1097
+        },
+        {
+          "launchMs": 1191,
+          "frames": 2,
+          "janky": 2,
+          "group": 4,
+          "fullyDrawnMs": 1196
+        }
+      ],
+      "medianLaunchMs": 1229.5,
+      "medianFullyDrawnMs": 1232.5,
+      "frames": 18,
+      "janky": 12
+    },
+    "1.2.4": {
+      "samples": [
+        {
+          "launchMs": 1169,
+          "frames": 2,
+          "janky": 1,
+          "group": 2,
+          "fullyDrawnMs": 1180
+        },
+        {
+          "launchMs": 745,
+          "frames": 3,
+          "janky": 2,
+          "group": 2,
+          "fullyDrawnMs": 869
+        },
+        {
+          "launchMs": 1298,
+          "frames": 2,
+          "janky": 2,
+          "group": 2,
+          "fullyDrawnMs": 1299
+        },
+        {
+          "launchMs": 1144,
+          "frames": 2,
+          "janky": 2,
+          "group": 2,
+          "fullyDrawnMs": 1160
+        },
+        {
+          "launchMs": 882,
+          "frames": 3,
+          "janky": 3,
+          "group": 3,
+          "fullyDrawnMs": 992
+        },
+        {
+          "launchMs": 1129,
+          "frames": 1,
+          "janky": 1,
+          "group": 3,
+          "fullyDrawnMs": 1129
+        },
+        {
+          "launchMs": 1245,
+          "frames": 2,
+          "janky": 2,
+          "group": 3,
+          "fullyDrawnMs": 1245
+        },
+        {
+          "launchMs": 859,
+          "frames": 3,
+          "janky": 3,
+          "group": 3,
+          "fullyDrawnMs": 950
+        }
+      ],
+      "medianLaunchMs": 1136.5,
+      "medianFullyDrawnMs": 1144.5,
+      "frames": 18,
+      "janky": 16
+    }
+  },
+  "startupComparison": "PASS",
+  "method": "Same API 36 x86_64 4 KiB emulator. Software graphics, preserved app data. Locally test-signed release copies. Install and compile speed-profile, one warm-up then four am start -S -W cold starts per group. Five seconds settled before gfxinfo.",
+  "limits": "Initial display includes the loading view. Fully drawn requires the destination composition and initial library. Emulator timings include host load. Physical devices and frame pacing need separate testing."
+}

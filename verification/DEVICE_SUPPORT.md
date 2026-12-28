@@ -1,13 +1,13 @@
 # Device compatibility and release checks
 
-Presentavio 1.2.3 uses two separate APK builds. Both require Android API 26 or later. Receipt and signing setup are identical. The publisher must verify the actual ABIs and page size on each intended Fire model before assigning a build. A 64-bit processor can run a 32-bit operating system.
+Presentavio 1.2.4 uses two separate APK builds. Both require Android API 26 or later. Receipt and signing setup are identical. The publisher must verify the actual ABIs and page size on each intended Fire model before assigning a build. A 64-bit processor can run a 32-bit operating system.
 
 | Build | Version code | Android ABIs | Native page alignment target |
 |---|---:|---|---|
-| Default | 9 | arm64-v8a, x86_64 | 16 KiB |
-| Compatibility | 8 | armeabi-v7a, x86 | 4 KiB only |
+| Default | 11 | arm64-v8a, x86_64 | 16 KiB |
+| Compatibility | 10 | armeabi-v7a, x86 | 4 KiB only |
 
-The default build excludes the two upstream Vosk 32-bit objects with 4096-byte load alignment. They remain unmodified in the compatibility build. Nothing rewrites the ELF header, disables a failed check or assumes that ZIP padding can fix load segments. Use the compatibility build only for older 4 KiB devices supporting a listed 32-bit ABI. On devices supporting both APKs the newer version code belongs to the 64-bit build. Both builds upgrade from version 3 when signed with the same authorized key. Do not use the compatibility APK to downgrade version 9.
+The default build excludes the two upstream Vosk 32-bit objects with 4096-byte load alignment. They remain unmodified in the compatibility build. Nothing rewrites the ELF header, disables a failed check or assumes that ZIP padding can fix load segments. Use the compatibility build only for older 4 KiB devices supporting a listed 32-bit ABI. On devices supporting both APKs the newer version code belongs to the 64-bit build. Both builds upgrade from version 3 when signed with the same authorized key. Do not use the compatibility APK to downgrade version 11.
 
 ## Reproduce
 
@@ -35,7 +35,17 @@ Run `./tools/verify16.ps1 -Serial emulator-5592 -Seconds 120` with the optional 
 
 The release baseline profile includes Presentavio startup classes and methods alongside the libraries’ profiles. After a set of cold starts on a disposable Android 36 emulator, use `adb shell pm dump-profiles --dump-classes-and-methods com.presentavio.studio` and `adb pull /data/misc/profman/com.presentavio.studio-primary.prof.txt .work/profile.txt`. Run `python tools/startup_profile.py .work/profile.txt` to regenerate application rules. Review the diff and rebuild both release APKs. The filter retains startup-marked app, AndroidX and Kotlin methods and declaring classes, excludes the debug BuildConfig initializer, and rejects a dump missing the activity launch. Run `python tools/check_profile.py` after building both variants with the pinned Android Gradle plugin.
 
-For the 1.2.3 comparison, sign only disposable copies of the default release builds using the same debug key as the emulator's debug app. Store the copies in `.work/previous-test.apk` (1.2.1), `.work/current-expanded.apk` (1.2.2) and `.work/new16.apk` (1.2.3). Never use distribution keys. With an idle 4 KiB userdebug AVD and the debug app installed, run `./tools/compare-startup.ps1`. It preserves app data during upgrades and downgrades and restores the debug build on exit. Each group checks ProfileInstaller and Android compilation, warms the version once and collects four cold starts. The second pass reverses the order. The full studio signal requires settings, destination composition and initial library readiness. App version 1.2.1 has no full studio signal. The older pairwise scripts reproduce the archived 1.2.2 experiment only.
+For the 1.2.4 startup comparison, sign only disposable copies of the default release builds with the same Android debug key as the emulator app. Keep 1.2.3 in `.work/old17-release.apk` and 1.2.4 in `.work/new17.apk`. Use `./tools/compare-startup.ps1` on the dedicated 4 KiB userdebug AVD with the current debug app installed and no pending sessions. The order is 1.2.3, 1.2.4, 1.2.4, 1.2.3. Android must confirm speed-profile compilation. Each group uses a warm-up then four cold starts with preserved app data. Fully drawn requires both the studio composition and initial library. The script restores the debug APK.
+
+## Fire validation and frame measurements
+
+[Measured sessions](frames-1.2.4.json) cover one Amazon KFTRWI with API 28 and 4 KiB pages, synthetic English decoding and teleprompter auto-scroll. No recording permission was granted. The test used a local test signature and an unconfigured store. It does not validate account entitlements or transaction handling.
+
+To reproduce on an explicitly approved, unlocked test tablet with en-GB UI, use `./tools/release-smoke.ps1 -BuildOnly` after generating the synthetic fixture. Use only release copies without a store key, signed with the Android test key. Run `./tools/fire-check.ps1 -Serial DEVICE -Apk APK -Tag before` for the 1.2.3 APK and repeat with `-Tag after` for 1.2.4. The tool requires no existing Presentavio packages and removes its temporary installs. Save the first set of logs with a -first suffix before repeating the runs in reverse order. Verify cleanup after any interruption.
+
+For software-rendered AVD results install the latest debug Android test APK. Run `./tools/frame-pacing.ps1 -Tag before` with the 1.2.3 debug app, then repeat with `-Tag after` and 1.2.4. Use `python tools/frame_results.py` to validate both devices' logs. The raw duration threshold is a 60 Hz frame interval. It is a diagnostic proxy, not a measurement of dropped display frames.
+
+## Accessibility
 
 Run `./tools/layout-tests.ps1` on an idle 1280 × 800 disposable emulator with both debug APKs installed. This suite rotates the emulator, compares rendered text pixels, measures a large imported edit, and checks Arabic layout. Always run it separately from recording.
 
