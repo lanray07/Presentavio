@@ -36,6 +36,23 @@ class LayoutDeviceTest {
         rule.onNodeWithTag("reader-page").assertIsDisplayed()
     }
 
+    @Test fun clockSemanticsTrackPlaybackAndLocale() {
+        rule.runOnIdle { m.put("countdown", "0") }
+        showReader("Opening line")
+        val total = rule.runOnIdle { m.clock(m.seconds * 1000L) }
+        rule.onNodeWithText("00:00 / $total").assertIsDisplayed()
+        rule.onNodeWithText("Start").performClick()
+        rule.waitUntil(5000) {
+            rule.onAllNodesWithText("00:00 / $total").fetchSemanticsNodes().isEmpty()
+        }
+        rule.onNodeWithText("Pause").performClick()
+        rule.onNodeWithText("Restart").performClick()
+        rule.onNodeWithText("00:00 / $total").assertExists()
+        rule.runOnIdle { m.put("ui", "ar") }
+        val arabic = rule.runOnIdle { m.clock(0) + " / " + m.clock(m.seconds * 1000L) }
+        rule.onNodeWithText(arabic).assertExists()
+    }
+
     @Test fun mirroredTextPixels() {
         showReader("Left aligned\nA short line\nMIRROR")
         rule.onNodeWithText("Options").performClick()

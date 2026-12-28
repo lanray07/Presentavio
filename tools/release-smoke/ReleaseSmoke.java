@@ -182,12 +182,22 @@ public final class ReleaseSmoke extends Instrumentation {
         thread.start();
         ArrayList<Long> times=new ArrayList<>();
         int[] dropped={0};
+        // Sum per-phase time on slow frames only. Keep instrumentation off the UI thread.
+        int[] phases={FrameMetrics.UNKNOWN_DELAY_DURATION, FrameMetrics.INPUT_HANDLING_DURATION,
+            FrameMetrics.ANIMATION_DURATION, FrameMetrics.LAYOUT_MEASURE_DURATION,
+            FrameMetrics.DRAW_DURATION, FrameMetrics.SYNC_DURATION,
+            FrameMetrics.COMMAND_ISSUE_DURATION, FrameMetrics.SWAP_BUFFERS_DURATION};
+        long[] slowNs=new long[phases.length];
         long[] previous={0};
         int[] gaps={0};
         Window.OnFrameMetricsAvailableListener listener=(w,metrics,lost)->{
             synchronized(times) {
                 long ns=metrics.getMetric(FrameMetrics.TOTAL_DURATION);
                 if(ns>0) times.add(ns);
+                if(ns>16666667L) {
+                    for(int j=0;j<phases.length;j++)
+                        slowNs[j]+=Math.max(0,metrics.getMetric(phases[j]));
+                }
                 if (sustained) {
                     long intended=metrics.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP);
                     if (previous[0]>0 && intended-previous[0]>25000000L) gaps[0]++;
@@ -211,6 +221,13 @@ public final class ReleaseSmoke extends Instrumentation {
                     report.putString("window"+i,"frames="+count+" over16ms="+slow+" p50us="+
                         times.get(count/2)/1000+" p95us="+times.get(count*95/100)/1000+" lost="+dropped[0]+
                         (sustained ? " gaps25ms="+gaps[0] : ""));
+                    StringBuilder averages=new StringBuilder();
+                    for(int j=0;j<phases.length;j++) {
+                        if(j>0) averages.append(",");
+                        averages.append(slowNs[j]/Math.max(1,slow)/1000);
+                        slowNs[j]=0;
+                    }
+                    report.putString("slowPhaseUs"+i, averages.toString());
                     times.clear();
                     dropped[0]=0;
                     gaps[0]=0;

@@ -1,0 +1,335 @@
+{
+  "device": "Amazon KFTRWI API 28, 4 KiB pages",
+  "version": "1.2.6",
+  "baselineCommit": "ceea391",
+  "phaseOrder": [
+    "unknown delay",
+    "input",
+    "animation",
+    "layout and measurement",
+    "draw",
+    "sync",
+    "command issue",
+    "swap buffers"
+  ],
+  "original": {
+    "apkSha256": "a10f143551b64fbe2632d127cf9d10985aff41aa7def6edc5c6647103a648b93",
+    "summary": {
+      "frames": 21600,
+      "over16ms": 87,
+      "lost": 0,
+      "medianOfP50us": 9076.0,
+      "medianOfP95us": 11265.5,
+      "gaps25ms": 0
+    },
+    "sessions": {
+      "A": [
+        {
+          "frames": 3599,
+          "over16ms": 21,
+          "p50us": 9090,
+          "p95us": 11350,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            936,
+            47,
+            3406,
+            188,
+            8339,
+            277,
+            3707,
+            2509
+          ]
+        },
+        {
+          "frames": 3600,
+          "over16ms": 14,
+          "p50us": 9062,
+          "p95us": 11252,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            1387,
+            44,
+            3882,
+            175,
+            7949,
+            266,
+            3801,
+            2650
+          ]
+        },
+        {
+          "frames": 3601,
+          "over16ms": 7,
+          "p50us": 9093,
+          "p95us": 11186,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            1203,
+            46,
+            2725,
+            164,
+            7097,
+            283,
+            3654,
+            2654
+          ]
+        }
+      ],
+      "D": [
+        {
+          "frames": 3598,
+          "over16ms": 23,
+          "p50us": 8928,
+          "p95us": 11243,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            1017,
+            43,
+            3358,
+            187,
+            7633,
+            269,
+            3766,
+            2931
+          ]
+        },
+        {
+          "frames": 3601,
+          "over16ms": 15,
+          "p50us": 9131,
+          "p95us": 11390,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            1699,
+            48,
+            3797,
+            184,
+            8264,
+            281,
+            4025,
+            2581
+          ]
+        },
+        {
+          "frames": 3601,
+          "over16ms": 7,
+          "p50us": 8970,
+          "p95us": 11279,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            859,
+            43,
+            2663,
+            220,
+            8453,
+            280,
+            3965,
+            2551
+          ]
+        }
+      ]
+    }
+  },
+  "updated": {
+    "apkSha256": "9d2b2ca767e5dd56540304784834c562ad76d46eee20aa8490c373e906708c27",
+    "summary": {
+      "frames": 21599,
+      "over16ms": 13,
+      "lost": 0,
+      "medianOfP50us": 9049.0,
+      "medianOfP95us": 11062.5,
+      "gaps25ms": 0
+    },
+    "sessions": {
+      "B": [
+        {
+          "frames": 3598,
+          "over16ms": 0,
+          "p50us": 9131,
+          "p95us": 11195,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frames": 3601,
+          "over16ms": 5,
+          "p50us": 9052,
+          "p95us": 11053,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            2783,
+            37,
+            6219,
+            151,
+            6770,
+            216,
+            3512,
+            3579
+          ]
+        },
+        {
+          "frames": 3601,
+          "over16ms": 0,
+          "p50us": 8964,
+          "p95us": 11041,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "C": [
+        {
+          "frames": 3598,
+          "over16ms": 3,
+          "p50us": 9125,
+          "p95us": 11131,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            2040,
+            32,
+            430,
+            95,
+            350,
+            150,
+            2146,
+            14868
+          ]
+        },
+        {
+          "frames": 3601,
+          "over16ms": 5,
+          "p50us": 9039,
+          "p95us": 11059,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            3495,
+            41,
+            6166,
+            169,
+            6356,
+            271,
+            3483,
+            2833
+          ]
+        },
+        {
+          "frames": 3600,
+          "over16ms": 0,
+          "p50us": 9046,
+          "p95us": 11066,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "fullUpdated": {
+    "apkSha256": "c5d814e3e9cd94731f52de2479e873676da2cf3aa3fbe16c9597a6c2dcb5c45f",
+    "summary": {
+      "frames": 10800,
+      "over16ms": 7,
+      "lost": 0,
+      "medianOfP50us": 9129,
+      "medianOfP95us": 11082,
+      "gaps25ms": 0
+    },
+    "sessions": {
+      "Full": [
+        {
+          "frames": 3598,
+          "over16ms": 0,
+          "p50us": 9129,
+          "p95us": 11240,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frames": 3601,
+          "over16ms": 7,
+          "p50us": 9059,
+          "p95us": 11034,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            3778,
+            44,
+            4342,
+            154,
+            4644,
+            252,
+            3610,
+            3468
+          ]
+        },
+        {
+          "frames": 3601,
+          "over16ms": 0,
+          "p50us": 9129,
+          "p95us": 11082,
+          "lost": 0,
+          "gaps25ms": 0,
+          "meanSlowPhaseUs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "unsignedApkSha256": "1e7c80f7fbc83ae8067202e9c444bb00cb56eb7bf535a0ac28961140187cbcbd"
+}

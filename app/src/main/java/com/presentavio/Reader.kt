@@ -91,14 +91,45 @@ fun ReaderToggle(label: String, on: Boolean, click: () -> Unit) {
 
 @Composable
 private fun ReaderClock(m: Model, active: State<Long>, target: Long, countdown: Boolean) {
-    val time = active.value
-    val total = remember(target, m.locale) { m.clock(target) }
-    Text(
-        m.clock(if (countdown) abs(target - time) else time) + " / " + total,
-        color =
-            if (time > target) MaterialTheme.colorScheme.error
-            else MaterialTheme.colorScheme.primary,
-    )
+    // The clock shares a horizontally scrollable row with every playback control.
+    // Isolate its display list and resize only when the minute field grows.
+    val locale = m.locale
+    val total = remember(target, locale) { m.clock(target) }
+    val label by remember(active, target, countdown, locale) {
+        derivedStateOf {
+            val time = active.value
+            val shown = if (countdown) abs(target - time) else time
+            androidx.compose.ui.text.AnnotatedString(m.clock(shown) + " / " + total)
+        }
+    }
+    val digits by remember(active, target, countdown, locale) {
+        derivedStateOf { label.length }
+    }
+    val fontSize = with(LocalDensity.current) { 16.sp.toPx() }
+    val paint = remember(fontSize, locale) {
+        android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = fontSize
+            textLocale = locale
+            typeface = android.graphics.Typeface.MONOSPACE
+        }
+    }
+    val width = remember(paint, digits) {
+        // Reserve the widest localized glyph, including fonts used for Arabic digits.
+        val widest = (0..9).maxOf { paint.measureText(String.format(locale, "%d", it)) }
+        ceil(widest * (digits - 5) + paint.measureText(":: / ")).toInt()
+    }
+    val normal = MaterialTheme.colorScheme.primary.toArgb()
+    val overtime = MaterialTheme.colorScheme.error.toArgb()
+    Canvas(
+        Modifier.size(with(LocalDensity.current) { width.toDp() },
+            with(LocalDensity.current) { 24.sp.toDp() })
+            .graphicsLayer()
+            .semantics { text = label }
+    ) {
+        paint.color = if (active.value > target) overtime else normal
+        val baseline = (size.height - paint.ascent() - paint.descent()) / 2
+        drawContext.canvas.nativeCanvas.drawText(label.text, 0f, baseline, paint)
+    }
 }
 
 // Resolve the text anchor only when a layout changes or Android saves the activity.

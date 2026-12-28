@@ -1,5 +1,30 @@
 # Fire tablet reader follow-up
 
+## Clock rendering on the Fire tablet
+
+The reader draws its timer in a separate layer and allocates space for the widest localized digit. The controls no longer need a new text layout at each tick. The label used by accessibility services comes from the same localized timestamp as the visible digits. The available width expands for longer times. The audio pipeline, scrolling speed and frame filter are unchanged.
+
+On one KFTRWI, the slow-frame rate fell from **0.403% to 0.060%** in a matched comparison against ceea391. This is an 85% relative reduction. A slow frame took more than 16,666,667 ns in Android FrameMetrics.TOTAL_DURATION.
+
+| Test | Frames | Slow frames | Median (ms) | P95 (ms) |
+|---|---:|---:|---:|---:|
+| Previous reader, A and D | 21,600 | 87 | 9.076 | 11.266 |
+| New reader, B and C | 21,599 | 13 | 9.049 | 11.063 |
+| New reader, full APK | 10,800 | 7 | 9.129 | 11.082 |
+
+The four matched sessions ran in A, B, C, D order with 180 sentences and three 60-second windows per session after warmup. Each session started with a new install. Window percentiles are summarized by median. To fit the tablet, both test-signed builds omitted the English speech pack and x86_64 libraries. DEX and ARM64 library bytes matched each corresponding full APK. A separate full APK check followed the comparison. Two onboarding attempts failed to locate Continue before sampling and were excluded. Both temporary packages were removed after each attempt.
+
+No callback losses or intended vsync gaps over 25 ms were observed. The [window data and APK hashes](fire-clock.json) include mean phase times in microseconds for slow frames only. Zeroes in windows without slow frames mean no observations. These measurements cover one device and automatic scrolling. They do not measure displayed latency, live voice following or concurrent recording.
+
+### Verification for the clock change
+
+- The default and legacy builds passed alignment, SDK warning and startup profile checks. All 50 JVM tests passed.
+- A muted 16 KiB emulator passed 17 core, two review and command, five layout, three 200% font, eight speech pack, a two-minute recording and a pacing check. All 1,363 software-rendered frames exceeded the physical-device budget. The pacing test checks progress independently of that budget. The full release passed synthetic speech and Amazon API loading.
+- The timer test checked start, pause, restart and Arabic semantics at both font scales. Human screen-reader review and purchase cancellation and restoration remain outstanding. The earlier physical two-hour run did not use this build.
+- Catalog, migration, release, report, recording-evidence and existing asset checks passed. The 19-locale submission worksheet was regenerated and validated. The console was inaccessible. No data was sent for review.
+
+## Earlier viewport experiment
+
 The script viewport now has square corners, and the mirror transform is applied only when enabled. The timer-only screen keeps its rounded container. The original scrolling, timer and position restoration logic remain in use. The release test can scroll the onboarding page to reach Continue. Two previous attempts missed that control and ended before timing started.
 
 ## Physical measurements
