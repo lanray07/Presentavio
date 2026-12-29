@@ -1,12 +1,30 @@
 # Presentavio 1.2.6 Amazon preflight
 
-## Local candidate 17 on 29 December 2026
+## Current Amazon draft and signed Fire test, 29 December 2026
 
-The Amazon draft remains on code 16. The following evidence is for local candidate 17. No tester invitation, Live App Testing release, purchase, upload or submission took place during this pass.
+Amazon validated and saved `Presentavio-1.2.6-17-production.apk` as version code 17. It replaced code 16 in the existing release. The console showed eight Fire tablets selected, zero Fire TV and automotive devices, DRM off and export certification checked. The app and entitlement remain unsubmitted. Live App Testing remains pending by publisher choice.
+
+The release came from [source 88ef4cc](https://github.com/lanray07/Presentavio/commit/88ef4cc22492ad8fb005a690c59b56b055e956a3) using the unsigned input listed below. SHA-256 of the publisher-signed APK was `0ff37c4e4d62a955de0115f33dc7f2369b1f591b089b254f881d26a4be011991`. The certificate matched the pinned publisher identity. Signature, ZIP and native 16 KiB alignment, manifest, assets and Amazon public key checks passed. The installed APK on the KFTRWI had the same digest as the file selected for upload.
+
+### Physical Alexa interruption recovery
+
+1. On a fresh installation with temporary microphone permission, start a Speech studio rehearsal. Long-press Home to activate Alexa without a spoken command. Fire OS showed the Amazon speech overlay and an exclusive transient focus request. Presentavio stopped microphone use and returned to Paused at 00:50.
+2. Tap Resume. Microphone use resumed. Activate Alexa again after about seven seconds. On return, Presentavio remained paused at 00:57 with Resume and Finish and save available.
+3. Choose Finish and save while paused. Review displayed one 57-second waveform. Save, force-stop and relaunch. Home showed 00:57 total and the take reopened. Delete the test take and verify No recordings yet and 00:00 total. Microphone permission was revoked, the package was removed and no Presentavio package remained.
+
+No audio was exported from Presentavio. This short test verified pause, explicit resume, saving and persistence on one device. It did not assess acoustic quality, wake-word activation or uninterrupted two-hour capture on build 17.
+
+### Release regression pass
+
+Passed 58 JVM tests, 19 Python tests and 48 Android tests on the muted 16 KiB emulator, including nine scripted purchase cases, two focus tests and 120 seconds of recording. Optimized smoke testing used a test signature and passed Amazon API loading and offline speech decoding. The software renderer missed 1,814 of 1,814 frame deadlines. Rechecked both existing lint reports, SDK warning logs, compiled profiles, migrations, report fixtures, 19 catalogs, 226 worksheet fields and 152 Fire captures alongside the store assets. No new store checkout was attempted.
+
+## Earlier local candidate 17 checks
+
+At the time of the local checks, the draft was on code 16. The following evidence is for local candidate 17. No tester invitation, Live App Testing release, purchase, upload or submission took place during this pass.
 
 - Temporary audio-focus loss pauses capture, checkpoints the current WAV and suspends automatic scrolling. Resume stays disabled while focus is unavailable. Returning focus leaves the microphone paused until the speaker explicitly resumes. Finish and save remains available. Permanent loss and backgrounding still end the take. A microphone permission revocation may terminate the process and requires recovery on next launch.
 - On a muted Android 36 emulator with 16 KiB pages, two tests requested exclusive transient audio focus through Android. They checked for an unchanged file after focus returned, same-file recording after an explicit Resume, direct saving while paused, one saved take, matching PCM length and WAV header, and no pending metadata. Permanent loss after resuming was simulated through the callback. These tests and the nine [store tests](AMAZON_TESTS.md) passed twice.
-- Passed 58 JVM and 19 Python tests. The 48 Android tests include 17 core, six layout, two review, three large-font, eight speech-pack and one 120-second recording test in addition to the 11 above. The software-rendered emulator advanced 3,892 pixels in 36 seconds but missed 1,779 of 1,780 frame deadlines. No physical Alexa or two-hour test was performed on this candidate. The build 16 evidence below remains historical.
+- Passed 58 JVM and 19 Python tests. The 48 Android tests include 17 core, six layout, two review, three large-font, eight speech-pack and one 120-second recording test in addition to the 11 above. The software-rendered emulator advanced 3,892 pixels in 36 seconds but missed 1,779 of 1,780 frame deadlines. These initial tests preceded the physical Alexa check above. The build 16 evidence below remains historical.
 - Checked 695 keys in each of 19 independent runtime catalogs, 19 metadata files, 152 screenshot pairs, 152 Fire PNGs, 226 worksheet fields, 10 report fixtures and populated migrations. The public GitHub support and privacy links both returned HTTP 200 anonymously. Existing images predate the new audio-focus status. The new translations need editorial and on-device accessibility review.
 - Both release variants passed lint, SDK warning, compiled profile, Amazon key, manifest and native alignment checks. All three packaged catalog sets matched the source. A test-signed copy of the optimized main APK passed 16 KiB ZIP alignment, Amazon API loading and offline speech decoding. The hashes below identify local engineering artifacts only.
 
@@ -16,7 +34,7 @@ The Amazon draft remains on code 16. The following evidence is for local candida
 | Debug code 17 | `3bdb30f3ec5b995ca96a9c6efec31fa7dc258d1bf4d7c585057a6ac965a71b1c` |
 | Unsigned legacy code 14 | `aeabb612ccfd3f369b55223ecf6b479ecd92eb3091f882727ddc16ed0c4dc20a` |
 
-## Current Amazon draft, 29 December 2026
+## Earlier Amazon draft for build 16
 
 Amazon saved `Presentavio-1.2.6-16-production.apk` (version code 16) in place of code 15. The release retained eight Fire tablets, zero TV and zero automotive devices, DRM off and the checked export certification. Neither the app nor its entitlement was submitted for review.
 
