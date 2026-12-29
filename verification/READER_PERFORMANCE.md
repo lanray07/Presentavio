@@ -1,5 +1,20 @@
 # Fire tablet reader follow-up
 
+## Sustained reading on the full 1.2.6 APK
+
+The reader now accumulates fractional movement before dispatching whole pixels and removes a nested graphics layer inside the scrolling text. The scroll container still handles gestures and clipping. A JVM test tracks distance to within half a pixel over 7,200 irregular frames at each of three speeds.
+
+On one KFTRWI, two runs per build produced the following results. Each fresh install used a full optimized APK signed for testing, the same 180-sentence script and three 60-second windows after warmup. The order was baseline, candidate, candidate, baseline. One additional baseline attempt could not locate Continue during onboarding and ended before measurement.
+
+| Build | Frames | Over 16.67 ms | Rate | Median frame (ms) | P95 (ms) |
+|---|---:|---:|---:|---:|---:|
+| f64a112 | 21,597 | 9,386 | 43.46% | 9.486 | 26.735 |
+| Updated reader | 21,599 | 14 | 0.065% | 8.909 | 11.046 |
+
+Both baseline runs exceeded the budget throughout the third minute. The candidate recorded zero and one slow frames in the same window. Timings summarize the median of six window percentiles per build. Android FrameMetrics measures work duration. It cannot establish perceived smoothness or screen presentation. No callbacks were lost. The candidate had one intended vsync gap above 25 ms and the baseline had none. See [window counts and APK hashes](fire-reader-frames.json). Both packages were removed after each attempt. These results cover manual-speed playback on one tablet without recording or live recognition.
+
+## Earlier comparisons
+
 ## Clock rendering on the Fire tablet
 
 The reader draws its timer in a separate layer and allocates space for the widest localized digit. The controls no longer need a new text layout at each tick. The label used by accessibility services comes from the same localized timestamp as the visible digits. The available width expands for longer times. The audio pipeline, scrolling speed and frame filter are unchanged.

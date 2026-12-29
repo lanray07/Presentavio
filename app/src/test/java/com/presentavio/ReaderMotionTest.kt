@@ -4,6 +4,22 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReaderMotionTest {
+    @Test fun fractionalTravelSkipsIdleFramesWithoutDrift() {
+        for (speed in listOf(5f, 34f, 127.5f)) {
+            val motion = ReaderMotion()
+            var distance = 0
+            var elapsed = 0L
+            repeat(7200) {
+                val delta = motion.step(if (it % 3 == 0) 17_000_000L else 16_500_000L)
+                elapsed += delta
+                val pixels = motion.advance(speed, delta)
+                assertTrue(pixels >= 0)
+                distance += pixels
+                assertEquals(speed.toDouble() * elapsed / 1e9, distance.toDouble(), 0.500001)
+            }
+        }
+    }
+
     @Test fun smoothsStallsWithoutAJumpOrPersistentDrift() {
         val motion = ReaderMotion()
         val frame = 16_666_667L

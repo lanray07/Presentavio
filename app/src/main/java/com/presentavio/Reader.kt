@@ -248,7 +248,8 @@ fun Reader(m: Model) {
                                 clock.longValue = SystemClock.elapsedRealtime() - origin
                                 nextTick = frame + 50_000_000L
                             }
-                            scrollBy(speed * density * delta / 1_000_000_000f)
+                            val pixels = motion.advance(speed * density, delta)
+                            if (pixels > 0) scrollBy(pixels.toFloat())
                         }
                     }
                 }.join()
@@ -457,7 +458,6 @@ fun Reader(m: Model) {
                     Modifier.fillMaxSize()
                         .then(if (mirror) Modifier.graphicsLayer(scaleX = -1f) else Modifier)
                         .verticalScroll(scroll)
-                        .graphicsLayer()
                         .padding(horizontal = margin.dp, vertical = 80.dp),
                     fontSize = font.sp,
                     lineHeight = (font * spacing).sp,
