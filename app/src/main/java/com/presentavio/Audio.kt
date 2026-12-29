@@ -3,6 +3,7 @@ package com.presentavio
 import android.annotation.SuppressLint
 import android.content.Context
 import android.media.*
+import android.os.StatFs
 import java.io.*
 import java.nio.*
 import kotlin.math.sqrt
@@ -74,6 +75,15 @@ fun recover(f: File, e: Entry): Entry {
     }
 }
 
+// Use only space currently available to this app. Counting reclaimable cache
+// could overstate the safe budget for a live recording or a streaming restore.
+internal fun File.availableBytesNow(): Long =
+    try {
+        StatFs(absolutePath).availableBytes
+    } catch (_: IllegalArgumentException) {
+        0L // The storage path is no longer available.
+    }
+
 class RecordingSpaceException : IOException()
 
 fun requireRecordingSpace(available: Long, starting: Boolean) {
@@ -100,7 +110,7 @@ class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)
 
     @SuppressLint("MissingPermission")
     fun run(e: Entry): Entry {
-        requireRecordingSpace(file.parentFile!!.usableSpace, starting = true)
+        requireRecordingSpace(file.parentFile!!.availableBytesNow(), starting = true)
         val manager = ctx.getSystemService(AudioManager::class.java)
         val focus =
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
@@ -160,7 +170,7 @@ class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)
 
                             if (levels.size() % 50 == 0)
                                 requireRecordingSpace(
-                                    file.parentFile!!.usableSpace,
+                                    file.parentFile!!.availableBytesNow(),
                                     starting = false,
                                 )
                         }

@@ -1,7 +1,7 @@
 package com.presentavio
 
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.compose.foundation.layout.*
@@ -15,7 +15,7 @@ import org.json.JSONArray
 fun SpeechPanel(m: Model, language: String, take: Entry? = null) {
     val p = m.speech.pack(language)
     if (p == null) {
-        Text(Tr("Automatic transcription is unavailable."))
+        Text(tr("Automatic transcription is unavailable."))
         return
     }
     val installed = remember(p, m.packRevision) { m.speech.installed(p) }
@@ -57,12 +57,12 @@ fun SpeechPanel(m: Model, language: String, take: Entry? = null) {
     }
     if (installed) Label("Saved locally")
     if (!installed && p.code != "en") {
-        Text(Tr("Import the downloaded ZIP"))
+        Text(tr("Import the downloaded ZIP"))
         Actions {
             Act("Download") {
                 runCatching {
                         m.app.startActivity(
-                            Intent(Intent.ACTION_VIEW, Uri.parse(p.url))
+                            Intent(Intent.ACTION_VIEW, p.url.toUri())
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         )
                     }
@@ -111,9 +111,9 @@ fun SpeechPanel(m: Model, language: String, take: Entry? = null) {
             }
         return
     }
-    Text(Tr("Check the text. Hesitations may be missing."))
+    Text(tr("Check the text. Hesitations may be missing."))
     if (take.duration > 1200000L) {
-        Text(Tr("Automatic transcription is unavailable.") + " (≤ 20 min)")
+        Text(tr("Automatic transcription is unavailable.") + " (≤ 20 min)")
         return
     }
     if (take.timing.isBlank()) {
@@ -125,7 +125,7 @@ fun SpeechPanel(m: Model, language: String, take: Entry? = null) {
             AlertDialog(
                 onDismissRequest = { replacing = false },
                 title = { Title("Replace transcript?") },
-                text = { Text(Tr("This cannot be undone.")) },
+                text = { Text(tr("This cannot be undone.")) },
                 confirmButton = {
                     Act("Confirm") {
                         replacing = false
@@ -173,7 +173,7 @@ fun WordTimeline(m: Model, e: Entry, pos: Int, seek: (Int) -> Unit) {
     }
     current.confidence?.let {
         Text(
-            Tr("Word confidence") +
+            tr("Word confidence") +
                 " · " +
                 java.text.NumberFormat.getPercentInstance(
                         java.util.Locale.forLanguageTag(m.get("ui", "en-GB"))

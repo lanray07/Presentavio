@@ -152,14 +152,15 @@ class Store(private val app: Application) : PurchasingListener {
         val id = user.userId
         if (id != account || market != user.marketplace) {
             premium = false
-            if (
-                !cache
+            // Keep the commit result so a failed account switch cannot grant access.
+            val saved =
+                cache
                     .edit()
                     .clear()
                     .putString("account", id)
                     .putString("market", user.marketplace)
                     .commit()
-            ) {
+            if (!saved) {
                 unavailable()
                 return
             }
@@ -268,7 +269,8 @@ class Store(private val app: Application) : PurchasingListener {
             runCatching { PurchasingService.notifyFulfillment(id, FulfillmentResult.FULFILLED) }
                 .onSuccess {
                     sent.add(id)
-                    cache.edit().putStringSet("fulfilled", sent.toSet()).commit()
+                    val saved = cache.edit().putStringSet("fulfilled", sent.toSet()).commit()
+                    if (!saved) status = "Store unavailable"
                 }
                 .onFailure { status = "Store unavailable" }
         }

@@ -43,7 +43,7 @@ fun Live(m: Model) {
     val remaining = (m.seconds - seconds) * 1000L
     Actions {
         Text(
-            if (paused) Tr("Paused") else Tr("Recording"),
+            if (paused) tr("Paused") else tr("Recording"),
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             color =
                 if (paused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
@@ -85,7 +85,7 @@ fun ReaderToggle(label: String, on: Boolean, click: () -> Unit) {
                 toggleableState = androidx.compose.ui.state.ToggleableState(on)
             },
     ) {
-        Text(Tr(label))
+        Text(tr(label))
     }
 }
 
@@ -311,7 +311,7 @@ fun Reader(m: Model) {
                     m.put("follow", if (m.get("follow") == "1") "0" else "1")
                 }
             if (align != null) Label("Follow while recording")
-            if (m.capture == null) Act("Record", click = RecordAction.current)
+            if (m.capture == null) Act("Record", click = LocalRecordAction.current)
             Act("Rehearsal timer", timingOptions) { timingOptions = !timingOptions }
         }
         if ((started || segments.isNotEmpty()) && align == null) {
@@ -345,7 +345,7 @@ fun Reader(m: Model) {
                 Act(if (countDown) "Count up" else "Countdown") {
                     m.put("countdown", if (countDown) "0" else "1")
                 }
-                Act(Tr("Extend") + " +30 s") {
+                Act(tr("Extend") + " +30 s") {
                     extra += 30
                     alerted = false
                 }
@@ -366,7 +366,7 @@ fun Reader(m: Model) {
                 Modifier.horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(Tr("Line spacing"))
+                Text(tr("Line spacing"))
                 Slider(
                     spacing,
                     { spacing = it },
@@ -377,7 +377,7 @@ fun Reader(m: Model) {
                     valueRange = 1.1f..2.1f,
                     onValueChangeFinished = { m.put("spacing", spacing.toString()) },
                 )
-                Text(Tr("Reading guide"))
+                Text(tr("Reading guide"))
                 Slider(
                     guide,
                     { guide = it },
@@ -388,7 +388,7 @@ fun Reader(m: Model) {
                     valueRange = 0.1f..0.85f,
                     onValueChangeFinished = { m.put("guide", guide.toString()) },
                 )
-                Text(Tr("Side margins"))
+                Text(tr("Side margins"))
                 Slider(
                     margin,
                     { margin = it },
@@ -405,7 +405,7 @@ fun Reader(m: Model) {
                 Modifier.horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(Tr("Speed"))
+                Text(tr("Speed"))
                 Slider(
                     speed,
                     { speed = it },
@@ -416,7 +416,7 @@ fun Reader(m: Model) {
                     valueRange = 5f..130f,
                     onValueChangeFinished = { m.put("speed", speed.toString()) },
                 )
-                Text(Tr("Text size"))
+                Text(tr("Text size"))
                 Slider(
                     font,
                     { font = it },
@@ -466,7 +466,7 @@ fun Reader(m: Model) {
                 )
                 Box(
                     Modifier.align(Alignment.TopCenter)
-                        .offset(y = (height * guide / density).dp)
+                        .offset { IntOffset(0, (height * guide).roundToInt()) }
                         .fillMaxWidth()
                         .height(2.dp)
                         .background(gold.copy(alpha = .45f))

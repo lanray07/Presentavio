@@ -19,7 +19,7 @@ import kotlinx.coroutines.*
 
 @Composable
 fun Split(left: @Composable () -> Unit, right: @Composable () -> Unit) {
-    if (Wide.current)
+    if (LocalWide.current)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             Column(Modifier.weight(1.18f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 left()
@@ -66,7 +66,7 @@ fun Hero(m: Model, i: Int, title: String, sub: String, button: String, action: (
                 Text(m.t(button))
             }
         }
-        Art(i, Modifier.fillMaxWidth(if (Wide.current) .35f else .32f).height(256.dp))
+        Art(i, Modifier.fillMaxWidth(if (LocalWide.current) .35f else .32f).height(256.dp))
     }
 }
 
@@ -77,7 +77,7 @@ fun Target(m: Model) {
         listOf("target", "pace").forEach { k ->
             Box(Modifier.weight(1f)) {
                 Field(
-                    if (k == "target") Tr("Target in seconds") + " · " + m.seconds
+                    if (k == "target") tr("Target in seconds") + " · " + m.seconds
                     else "Target words per minute",
                     m.get(k),
                 ) {
@@ -111,11 +111,11 @@ fun Welcome(m: Model) {
                     Language("speech")
                 }
                 Text(
-                    Tr(
+                    tr(
                         "Microphone access is only needed for recording or voice commands. Ask permission before recording anyone else."
                     )
                 )
-                Text(Tr("Your recordings and text stay on this device unless you export them."))
+                Text(tr("Your recordings and text stay on this device unless you export them."))
             }
         },
         {
@@ -137,7 +137,7 @@ fun Home(m: Model, scripts: List<Entry>, takes: List<Entry>) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Title("Speech studio")
         Spacer(Modifier.weight(1f))
-        TextButton({ m.open("Voice commands") }) { Text(Tr("Voice commands")) }
+        TextButton({ m.open("Voice commands") }) { Text(tr("Voice commands")) }
     }
     Split(
         {
@@ -163,7 +163,7 @@ fun Home(m: Model, scripts: List<Entry>, takes: List<Entry>) {
             }
             Panel {
                 Title("Saved scripts")
-                if (scripts.isEmpty()) Text(Tr("Create your first script"))
+                if (scripts.isEmpty()) Text(tr("Create your first script"))
                 scripts.take(3).forEach { Item(m, it) }
             }
         },
@@ -176,7 +176,7 @@ fun Home(m: Model, scripts: List<Entry>, takes: List<Entry>) {
             Panel {
                 Title("Practice modes")
                 listOf(0, 1, 2).forEach { ModeRow(m, it) }
-                TextButton({ m.open("Practise") }) { Text(Tr("Choose a mode") + "  ›") }
+                TextButton({ m.open("Practise") }) { Text(tr("Choose a mode") + "  ›") }
             }
         },
     )
@@ -229,7 +229,7 @@ fun ModeRow(m: Model, i: Int) {
         Art(i, Modifier.size(70.dp))
         Column(Modifier.weight(1f)) {
             Label(obj.getString("name"))
-            Text(Tr(obj.getString("guide")), fontSize = 14.sp, lineHeight = 18.sp)
+            Text(tr(obj.getString("guide")), fontSize = 14.sp, lineHeight = 18.sp)
         }
         Text(if (i > 2 && !m.pro) "✦" else "›", fontSize = 22.sp)
     }
@@ -238,7 +238,7 @@ fun ModeRow(m: Model, i: Int) {
 @Composable
 fun Modes(m: Model) {
     Title("Practice modes")
-    Text("✦  " + Tr("Premium"))
+    Text("✦  " + tr("Premium"))
     Split(
         { Panel { (0..4).forEach { ModeRow(m, it) } } },
         { Panel { (5..9).forEach { ModeRow(m, it) } } },
@@ -326,10 +326,10 @@ fun Practice(m: Model, scripts: List<Entry>) {
                     }
                 var show by remember { mutableStateOf(false) }
                 Box {
-                    Act((m.selected?.title ?: Tr("Select a script")) + " ▾") { show = true }
+                    Act((m.selected?.title ?: tr("Select a script")) + " ▾") { show = true }
                     DropdownMenu(show, { show = false }) {
                         DropdownMenuItem(
-                            { Text(Tr("Without a script")) },
+                            { Text(tr("Without a script")) },
                             {
                                 m.selected = null
                                 show = false
@@ -348,14 +348,14 @@ fun Practice(m: Model, scripts: List<Entry>) {
                 }
                 if (!audience)
                     Actions {
-                        Act("Record", true, click = RecordAction.current)
+                        Act("Record", true, click = LocalRecordAction.current)
                         Act(if (m.selected == null) "Timer" else "Teleprompter") {
                             m.open("Teleprompter")
                         }
                         Act("New script") { m.edit(Entry(mode = m.mode)) }
                     }
-                Text(Tr("Recording stops when you leave the studio."))
-                Text(Tr("Use a quiet room. Each minute needs about 2 MB. Maximum two hours."))
+                Text(tr("Recording stops when you leave the studio."))
+                Text(tr("Use a quiet room. Each minute needs about 2 MB. Maximum two hours."))
             }
         },
     )
@@ -376,7 +376,7 @@ fun Delete(m: Model, e: Entry) {
             },
             text = {
                 Text(
-                    Tr(
+                    tr(
                         if (e.kind == "simulation") "Linked recordings will be kept."
                         else "This cannot be undone."
                     )
@@ -416,7 +416,7 @@ fun Library(m: Model, scripts: List<Entry>) {
     }
     Field("Search", q) { q = it }
     Panel {
-        if (scripts.isEmpty()) Text(Tr("Create your first script"))
+        if (scripts.isEmpty()) Text(tr("Create your first script"))
         LibraryResults(m, scripts, q, true)
     }
 }
@@ -484,15 +484,15 @@ fun Shop(m: Model) {
     }
     Panel {
         Title("One-time purchase")
-        Text(Tr("Five recordings and three scripts are free."))
-        Text(Tr("Limited by device storage."))
+        Text(tr("Five recordings and three scripts are free."))
+        Text(tr("Limited by device storage."))
         val store = m.store
         if (m.pro) Label("Premium")
         else if (store.checking || store.buying) LinearProgressIndicator()
         else if (store.price.isNotBlank()) Act(store.price, true) { store.buy() }
-        else Text(Tr("Store unavailable"))
+        else Text(tr("Store unavailable"))
         Act("Restore purchases") { store.connect(true) }
-        Text(Tr(store.status))
+        Text(tr(store.status))
     }
 }
 
@@ -517,7 +517,7 @@ fun Settings(m: Model) {
             }
             Panel {
                 Title("Privacy")
-                Text(Tr("Your recordings and text stay on this device unless you export them."))
+                Text(tr("Your recordings and text stay on this device unless you export them."))
                 Backup(m)
             }
         },
@@ -532,7 +532,7 @@ fun Settings(m: Model) {
                 ) {
                     if (it.length < 600) m.put(key, it)
                 }
-                Text(Tr("Separate phrases with commas"))
+                Text(tr("Separate phrases with commas"))
                 listOf(
                         "gap" to "Minimum pause in milliseconds",
                         "threshold" to "Sensitivity",
@@ -554,7 +554,7 @@ fun Settings(m: Model) {
                         }
                     }
                 Text(
-                    Tr(
+                    tr(
                         "Estimates use sound level and the text you provide. Background noise can affect results."
                     )
                 )

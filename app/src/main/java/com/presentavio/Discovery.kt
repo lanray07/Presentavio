@@ -121,7 +121,7 @@ fun LibraryResults(m: Model, entries: List<Entry>, query: String, scripts: Boole
     val k = if (scripts) "scriptFilter" else "takeFilter"
     val selected = m.get(k).toIntOrNull()?.coerceIn(filters.indices) ?: 0
     var expand by rememberSaveable { mutableStateOf(false) }
-    Act(Tr("Filters") + "  ·  " + Tr(filters[selected])) { expand = !expand }
+    Act(tr("Filters") + "  ·  " + tr(filters[selected])) { expand = !expand }
     if (expand)
         Actions {
             filters.forEachIndexed { i, f ->
@@ -156,7 +156,7 @@ fun LibraryResults(m: Model, entries: List<Entry>, query: String, scripts: Boole
     val result = found
     if (result == null) LinearProgressIndicator()
     else {
-        if (result.isEmpty() && entries.isNotEmpty()) Text(Tr("No results"))
+        if (result.isEmpty() && entries.isNotEmpty()) Text(tr("No results"))
         result.take(limit).forEach { Item(m, it) }
         if (result.size > limit) Act("More") { limit += 30 }
     }
@@ -174,11 +174,11 @@ fun Details(m: Model, e: Entry) {
     if (show) {
         Field("Tags", e.value("tags")) { m.draft = e.withValue("tags", it.take(400)) }
         if (e.kind == "script") {
-            Field(Tr("Presentation date") + "  YYYY-MM-DD", e.value("date")) {
+            Field(tr("Presentation date") + "  YYYY-MM-DD", e.value("date")) {
                 m.draft = e.withValue("date", it.take(10))
             }
             if (e.value("date").isNotBlank() && !goalDates(e.value("date"), ""))
-                Text(Tr("The date must use YYYY-MM-DD."))
+                Text(tr("The date must use YYYY-MM-DD."))
         }
     }
 }
@@ -192,7 +192,7 @@ fun TranscriptTools(m: Model, e: Entry) {
     }
     val summary = remember(e.body, e.lang) { keySentences(e.body, e.lang).joinToString("\n\n") }
     Label("Key sentences")
-    Text(Tr("Only sentences from the confirmed transcript are shown."))
+    Text(tr("Only sentences from the confirmed transcript are shown."))
     Text(summary)
     val context = LocalContext.current
     var ask by remember { mutableStateOf(false) }
@@ -201,7 +201,7 @@ fun TranscriptTools(m: Model, e: Entry) {
         AlertDialog(
             { ask = false },
             title = { Title("Export private data?") },
-            text = { Text(Tr("Anyone with access to the exported file may be able to read it.")) },
+            text = { Text(tr("Anyone with access to the exported file may be able to read it.")) },
             confirmButton = {
                 Act("Confirm") {
                     ask = false

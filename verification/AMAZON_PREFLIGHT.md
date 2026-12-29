@@ -4,9 +4,9 @@
 
 ## Checks on the current build
 
-- Both optimized builds and the debug and instrumentation APKs assembled. 50 JVM tests passed. Release lint went from five errors to zero. Sixteen warnings remain for Compose names and parameters, storage space APIs, Kotlin extensions, offset usage and resource qualifiers. SDK log checks found no Amazon verifier warnings.
+- Both optimized builds and the debug and instrumentation APKs assembled. 50 JVM tests passed. Full Android lint reported zero errors and zero warnings on both the default and legacy releases. The Linux CI script now checks both XML reports and rejects warnings. The recorder and import checks keep their original space thresholds and count only immediately available bytes. Purchase persistence checks the result of synchronous commits. SDK log checks found no Amazon verifier warnings.
 - Checked both packaged release manifests, launcher, version, exact permissions, Android 12+ cloud and device-transfer exclusions, older Android backup flags, cleartext flag and Amazon receiver permission. The bundled English model matched its pinned digest. Native libraries and ZIP alignment passed for the default 16 KiB and legacy 4 KiB targets. The production check rejected a missing Amazon key as expected.
-- On a muted 16 KiB emulator, 17 core, two review and voice-command, five layout, three large-font, eight speech-pack, two-minute recording and scroll-progress tests passed. The optimized APK with a test signature passed offline speech and Amazon SDK loading. The software renderer exceeded 16.67 ms on all 896 sampled frames. No physical frame timing or two-hour capture was repeated for these APKs. The [Fire clock measurements](READER_PERFORMANCE.md) and [earlier capture](recording-2h.json) identify their own builds.
+- On a muted 16 KiB emulator, 17 core, two review and voice-command, five layout, three large-font, eight speech-pack, two-minute recording and scroll-progress tests passed. The optimized APK with a test signature passed offline speech and Amazon SDK loading. The software renderer exceeded 16.67 ms on 1,664 of 1,666 sampled frames. No physical frame timing or two-hour capture was repeated for these APKs. The [Fire clock measurements](READER_PERFORMANCE.md) and [earlier capture](recording-2h.json) identify their own builds.
 - Checked populated database migrations from versions 1 and 2, report fixtures, metadata, 694 UI entries per locale and the existing 152 captures and 152 compositions. Image integrity does not establish editorial approval or parity with the latest build. Recapture affected screens on Fire hardware.
 - Seven APK validation tests passed. The worksheet check rejected five isolated changes to draft files, version, SKU or product type without overwriting them. The Linux CI script includes these checks. The hosted workflow template remains inactive.
 
@@ -16,9 +16,9 @@ These SHA-256 values identify local engineering artifacts. Neither release APK i
 
 | File | SHA-256 |
 |---|---|
-| Presentavio-debug.apk | `57a4192b260214accb55dfbae526a97c1fef65525785e5f8499af6913764b91d` |
-| Presentavio-legacy32-unsigned.apk | `a2e8a4595efe4df002614cad7ab9262c57f335ff50c77d5844da693f740c9138` |
-| Presentavio-release-unsigned.apk | `a464ff115000a08d34c7f0c9a96e9fbcae6d5ca05c585a499d96a66ec957104b` |
+| Presentavio-debug.apk | `a599ce685c2374cca6f0bf043f0ce414e0fb5a7705e7c478d915f46a8a2f88f2` |
+| Presentavio-legacy32-unsigned.apk | `87141b445486b810b56960bd4493396c316c0357ed2b9ec734ea8e5c7a8a135b` |
+| Presentavio-release-unsigned.apk | `cbc02c655e2c640a6abccb3d434d635a792ad8721d88e589d1ae1cdd8facf811` |
 
 ## Remaining gates
 

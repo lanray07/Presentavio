@@ -79,7 +79,7 @@ class OfflineSpeech(val ctx: Context) : Transcriber {
                 if (installed(p)) return@withLock
                 root.mkdirs()
                 if (dir(p).exists()) check(dir(p).deleteRecursively())
-                check(root.usableSpace > p.installed + p.bytes + 16000000)
+                check(root.availableBytesNow() > p.installed + p.bytes + 16000000)
                 val zip = File(root, "incoming.zip")
                 val temp = File(root, "extracting")
                 try {

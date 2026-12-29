@@ -13,11 +13,11 @@ fun Pick(label: String, options: List<String>, selected: Int, change: (Int) -> U
     var open by remember { mutableStateOf(false) }
     Label(label)
     Box {
-        Act(Tr(options.getOrNull(selected) ?: options.first()) + "  ▾") { open = true }
+        Act(tr(options.getOrNull(selected) ?: options.first()) + "  ▾") { open = true }
         DropdownMenu(open, { open = false }) {
             options.forEachIndexed { i, s ->
                 DropdownMenuItem(
-                    { Text(Tr(s)) },
+                    { Text(tr(s)) },
                     {
                         change(i)
                         open = false
@@ -89,7 +89,7 @@ fun ExerciseTools(m: Model) {
             m.task = it
         }
         Label("PV-%02d-%02d  ·  %s  ·  v1".format(Locale.ROOT, m.mode + 1, m.task + 1, m.speaking))
-        Stat("Difficulty", Tr(levelsOfDifficulty[m.task / 4]))
+        Stat("Difficulty", tr(levelsOfDifficulty[m.task / 4]))
         Stat("Preparation in seconds", m.num(30))
         Stat("Target in seconds", m.num(m.detail.getInt("seconds")))
         Label("Follow-up")
@@ -186,7 +186,7 @@ fun Planner(m: Model, all: List<Entry>) {
             if (parts.isNotEmpty()) {
                 val item = parts[i]
                 Panel {
-                    Label(Tr("Edit section") + "  " + m.num(i + 1) + " / " + m.num(parts.size))
+                    Label(tr("Edit section") + "  " + m.num(i + 1) + " / " + m.num(parts.size))
                     LinearProgressIndicator(
                         progress = { parts.count { it.done }.toFloat() / parts.size },
                         modifier = Modifier.fillMaxWidth(),
@@ -338,7 +338,7 @@ fun Plans(m: Model, all: List<Entry>) {
                 }
             if (e.source == "Words per minute")
                 Field(
-                    Tr("Target words per minute") + " ±5",
+                    tr("Target words per minute") + " ±5",
                     e.pace.takeIf { it > 0 }?.toString().orEmpty(),
                 ) {
                     if (it.isEmpty() || it.toIntOrNull() in 1..900)
@@ -347,7 +347,7 @@ fun Plans(m: Model, all: List<Entry>) {
             Field("Start date", e.value("start")) { draft = e.withValue("start", it.take(10)) }
             Field("Target date", e.value("end")) { draft = e.withValue("end", it.take(10)) }
             val valid = goalDates(e.value("start"), e.value("end"))
-            if (!valid) Text(Tr("The date must use YYYY-MM-DD."))
+            if (!valid) Text(tr("The date must use YYYY-MM-DD."))
             Pick("Status", planStates, planStates.indexOf(e.value("state"))) {
                 draft = e.withValue("state", planStates[it])
             }

@@ -148,11 +148,11 @@ fun Export(m: Model, e: Entry, label: String) {
             title = { Title("Export private data?") },
             text = {
                 Column {
-                    Text(Tr("Anyone with access to the exported file may be able to read it."))
+                    Text(tr("Anyone with access to the exported file may be able to read it."))
                     if (pdf)
                         Row {
                             Checkbox(include, { include = it })
-                            Text(Tr("Include transcript"))
+                            Text(tr("Include transcript"))
                         }
                 }
             },
@@ -318,7 +318,7 @@ suspend fun Model.restore(pass: String, stream: InputStream) {
                         val data = read()
                         if (data.isEmpty()) break
                         size += data.size
-                        require(size <= 230400044 && f.usableSpace > 8000000)
+                        require(size <= 230400044 && app.filesDir.availableBytesNow() > 8000000)
                         out.write(data)
                     }
                 }
@@ -370,12 +370,12 @@ fun Backup(m: Model) {
                     m.message = "Backup restored"
                 }
         }
-    Text(Tr("This backup includes all recordings and scripts."))
-    Text(Tr("Use at least 12 characters. Keep this password safe."))
+    Text(tr("This backup includes all recordings and scripts."))
+    Text(tr("Use at least 12 characters. Keep this password safe."))
     OutlinedTextField(
         pass,
         { pass = it },
-        label = { Text(Tr("Password")) },
+        label = { Text(tr("Password")) },
         visualTransformation = PasswordVisualTransformation(),
         singleLine = true,
     )

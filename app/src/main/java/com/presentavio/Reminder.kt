@@ -86,7 +86,7 @@ fun Reminder(m: Model) {
     }
     val r = rememberLauncherForActivityResult(RequestPermission()) { if (it) choose() }
     Actions {
-        Act(Tr("Daily reminder") + " " + m.get("alarm")) {
+        Act(tr("Daily reminder") + " " + m.get("alarm")) {
             if (Build.VERSION.SDK_INT >= 33)
                 r.launch(android.Manifest.permission.POST_NOTIFICATIONS)
             else choose()

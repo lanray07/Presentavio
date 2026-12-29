@@ -62,7 +62,7 @@ fun Model.confirmRound(s: Entry, response: Entry) {
 fun Feedback(m: Model, e: Entry, focus: String) {
     val a = remember(e) { Metrics(e) }
     Label("Feedback")
-    Text(Tr("Local feedback based on word matches. Check paraphrases yourself."))
+    Text(tr("Local feedback based on word matches. Check paraphrases yourself."))
     if (e.goal.isNotBlank()) Text(e.goal)
     if (e.duration > 0) {
         Stat("Duration", m.clock(e.duration))
@@ -74,7 +74,7 @@ fun Feedback(m: Model, e: Entry, focus: String) {
     if (shared.isEmpty()) Label("No matching words")
     else Stat("Matching words", shared.joinToString(" · "))
     Text(m.t(m.modes.getJSONObject(e.mode).getString("guide")))
-    suggestions(e, focus).forEach { Text("•  " + Tr(it)) }
+    suggestions(e, focus).forEach { Text("•  " + tr(it)) }
     if (e.script.isNotBlank()) {
         val matches = remember(e.script, e.body) { coverage(e.script, e.body, e.lang) }
         matches.points.take(4).forEach { Text(m.t(it.status) + "  ·  " + it.text.take(90)) }
@@ -108,7 +108,7 @@ fun SimulationSetup(m: Model, all: List<Entry>) {
         Pick("Audience profile", profiles, profile) { profile = it }
         if (profile == 11) Field("Name your audience", audience) { audience = it.take(100) }
         Pick("Difficulty", levelsOfDifficulty, difficulty) { difficulty = it }
-        Field(Tr("Number of questions") + "  1–10", number) {
+        Field(tr("Number of questions") + "  1–10", number) {
             if (it.isEmpty() || it.toIntOrNull() in 1..10) number = it
         }
         Field("Custom question", questions, 2) { questions = it.take(2500) }
@@ -191,14 +191,14 @@ fun Simulation(m: Model, s: Entry, all: List<Entry>) {
                     Panel {
                         Label("Local questions based on your practice mode.")
                         Label(
-                            Tr(if (s.turn == 1) "Follow-up" else "Question") +
+                            tr(if (s.turn == 1) "Follow-up" else "Question") +
                                 "  " +
                                 m.num(s.turn + 1)
                         )
                         Title(s.prompt)
                         Actions {
                             Act("Read aloud") { act.say(s.prompt) }
-                            if (pending == null) Act("Record", true, click = RecordAction.current)
+                            if (pending == null) Act("Record", true, click = LocalRecordAction.current)
                         }
                         if (pending == null) {
                             Field("Your answer", m.answer, 4) { m.answer = it }
@@ -227,7 +227,7 @@ fun Simulation(m: Model, s: Entry, all: List<Entry>) {
                             if (pending.kind == "take") Act("Review transcript") { m.edit(pending) }
                             Field("Your answer", text, 4) { text = it }
                             val reviewed = pending.changedText(text)
-                            Text(Tr("Review your answer before confirming."))
+                            Text(tr("Review your answer before confirming."))
                             if (text.isNotBlank()) Feedback(m, reviewed, s.source)
                             Actions {
                                 Act("Confirm answer", true, text.isNotBlank() && !m.busy) {
@@ -300,8 +300,8 @@ fun CoveragePanel(m: Model, e: Entry) {
     Act("Review coverage", visible) { visible = !visible }
     if (!visible) return
     val c = remember(e.body, e.script) { coverage(e.script, e.body, e.lang) }
-    Text(Tr("Coverage is an estimate."))
-    Text(Tr("Local feedback based on word matches. Check paraphrases yourself."))
+    Text(tr("Coverage is an estimate."))
+    Text(tr("Local feedback based on word matches. Check paraphrases yourself."))
     val checked = e.value("checks").split(",").mapNotNull { it.toIntOrNull() }.toSet()
     c.points.forEachIndexed { i, p ->
         Label(p.status)

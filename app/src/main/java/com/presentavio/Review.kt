@@ -30,7 +30,7 @@ fun Stat(name: String, value: String) {
         Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(Tr(name), Modifier.weight(1f))
+        Text(tr(name), Modifier.weight(1f))
         Text(value, fontWeight = FontWeight.Bold)
     }
 }
@@ -39,7 +39,7 @@ fun Stat(name: String, value: String) {
 fun Summary(m: Model, takes: List<Entry>) {
     Stat("Total time", m.clock(takes.sumOf { it.duration }))
     if (takes.isEmpty()) {
-        Text(Tr("No recordings yet"))
+        Text(tr("No recordings yet"))
         return
     }
     val recent = takes.take(12).reversed()
@@ -181,7 +181,7 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
                 .getOrNull()
         }
     if (p == null) {
-        Text(Tr(errorText))
+        Text(tr(errorText))
         return
     }
     val life = LocalActivity.current as MainActivity
@@ -233,7 +233,7 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
         }
     }
     val peaks = remember(e.id) { waveform(e.levels, 200) }
-    val desc = Tr("Audio waveform")
+    val desc = tr("Audio waveform")
     val color = MaterialTheme.colorScheme.primary
     Box(
         Modifier.fillMaxWidth()
@@ -294,12 +294,12 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
                 play()
             }
         }
-        Act(Tr("Speed") + " " + m.num(speed) + "×") {
+        Act(tr("Speed") + " " + m.num(speed) + "×") {
             speed = if (speed >= 2) .75f else speed + .25f
             if (playing) play()
         }
-        Act(Tr("Start") + " " + m.clock(begin.toLong())) { if (pos < end) begin = pos }
-        Act(Tr("End") + " " + m.clock(end.toLong())) { if (pos > begin) end = pos }
+        Act(tr("Start") + " " + m.clock(begin.toLong())) { if (pos < end) begin = pos }
+        Act(tr("End") + " " + m.clock(end.toLong())) { if (pos > begin) end = pos }
         Act(if (loop) "Stop repeating" else "Repeat section", loop) { loop = !loop }
         Act("Replay section") {
             seek(begin)
@@ -325,7 +325,7 @@ fun Playback(m: Model, e: Entry, a: Metrics) {
     }
     Actions {
         a.pauses.take(8).forEach { r ->
-            Act(Tr("Pause") + " " + m.clock(r.first.toLong())) { seek(r.first) }
+            Act(tr("Pause") + " " + m.clock(r.first.toLong())) { seek(r.first) }
         }
     }
 }
@@ -369,7 +369,7 @@ fun Review(m: Model) {
                 Field("Notes", e.note, 2) { m.draft = e.copy(note = it) }
                 Label("Transcript")
                 Text(
-                    Tr(
+                    tr(
                         "Add a transcript to calculate pace. Include hesitations for filler detection."
                     )
                 )
@@ -421,11 +421,11 @@ fun Review(m: Model) {
                 if (a.active == 0L) Label("Low level")
                 else if (a.active > e.duration * .97) Label("Check for noise")
                 Text(
-                    Tr(
+                    tr(
                         "Estimates use sound level and the text you provide. Background noise can affect results."
                     )
                 )
-                Text(Tr("Possible fillers are dictionary matches. Review them in context."))
+                Text(tr("Possible fillers are dictionary matches. Review them in context."))
                 CoveragePanel(m, e)
                 Label("Reflection")
                 val advice =
@@ -438,7 +438,7 @@ fun Review(m: Model) {
                             "Try adding a concrete example."
                         else -> "Review the recording against your objective."
                     }
-                Text(Tr(advice))
+                Text(tr(advice))
                 val act = LocalActivity.current as MainActivity
                 Act("Read aloud") { act.say(m.t(advice, Locale.forLanguageTag(m.speaking))) }
             }

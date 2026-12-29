@@ -1,5 +1,7 @@
 package com.presentavio
 
+import androidx.core.graphics.withTranslation
+
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -285,12 +287,11 @@ fun Model.writePdf(sheet: Sheet, out: OutputStream) {
     }
     fun block(l: StaticLayout, x: Int, top: Int, from: Int = 0, to: Int = l.height) {
         val c = page!!.canvas
-        c.save()
-        c.translate(x.toFloat(), top.toFloat())
-        c.clipRect(0, 0, l.width, to - from)
-        c.translate(0f, -from.toFloat())
-        l.draw(c)
-        c.restore()
+        c.withTranslation(x.toFloat(), top.toFloat()) {
+            clipRect(0, 0, l.width, to - from)
+            translate(0f, -from.toFloat())
+            l.draw(this)
+        }
     }
     fun rect(x: Float, t: Float, right: Float, b: Float, col: Int) {
         paint.color = col
@@ -381,7 +382,7 @@ fun Model.reports(items: List<Entry>, type: Int) {
 fun ReportStudio(m: Model) {
     val items = m.reporting
     if (items.isEmpty()) {
-        Text(Tr("No data"))
+        Text(tr("No data"))
         return
     }
     val types =
@@ -409,7 +410,7 @@ fun ReportStudio(m: Model) {
         }
         Stat("Count", m.num(items.size))
         items.take(6).forEach { Text(m.date(it) + "  ·  " + it.lang) }
-        Text(Tr("Reports exclude private text unless selected."))
+        Text(tr("Reports exclude private text unless selected."))
         privacyFields.forEachIndexed { i, name ->
             if (
                 (type != 7 || i == 1 || i == 3) &&
@@ -426,7 +427,7 @@ fun ReportStudio(m: Model) {
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 ) {
                     Checkbox(i in selected, null)
-                    Text(Tr(if (i == 4) "Include question text" else name))
+                    Text(tr(if (i == 4) "Include question text" else name))
                 }
             }
         }
@@ -461,7 +462,7 @@ fun ReportStudio(m: Model) {
                         title = { Title("Export private data?") },
                         text = {
                             Text(
-                                Tr(
+                                tr(
                                     "Anyone with access to the exported file may be able to read it."
                                 )
                             )

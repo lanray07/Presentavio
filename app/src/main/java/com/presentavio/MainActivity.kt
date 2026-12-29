@@ -154,22 +154,22 @@ val scenes =
         R.drawable.scene8,
         R.drawable.scene9,
     )
-val VM = staticCompositionLocalOf<Model> { error("model") }
-val RecordAction = staticCompositionLocalOf<() -> Unit> { {} }
-val Wide = compositionLocalOf { false }
+val LocalModel = staticCompositionLocalOf<Model> { error("model") }
+val LocalRecordAction = staticCompositionLocalOf<() -> Unit> { {} }
+val LocalWide = compositionLocalOf { false }
 val shape = RoundedCornerShape(22.dp)
 
-@Composable fun Tr(key: String) = VM.current.t(key)
+@Composable fun tr(key: String) = LocalModel.current.t(key)
 
 @Composable
-fun Art(i: Int, mod: Modifier) {
-    Image(painterResource(scenes[i]), null, mod.clip(shape), contentScale = ContentScale.Crop)
+fun Art(i: Int, modifier: Modifier = Modifier) {
+    Image(painterResource(scenes[i]), null, modifier.clip(shape), contentScale = ContentScale.Crop)
 }
 
 @Composable
 fun Title(s: String) {
     Text(
-        Tr(s),
+        tr(s),
         modifier = Modifier.semantics { heading() },
         fontFamily = FontFamily.Serif,
         fontSize = 26.sp,
@@ -180,16 +180,16 @@ fun Title(s: String) {
 
 @Composable
 fun Label(s: String) {
-    Text(Tr(s), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+    Text(tr(s), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
 }
 
 @Composable
 fun Act(s: String, primary: Boolean = false, enabled: Boolean = true, click: () -> Unit) {
     if (primary)
-        Button(click, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) { Text(Tr(s)) }
+        Button(click, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) { Text(tr(s)) }
     else
         OutlinedButton(click, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(Tr(s))
+            Text(tr(s))
         }
 }
 
@@ -204,9 +204,9 @@ fun Actions(content: @Composable FlowRowScope.() -> Unit) {
 }
 
 @Composable
-fun Panel(mod: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        mod.fillMaxWidth().background(MaterialTheme.colorScheme.surface, shape).padding(18.dp),
+        modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface, shape).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content,
     )
@@ -217,7 +217,7 @@ fun Field(label: String, value: String, lines: Int = 1, change: (String) -> Unit
     OutlinedTextField(
         value,
         { if (it.length <= 60000) change(it) },
-        label = { Text(Tr(label)) },
+        label = { Text(tr(label)) },
         modifier = Modifier.fillMaxWidth().testTag("field-$label"),
         minLines = lines,
         maxLines = if (label == "Script") 16 else Int.MAX_VALUE,
@@ -228,7 +228,7 @@ fun Field(label: String, value: String, lines: Int = 1, change: (String) -> Unit
 
 @Composable
 fun Option(key: String, label: String) {
-    val m = VM.current
+    val m = LocalModel.current
     val on = m.get(key) == "1"
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(on, role = Role.Switch) {
@@ -236,19 +236,19 @@ fun Option(key: String, label: String) {
         },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(Tr(label), Modifier.weight(1f))
+        Text(tr(label), Modifier.weight(1f))
         Switch(on, null)
     }
 }
 
 @Composable
 fun Language(key: String) {
-    val m = VM.current
+    val m = LocalModel.current
     var show by remember { mutableStateOf(false) }
     val l = Locale.forLanguageTag(m.get(key, m.defaultLang))
     Box {
         Act(
-            Tr(if (key == "ui") "Language" else "Speaking language") + " · " + l.getDisplayName(l)
+            tr(if (key == "ui") "Language" else "Speaking language") + " · " + l.getDisplayName(l)
         ) {
             show = true
         }
@@ -354,9 +354,9 @@ fun StudioUI(m: Model) {
                 val wide =
                     maxWidth >= 760.dp * scale.coerceAtLeast(1f) && maxHeight >= 520.dp * scale
                 CompositionLocalProvider(
-                    VM provides m,
-                    Wide provides wide,
-                    RecordAction provides record,
+                    LocalModel provides m,
+                    LocalWide provides wide,
+                    LocalRecordAction provides record,
                     LocalLayoutDirection provides
                         if (m.locale.language == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr,
                 ) {
@@ -482,7 +482,7 @@ fun Voice(m: Model) {
                 ?: run { m.message = "No matching command" }
         }
     Title("Voice commands")
-    Text(Tr("Your system speech service may send speech online. Only use it if you agree."))
+    Text(tr("Your system speech service may send speech online. Only use it if you agree."))
     Act("Tap to speak", true) {
         runCatching {
                 launcher.launch(
