@@ -58,7 +58,9 @@ The 19 runtime catalogs in app/src/main/assets ship with source. No translation 
 
 ## Release
 
-See [Amazon configuration](deliverables/AMAZON.md), [privacy](deliverables/PRIVACY.md) and [measurement definitions](deliverables/ANALYSIS.md). Do not distribute the unsigned binary. Confirm package ownership, brand, territory and signing policy with the publisher. Keep private keys outside this repository. See the Amazon configuration for the ignored release-only public PEM. Align the unsigned APK using Android build tools zipalign, use apksigner with the approved key and interactive password prompt, then verify the signed artifact and rerun device tests on that exact build. Archive the signer fingerprint, hash, SDK versions and rollback build. Do not use the debug key for a production release.
+See [Amazon configuration](deliverables/AMAZON.md), [privacy](deliverables/PRIVACY.md) and [measurement definitions](deliverables/ANALYSIS.md). Do not distribute the unsigned binary. Confirm package ownership, brand, territory and signing policy with the publisher. Keep private keys outside this repository. See the Amazon configuration for the ignored release-only public PEM.
+
+Follow the [publisher signing instructions](verification/AMAZON_PREFLIGHT.md#publisher-build) on the configured Windows profile. The signing script checks the reviewed input digest, refuses to overwrite an existing output and verifies the signed APK against the pinned publisher certificate. Rerun device tests on that exact artifact. Archive the signer fingerprint, hash, SDK versions and rollback build. Do not use the debug key for a production release.
 
 
 ## Release engineering

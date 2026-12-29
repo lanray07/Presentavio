@@ -7,6 +7,8 @@ local.properties
 *.keystore
 *.pem
 *.p12
+*.dpapi
+*.pfx
 .env
 .env.*
 !.env.example
