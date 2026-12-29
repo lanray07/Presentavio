@@ -1,6 +1,6 @@
 {
   "durationMs": 7200000,
-  "wallMs": 7201076,
+  "wallMs": 7201298,
   "checkpoints": 480,
   "bytes": 230400044,
   "frames": 360000,
@@ -13,8 +13,8 @@
     },
     {
       "elapsedSeconds": 75,
-      "pcmFrames": 3755,
-      "fileBytes": 2403244
+      "pcmFrames": 3760,
+      "fileBytes": 2406444
     },
     {
       "elapsedSeconds": 135,
@@ -38,23 +38,23 @@
     },
     {
       "elapsedSeconds": 375,
-      "pcmFrames": 18770,
-      "fileBytes": 12012844
+      "pcmFrames": 18775,
+      "fileBytes": 12016044
     },
     {
       "elapsedSeconds": 435,
-      "pcmFrames": 21775,
-      "fileBytes": 13936044
+      "pcmFrames": 21780,
+      "fileBytes": 13939244
     },
     {
       "elapsedSeconds": 495,
-      "pcmFrames": 24775,
-      "fileBytes": 15856044
+      "pcmFrames": 24780,
+      "fileBytes": 15859244
     },
     {
       "elapsedSeconds": 555,
-      "pcmFrames": 27780,
-      "fileBytes": 17779244
+      "pcmFrames": 27785,
+      "fileBytes": 17782444
     },
     {
       "elapsedSeconds": 615,
@@ -63,553 +63,553 @@
     },
     {
       "elapsedSeconds": 675,
-      "pcmFrames": 33785,
-      "fileBytes": 21622444
+      "pcmFrames": 33790,
+      "fileBytes": 21625644
     },
     {
       "elapsedSeconds": 735,
-      "pcmFrames": 36790,
-      "fileBytes": 23545644
+      "pcmFrames": 36795,
+      "fileBytes": 23548844
     },
     {
       "elapsedSeconds": 795,
-      "pcmFrames": 39790,
-      "fileBytes": 25465644
+      "pcmFrames": 39795,
+      "fileBytes": 25468844
     },
     {
       "elapsedSeconds": 855,
-      "pcmFrames": 42795,
-      "fileBytes": 27388844
+      "pcmFrames": 42800,
+      "fileBytes": 27392044
     },
     {
       "elapsedSeconds": 915,
-      "pcmFrames": 45795,
-      "fileBytes": 29308844
+      "pcmFrames": 45800,
+      "fileBytes": 29312044
     },
     {
-      "elapsedSeconds": 975,
-      "pcmFrames": 48800,
-      "fileBytes": 31232044
+      "elapsedSeconds": 976,
+      "pcmFrames": 48805,
+      "fileBytes": 31235244
     },
     {
-      "elapsedSeconds": 1035,
-      "pcmFrames": 51800,
-      "fileBytes": 33152044
+      "elapsedSeconds": 1036,
+      "pcmFrames": 51805,
+      "fileBytes": 33155244
     },
     {
       "elapsedSeconds": 1096,
-      "pcmFrames": 54805,
-      "fileBytes": 35075244
+      "pcmFrames": 54810,
+      "fileBytes": 35078444
     },
     {
       "elapsedSeconds": 1156,
-      "pcmFrames": 57805,
-      "fileBytes": 36995244
+      "pcmFrames": 57815,
+      "fileBytes": 37001644
     },
     {
       "elapsedSeconds": 1216,
-      "pcmFrames": 60810,
-      "fileBytes": 38918444
+      "pcmFrames": 60815,
+      "fileBytes": 38921644
     },
     {
       "elapsedSeconds": 1276,
-      "pcmFrames": 63815,
-      "fileBytes": 40841644
+      "pcmFrames": 63820,
+      "fileBytes": 40844844
     },
     {
       "elapsedSeconds": 1336,
-      "pcmFrames": 66815,
-      "fileBytes": 42761644
+      "pcmFrames": 66820,
+      "fileBytes": 42764844
     },
     {
-      "elapsedSeconds": 1396,
-      "pcmFrames": 69820,
-      "fileBytes": 44684844
+      "elapsedSeconds": 1394,
+      "pcmFrames": 69750,
+      "fileBytes": 44640044
     },
     {
-      "elapsedSeconds": 1456,
-      "pcmFrames": 72820,
-      "fileBytes": 46604844
+      "elapsedSeconds": 1454,
+      "pcmFrames": 72750,
+      "fileBytes": 46560044
     },
     {
-      "elapsedSeconds": 1516,
-      "pcmFrames": 75820,
-      "fileBytes": 48524844
+      "elapsedSeconds": 1515,
+      "pcmFrames": 75755,
+      "fileBytes": 48483244
     },
     {
-      "elapsedSeconds": 1574,
-      "pcmFrames": 78750,
-      "fileBytes": 50400044
+      "elapsedSeconds": 1575,
+      "pcmFrames": 78755,
+      "fileBytes": 50403244
     },
     {
-      "elapsedSeconds": 1634,
-      "pcmFrames": 81750,
-      "fileBytes": 52320044
+      "elapsedSeconds": 1635,
+      "pcmFrames": 81760,
+      "fileBytes": 52326444
     },
     {
       "elapsedSeconds": 1695,
-      "pcmFrames": 84755,
-      "fileBytes": 54243244
+      "pcmFrames": 84760,
+      "fileBytes": 54246444
     },
     {
       "elapsedSeconds": 1755,
-      "pcmFrames": 87755,
-      "fileBytes": 56163244
+      "pcmFrames": 87765,
+      "fileBytes": 56169644
     },
     {
       "elapsedSeconds": 1815,
-      "pcmFrames": 90760,
-      "fileBytes": 58086444
+      "pcmFrames": 90765,
+      "fileBytes": 58089644
     },
     {
       "elapsedSeconds": 1875,
-      "pcmFrames": 93760,
-      "fileBytes": 60006444
+      "pcmFrames": 93770,
+      "fileBytes": 60012844
     },
     {
       "elapsedSeconds": 1935,
-      "pcmFrames": 96765,
-      "fileBytes": 61929644
+      "pcmFrames": 96770,
+      "fileBytes": 61932844
     },
     {
       "elapsedSeconds": 1995,
-      "pcmFrames": 99765,
-      "fileBytes": 63849644
+      "pcmFrames": 99775,
+      "fileBytes": 63856044
     },
     {
       "elapsedSeconds": 2055,
-      "pcmFrames": 102770,
-      "fileBytes": 65772844
+      "pcmFrames": 102775,
+      "fileBytes": 65776044
     },
     {
       "elapsedSeconds": 2115,
-      "pcmFrames": 105770,
-      "fileBytes": 67692844
+      "pcmFrames": 105780,
+      "fileBytes": 67699244
     },
     {
       "elapsedSeconds": 2175,
-      "pcmFrames": 108775,
-      "fileBytes": 69616044
+      "pcmFrames": 108780,
+      "fileBytes": 69619244
     },
     {
       "elapsedSeconds": 2235,
-      "pcmFrames": 111775,
-      "fileBytes": 71536044
+      "pcmFrames": 111785,
+      "fileBytes": 71542444
     },
     {
       "elapsedSeconds": 2295,
-      "pcmFrames": 114780,
-      "fileBytes": 73459244
+      "pcmFrames": 114785,
+      "fileBytes": 73462444
     },
     {
       "elapsedSeconds": 2355,
-      "pcmFrames": 117780,
-      "fileBytes": 75379244
+      "pcmFrames": 117790,
+      "fileBytes": 75385644
     },
     {
       "elapsedSeconds": 2415,
-      "pcmFrames": 120785,
-      "fileBytes": 77302444
+      "pcmFrames": 120790,
+      "fileBytes": 77305644
     },
     {
       "elapsedSeconds": 2475,
-      "pcmFrames": 123785,
-      "fileBytes": 79222444
+      "pcmFrames": 123795,
+      "fileBytes": 79228844
     },
     {
       "elapsedSeconds": 2535,
-      "pcmFrames": 126790,
-      "fileBytes": 81145644
+      "pcmFrames": 126795,
+      "fileBytes": 81148844
     },
     {
       "elapsedSeconds": 2595,
-      "pcmFrames": 129790,
-      "fileBytes": 83065644
+      "pcmFrames": 129800,
+      "fileBytes": 83072044
     },
     {
       "elapsedSeconds": 2655,
-      "pcmFrames": 132795,
-      "fileBytes": 84988844
+      "pcmFrames": 132800,
+      "fileBytes": 84992044
     },
     {
       "elapsedSeconds": 2715,
-      "pcmFrames": 135795,
-      "fileBytes": 86908844
+      "pcmFrames": 135805,
+      "fileBytes": 86915244
     },
     {
-      "elapsedSeconds": 2775,
-      "pcmFrames": 138795,
-      "fileBytes": 88828844
+      "elapsedSeconds": 2776,
+      "pcmFrames": 138805,
+      "fileBytes": 88835244
     },
     {
-      "elapsedSeconds": 2835,
-      "pcmFrames": 141800,
-      "fileBytes": 90752044
+      "elapsedSeconds": 2836,
+      "pcmFrames": 141805,
+      "fileBytes": 90755244
     },
     {
-      "elapsedSeconds": 2895,
-      "pcmFrames": 144800,
-      "fileBytes": 92672044
+      "elapsedSeconds": 2896,
+      "pcmFrames": 144810,
+      "fileBytes": 92678444
     },
     {
       "elapsedSeconds": 2956,
-      "pcmFrames": 147805,
-      "fileBytes": 94595244
+      "pcmFrames": 147810,
+      "fileBytes": 94598444
     },
     {
       "elapsedSeconds": 3016,
-      "pcmFrames": 150805,
-      "fileBytes": 96515244
+      "pcmFrames": 150815,
+      "fileBytes": 96521644
     },
     {
       "elapsedSeconds": 3076,
-      "pcmFrames": 153810,
-      "fileBytes": 98438444
+      "pcmFrames": 153815,
+      "fileBytes": 98441644
     },
     {
       "elapsedSeconds": 3136,
-      "pcmFrames": 156810,
-      "fileBytes": 100358444
+      "pcmFrames": 156820,
+      "fileBytes": 100364844
     },
     {
       "elapsedSeconds": 3196,
-      "pcmFrames": 159810,
-      "fileBytes": 102278444
+      "pcmFrames": 159820,
+      "fileBytes": 102284844
     },
     {
-      "elapsedSeconds": 3256,
-      "pcmFrames": 162815,
-      "fileBytes": 104201644
+      "elapsedSeconds": 3254,
+      "pcmFrames": 162750,
+      "fileBytes": 104160044
     },
     {
-      "elapsedSeconds": 3316,
-      "pcmFrames": 165815,
-      "fileBytes": 106121644
+      "elapsedSeconds": 3314,
+      "pcmFrames": 165750,
+      "fileBytes": 106080044
     },
     {
-      "elapsedSeconds": 3376,
-      "pcmFrames": 168820,
-      "fileBytes": 108044844
+      "elapsedSeconds": 3374,
+      "pcmFrames": 168755,
+      "fileBytes": 108003244
     },
     {
-      "elapsedSeconds": 3436,
-      "pcmFrames": 171820,
-      "fileBytes": 109964844
+      "elapsedSeconds": 3435,
+      "pcmFrames": 171755,
+      "fileBytes": 109923244
     },
     {
-      "elapsedSeconds": 3496,
-      "pcmFrames": 174820,
-      "fileBytes": 111884844
+      "elapsedSeconds": 3495,
+      "pcmFrames": 174755,
+      "fileBytes": 111843244
     },
     {
-      "elapsedSeconds": 3554,
-      "pcmFrames": 177750,
-      "fileBytes": 113760044
+      "elapsedSeconds": 3555,
+      "pcmFrames": 177760,
+      "fileBytes": 113766444
     },
     {
       "elapsedSeconds": 3615,
-      "pcmFrames": 180750,
-      "fileBytes": 115680044
+      "pcmFrames": 180760,
+      "fileBytes": 115686444
     },
     {
       "elapsedSeconds": 3675,
-      "pcmFrames": 183755,
-      "fileBytes": 117603244
+      "pcmFrames": 183765,
+      "fileBytes": 117609644
     },
     {
       "elapsedSeconds": 3735,
-      "pcmFrames": 186755,
-      "fileBytes": 119523244
+      "pcmFrames": 186765,
+      "fileBytes": 119529644
     },
     {
       "elapsedSeconds": 3795,
-      "pcmFrames": 189755,
-      "fileBytes": 121443244
+      "pcmFrames": 189765,
+      "fileBytes": 121449644
     },
     {
       "elapsedSeconds": 3855,
-      "pcmFrames": 192760,
-      "fileBytes": 123366444
+      "pcmFrames": 192770,
+      "fileBytes": 123372844
     },
     {
       "elapsedSeconds": 3915,
-      "pcmFrames": 195760,
-      "fileBytes": 125286444
+      "pcmFrames": 195770,
+      "fileBytes": 125292844
     },
     {
       "elapsedSeconds": 3975,
-      "pcmFrames": 198765,
-      "fileBytes": 127209644
+      "pcmFrames": 198775,
+      "fileBytes": 127216044
     },
     {
       "elapsedSeconds": 4035,
-      "pcmFrames": 201765,
-      "fileBytes": 129129644
+      "pcmFrames": 201775,
+      "fileBytes": 129136044
     },
     {
       "elapsedSeconds": 4095,
-      "pcmFrames": 204765,
-      "fileBytes": 131049644
+      "pcmFrames": 204780,
+      "fileBytes": 131059244
     },
     {
       "elapsedSeconds": 4155,
-      "pcmFrames": 207770,
-      "fileBytes": 132972844
+      "pcmFrames": 207780,
+      "fileBytes": 132979244
     },
     {
       "elapsedSeconds": 4215,
-      "pcmFrames": 210770,
-      "fileBytes": 134892844
+      "pcmFrames": 210780,
+      "fileBytes": 134899244
     },
     {
       "elapsedSeconds": 4275,
-      "pcmFrames": 213770,
-      "fileBytes": 136812844
+      "pcmFrames": 213785,
+      "fileBytes": 136822444
     },
     {
       "elapsedSeconds": 4335,
-      "pcmFrames": 216775,
-      "fileBytes": 138736044
+      "pcmFrames": 216785,
+      "fileBytes": 138742444
     },
     {
       "elapsedSeconds": 4395,
-      "pcmFrames": 219775,
-      "fileBytes": 140656044
+      "pcmFrames": 219785,
+      "fileBytes": 140662444
     },
     {
       "elapsedSeconds": 4455,
-      "pcmFrames": 222780,
-      "fileBytes": 142579244
+      "pcmFrames": 222790,
+      "fileBytes": 142585644
     },
     {
       "elapsedSeconds": 4515,
-      "pcmFrames": 225780,
-      "fileBytes": 144499244
+      "pcmFrames": 225790,
+      "fileBytes": 144505644
     },
     {
       "elapsedSeconds": 4575,
-      "pcmFrames": 228785,
-      "fileBytes": 146422444
+      "pcmFrames": 228795,
+      "fileBytes": 146428844
     },
     {
       "elapsedSeconds": 4635,
-      "pcmFrames": 231785,
-      "fileBytes": 148342444
+      "pcmFrames": 231795,
+      "fileBytes": 148348844
     },
     {
       "elapsedSeconds": 4695,
-      "pcmFrames": 234785,
-      "fileBytes": 150262444
+      "pcmFrames": 234800,
+      "fileBytes": 150272044
     },
     {
       "elapsedSeconds": 4755,
-      "pcmFrames": 237790,
-      "fileBytes": 152185644
+      "pcmFrames": 237800,
+      "fileBytes": 152192044
     },
     {
       "elapsedSeconds": 4815,
-      "pcmFrames": 240790,
-      "fileBytes": 154105644
+      "pcmFrames": 240805,
+      "fileBytes": 154115244
     },
     {
-      "elapsedSeconds": 4875,
-      "pcmFrames": 243790,
-      "fileBytes": 156025644
+      "elapsedSeconds": 4876,
+      "pcmFrames": 243805,
+      "fileBytes": 156035244
     },
     {
-      "elapsedSeconds": 4935,
-      "pcmFrames": 246795,
-      "fileBytes": 157948844
+      "elapsedSeconds": 4936,
+      "pcmFrames": 246805,
+      "fileBytes": 157955244
     },
     {
-      "elapsedSeconds": 4995,
-      "pcmFrames": 249795,
-      "fileBytes": 159868844
+      "elapsedSeconds": 4996,
+      "pcmFrames": 249810,
+      "fileBytes": 159878444
     },
     {
-      "elapsedSeconds": 5055,
-      "pcmFrames": 252800,
-      "fileBytes": 161792044
+      "elapsedSeconds": 5056,
+      "pcmFrames": 252810,
+      "fileBytes": 161798444
     },
     {
       "elapsedSeconds": 5116,
-      "pcmFrames": 255800,
-      "fileBytes": 163712044
+      "pcmFrames": 255815,
+      "fileBytes": 163721644
     },
     {
       "elapsedSeconds": 5176,
-      "pcmFrames": 258805,
-      "fileBytes": 165635244
+      "pcmFrames": 258815,
+      "fileBytes": 165641644
     },
     {
       "elapsedSeconds": 5236,
-      "pcmFrames": 261805,
-      "fileBytes": 167555244
+      "pcmFrames": 261820,
+      "fileBytes": 167564844
     },
     {
       "elapsedSeconds": 5296,
-      "pcmFrames": 264805,
-      "fileBytes": 169475244
+      "pcmFrames": 264820,
+      "fileBytes": 169484844
     },
     {
       "elapsedSeconds": 5356,
-      "pcmFrames": 267810,
-      "fileBytes": 171398444
+      "pcmFrames": 267825,
+      "fileBytes": 171408044
     },
     {
-      "elapsedSeconds": 5416,
-      "pcmFrames": 270810,
-      "fileBytes": 173318444
+      "elapsedSeconds": 5414,
+      "pcmFrames": 270750,
+      "fileBytes": 173280044
     },
     {
-      "elapsedSeconds": 5476,
-      "pcmFrames": 273815,
-      "fileBytes": 175241644
+      "elapsedSeconds": 5474,
+      "pcmFrames": 273750,
+      "fileBytes": 175200044
     },
     {
-      "elapsedSeconds": 5536,
-      "pcmFrames": 276815,
-      "fileBytes": 177161644
+      "elapsedSeconds": 5535,
+      "pcmFrames": 276755,
+      "fileBytes": 177123244
     },
     {
-      "elapsedSeconds": 5596,
-      "pcmFrames": 279820,
-      "fileBytes": 179084844
+      "elapsedSeconds": 5595,
+      "pcmFrames": 279755,
+      "fileBytes": 179043244
     },
     {
-      "elapsedSeconds": 5656,
-      "pcmFrames": 282820,
-      "fileBytes": 181004844
+      "elapsedSeconds": 5655,
+      "pcmFrames": 282760,
+      "fileBytes": 180966444
     },
     {
-      "elapsedSeconds": 5714,
-      "pcmFrames": 285750,
-      "fileBytes": 182880044
+      "elapsedSeconds": 5715,
+      "pcmFrames": 285760,
+      "fileBytes": 182886444
     },
     {
       "elapsedSeconds": 5775,
-      "pcmFrames": 288750,
-      "fileBytes": 184800044
+      "pcmFrames": 288765,
+      "fileBytes": 184809644
     },
     {
       "elapsedSeconds": 5835,
-      "pcmFrames": 291750,
-      "fileBytes": 186720044
+      "pcmFrames": 291765,
+      "fileBytes": 186729644
     },
     {
       "elapsedSeconds": 5895,
-      "pcmFrames": 294755,
-      "fileBytes": 188643244
+      "pcmFrames": 294770,
+      "fileBytes": 188652844
     },
     {
       "elapsedSeconds": 5955,
-      "pcmFrames": 297755,
-      "fileBytes": 190563244
+      "pcmFrames": 297770,
+      "fileBytes": 190572844
     },
     {
       "elapsedSeconds": 6015,
-      "pcmFrames": 300760,
-      "fileBytes": 192486444
+      "pcmFrames": 300770,
+      "fileBytes": 192492844
     },
     {
       "elapsedSeconds": 6075,
-      "pcmFrames": 303760,
-      "fileBytes": 194406444
+      "pcmFrames": 303775,
+      "fileBytes": 194416044
     },
     {
       "elapsedSeconds": 6135,
-      "pcmFrames": 306765,
-      "fileBytes": 196329644
+      "pcmFrames": 306775,
+      "fileBytes": 196336044
     },
     {
       "elapsedSeconds": 6195,
-      "pcmFrames": 309765,
-      "fileBytes": 198249644
+      "pcmFrames": 309780,
+      "fileBytes": 198259244
     },
     {
       "elapsedSeconds": 6255,
-      "pcmFrames": 312770,
-      "fileBytes": 200172844
+      "pcmFrames": 312780,
+      "fileBytes": 200179244
     },
     {
       "elapsedSeconds": 6315,
-      "pcmFrames": 315770,
-      "fileBytes": 202092844
+      "pcmFrames": 315785,
+      "fileBytes": 202102444
     },
     {
       "elapsedSeconds": 6375,
-      "pcmFrames": 318775,
-      "fileBytes": 204016044
+      "pcmFrames": 318785,
+      "fileBytes": 204022444
     },
     {
       "elapsedSeconds": 6435,
-      "pcmFrames": 321775,
-      "fileBytes": 205936044
+      "pcmFrames": 321790,
+      "fileBytes": 205945644
     },
     {
       "elapsedSeconds": 6495,
-      "pcmFrames": 324780,
-      "fileBytes": 207859244
+      "pcmFrames": 324790,
+      "fileBytes": 207865644
     },
     {
       "elapsedSeconds": 6555,
-      "pcmFrames": 327780,
-      "fileBytes": 209779244
+      "pcmFrames": 327795,
+      "fileBytes": 209788844
     },
     {
       "elapsedSeconds": 6615,
-      "pcmFrames": 330780,
-      "fileBytes": 211699244
+      "pcmFrames": 330795,
+      "fileBytes": 211708844
     },
     {
       "elapsedSeconds": 6675,
-      "pcmFrames": 333785,
-      "fileBytes": 213622444
+      "pcmFrames": 333800,
+      "fileBytes": 213632044
     },
     {
       "elapsedSeconds": 6735,
-      "pcmFrames": 336785,
-      "fileBytes": 215542444
+      "pcmFrames": 336800,
+      "fileBytes": 215552044
     },
     {
       "elapsedSeconds": 6795,
-      "pcmFrames": 339790,
-      "fileBytes": 217465644
+      "pcmFrames": 339805,
+      "fileBytes": 217475244
     },
     {
-      "elapsedSeconds": 6855,
-      "pcmFrames": 342790,
-      "fileBytes": 219385644
+      "elapsedSeconds": 6856,
+      "pcmFrames": 342805,
+      "fileBytes": 219395244
     },
     {
-      "elapsedSeconds": 6915,
-      "pcmFrames": 345795,
-      "fileBytes": 221308844
+      "elapsedSeconds": 6916,
+      "pcmFrames": 345805,
+      "fileBytes": 221315244
     },
     {
-      "elapsedSeconds": 6975,
-      "pcmFrames": 348795,
-      "fileBytes": 223228844
+      "elapsedSeconds": 6976,
+      "pcmFrames": 348810,
+      "fileBytes": 223238444
     },
     {
-      "elapsedSeconds": 7035,
-      "pcmFrames": 351800,
-      "fileBytes": 225152044
+      "elapsedSeconds": 7036,
+      "pcmFrames": 351810,
+      "fileBytes": 225158444
     },
     {
-      "elapsedSeconds": 7095,
-      "pcmFrames": 354800,
-      "fileBytes": 227072044
+      "elapsedSeconds": 7096,
+      "pcmFrames": 354815,
+      "fileBytes": 227081644
     },
     {
       "elapsedSeconds": 7156,
-      "pcmFrames": 357800,
-      "fileBytes": 228992044
+      "pcmFrames": 357815,
+      "fileBytes": 229001644
     }
   ],
   "status": "PASS",
   "version": "1.2.6",
-  "apkSha256": "a004618bd3253637c1e1ced9be14ba4a3e23acd2079c1dc5a56caf82dd49266e",
+  "apkSha256": "77b48c2760efadc5b2325f82cf0ba4ba654a6762c83ac1fa5e8d174897f9fa97",
   "pageBytes": 4096,
   "api": 28,
   "device": "Amazon KFTRWI, physical microphone, AudioRecord, 16 kHz mono PCM.",

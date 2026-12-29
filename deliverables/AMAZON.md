@@ -24,7 +24,7 @@ The proposed English display title “Presentavio – Speech & Presentation Coac
 
 [Amazon international distribution](https://developer.amazon.com/docs/app-submission/distribute-your-app-internationally.html) separates listing tabs, language declarations and target countries. Do not infer territorial availability from these files. The existing draft had all available countries selected. Confirm this distribution scope with the publisher. Confirm marketplace-specific IAP restrictions, including Mexico, in the current console before selecting regions.
 
-[Amazon image and copy rules](https://developer.amazon.com/docs/app-submission/add-store-listing-information.html) permit 3–10 tablet screenshots and include 1280 × 800 and 1920 × 1200. The two icon exports are 114 and 512 pixels. Use raw captures as review references. The framed masters are alternate marketing drafts. Recapture on actual Fire hardware without the Android emulator taskbar before submission. The store summary and long-copy checks use 2,000 bytes and 4,000 characters. Locale and policy review remain outstanding.
+[Amazon image and copy rules](https://developer.amazon.com/docs/app-submission/add-store-listing-information.html) permit 3–10 tablet screenshots and include 1280 × 800 and 1920 × 1200. The two icon exports are 114 and 512 pixels. Use raw captures as review references. The framed masters are alternate marketing drafts. The current [Fire galleries](store-assets/fire) use app-window captures from a physical KFTRWI. See the [Amazon preflight](../verification/AMAZON_PREFLIGHT.md) for the uploaded selection. The store summary and long-copy checks use 2,000 bytes and 4,000 characters. Locale and policy review remain outstanding.
 
 ## Billing
 

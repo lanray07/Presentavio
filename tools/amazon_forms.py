@@ -70,7 +70,7 @@ field("Release", "Version", "1.2.6", "Build")
 field("Release", "Reviewer instructions", "No login required. Create a script and open the teleprompter. Test manual scrolling. Start a practice recording, allow microphone access, speak, stop and replay the take. Deny microphone access to check the manual controls. Review the saved take and delete it. Use an authorized Amazon test account for purchase and restore testing.")
 field("Release", "Release date", "", "Publisher")
 field("Release", "Binary", "Hold for publisher signing and successful Amazon purchase tests. Verify the embedded public key against the Presentavio pin.", "Review")
-field("Release", "Images", "Use brand-assets/icon114.png and icon512.png. Review the eight screenshots per locale and replace emulator captures with verified Fire images before upload.", "Review")
+field("Release", "Images", "Both icons and six Fire tablet screenshots per supported gallery were saved. See store-assets/fire for original captures and the Amazon preflight report for locale mappings.", "Review")
 
 # Keep store identity and the sandbox fixture in sync without treating its price as approved.
 build_fields = {name: value for _, _, name, value, status in rows if status == "Build"}

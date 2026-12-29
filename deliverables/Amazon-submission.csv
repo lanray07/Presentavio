@@ -300,4 +300,4 @@ Release,,Version,1.2.6,Build
 Release,,Reviewer instructions,"No login required. Create a script and open the teleprompter. Test manual scrolling. Start a practice recording, allow microphone access, speak, stop and replay the take. Deny microphone access to check the manual controls. Review the saved take and delete it. Use an authorized Amazon test account for purchase and restore testing.",Draft
 Release,,Release date,,Publisher
 Release,,Binary,Hold for publisher signing and successful Amazon purchase tests. Verify the embedded public key against the Presentavio pin.,Review
-Release,,Images,Use brand-assets/icon114.png and icon512.png. Review the eight screenshots per locale and replace emulator captures with verified Fire images before upload.,Review
+Release,,Images,Both icons and six Fire tablet screenshots per supported gallery were saved. See store-assets/fire for original captures and the Amazon preflight report for locale mappings.,Review
