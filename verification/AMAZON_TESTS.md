@@ -18,22 +18,41 @@ See [installation and file format](https://developer.amazon.com/docs/in-app-purc
 4. Exercise each case with a fresh tester state as appropriate. Save the build hash, Fire model, Fire OS version and redacted evidence. Never archive raw production receipts.
 5. Disable sandbox with `adb shell setprop debug.amazon.sandboxmode none`. Restore the previous catalog. Before Live App Testing, supply the public AppstoreAuthenticationKey.pem from the matching application, register the ENTITLED product, check the intended territories and obtain publisher authorization.
 
-| Scenario | Expected observation | Device status |
+## Failure and recovery checks on 29 December 2026
+
+**Fire OS sandbox.** App Tester on the KFTRWI used the previous debug build with the English model and x86 libraries removed to fit available storage. The executable DEX hashes matched the full debug APK. The following cases used the simulator’s US account and the Presentavio entitlement only.
+
+- Forced product failure hid the price and showed Store unavailable. Forced checkout failure showed Purchase not completed and left the offer available. ALREADY_PURCHASED for a cancelled entitlement initiated reconciliation and displayed No purchase found.
+- Force-stopped Presentavio while the sandbox checkout was open, completed the simulated order in App Tester and relaunched. Premium returned automatically. The receipt subsequently showed FULFILLED.
+- A failed user lookup preserved cached Premium and reported Store unavailable. A switch to GB combined with a failed purchase update cleared US access. Restoring default responses and the US marketplace restored Premium.
+- Saved a temporary script, cancelled only that new test entitlement, reopened the saved title and body, and verified a further restore showed No purchase found. Both simulated purchases in this sequence are now cancelled. The temporary app was removed. API responses, marketplace, sandbox property, tester overlay permission and the original catalog were restored.
+
+**Scripted Android tests.** [StoreDeviceTest](../app/src/androidTest/java/com/presentavio/StoreDeviceTest.kt) passed six tests on a 16 KiB emulator. A test service supplies SDK model objects to the same Store callbacks and Android preferences used by the candidate. It never contacts Amazon. It covers unavailable SKU, failed checkout, pending then approved, already-owned reconciliation, duplicate receipts, multiple pages including failed final pages, revocation, offline restart, changed marketplace and interrupted fulfilment. A failed fulfilment call was retried on the next reconciliation and suppressed after success. This tests a synchronous exception, not a lost acknowledgement after the SDK returns.
+
+To repeat on an isolated Android test device, install the debug and Android test APKs and run:
+
+```sh
+adb shell am instrument -w -e class com.presentavio.StoreDeviceTest com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+Amazon’s [App Tester response list](https://developer.amazon.com/docs/in-app-purchasing/iap-app-tester-user-guide) does not provide pending, forced pagination or fulfilment interruption controls. These cases are marked separately. No real purchases or refunds were made. A distributed Amazon build and real service connectivity remain separate checks.
+
+| Scenario | Expected observation | Result and environment |
 |---|---|---|
-| Unknown SKU or failed lookup | No enabled purchase with guessed price | NOT TESTED |
+| Unknown SKU or failed lookup | No enabled purchase with guessed price | PASS Fire failed lookup and scripted missing SKU |
 | Localized product | Button matches store price exactly | PASS in simulated USD marketplace |
-| Cancel or failure | No new grant, existing data retained | PASS for cancellation only |
-| Pending | Access waits for approved receipt | NOT TESTED |
+| Cancel or failure | No new grant, existing data retained | PASS Fire cancellation and failure |
+| Pending | Access waits for approved receipt | PASS scripted Android callbacks |
 | Approved | Premium available after persistence, fulfilment follows | PASS for access and FULFILLED status |
-| Duplicate / already owned | Same access, no duplicate grant | NOT TESTED |
-| Interrupted checkout | Restore reconciles on resume | NOT TESTED |
+| Duplicate / already owned | Same access, no duplicate grant | PASS Fire revoked ownership check and scripted duplicate grants |
+| Interrupted checkout | Restore reconciles on resume | PASS Fire process death during checkout |
 | Reinstall and restore | Active receipt restores access | PASS automatic and manual |
-| Multi-page restore | No change until final successful page | NOT TESTED |
-| Offline with previous entitlement | Cached access survives temporary outage | NOT TESTED |
-| Account / marketplace switch | Old grants cleared after identity refresh | PASS for account switch in US, marketplace change untested |
-| Refund / revocation | Free tier retained, no records erased | PASS for sandbox entitlement loss and cold restore, retention untested |
+| Multi-page restore | No change until final successful page | PASS scripted Android callbacks |
+| Offline with previous entitlement | Cached access survives temporary outage | PASS Fire failed lookup and scripted offline restart |
+| Account / marketplace switch | Old grants cleared after identity refresh | PASS Fire account and marketplace switches |
+| Refund / revocation | Free tier retained, no records erased | PASS Fire revocation, script retention and cold restore |
 | Restore without purchases | No grant, explanatory message | PASS |
-| Fulfilment interruption | Retry on later reconciliation | NOT TESTED |
+| Fulfilment interruption | Retry on later reconciliation | PASS scripted Android service exception and retry |
 
 A local receipt cache cannot detect a changed account before a successful user response. The store session requires separate review of receipt verification, tampering resistance and offline policy before commercial rollout.
 

@@ -1,0 +1,133 @@
+{
+  "model": "KFTRWI",
+  "benchmark": "tools/fire-check.ps1 -Sustained",
+  "windowSeconds": 60,
+  "slowAboveNs": 16666667,
+  "baselineCommit": "1e10381",
+  "omitted": [
+    "assets/en.zip",
+    "lib/x86_64/"
+  ],
+  "runs": {
+    "A": {
+      "build": "original",
+      "testApkSha256": "13a34d867af57b1572e0e8704aeeb6c03169734ae5d86446f2dcf00ab95601c2",
+      "windows": [
+        {
+          "frames": 3599,
+          "over16ms": 0,
+          "p50us": 9390,
+          "p95us": 11521,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3599,
+          "over16ms": 6,
+          "p50us": 9364,
+          "p95us": 11382,
+          "lost": 0,
+          "gaps25ms": 1
+        },
+        {
+          "frames": 3600,
+          "over16ms": 0,
+          "p50us": 9528,
+          "p95us": 11560,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ]
+    },
+    "B": {
+      "build": "candidate",
+      "testApkSha256": "1f01ca08c5a139d6f283d14851091d3598d0a15f50a90a28e9f9c869ed76e969",
+      "windows": [
+        {
+          "frames": 3597,
+          "over16ms": 336,
+          "p50us": 9539,
+          "p95us": 26503,
+          "lost": 0,
+          "gaps25ms": 2
+        },
+        {
+          "frames": 3600,
+          "over16ms": 0,
+          "p50us": 9470,
+          "p95us": 11444,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3601,
+          "over16ms": 0,
+          "p50us": 9380,
+          "p95us": 11165,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ]
+    },
+    "C": {
+      "build": "candidate",
+      "testApkSha256": "1f01ca08c5a139d6f283d14851091d3598d0a15f50a90a28e9f9c869ed76e969",
+      "windows": [
+        {
+          "frames": 3597,
+          "over16ms": 3597,
+          "p50us": 26216,
+          "p95us": 28059,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3601,
+          "over16ms": 3601,
+          "p50us": 26078,
+          "p95us": 28005,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 3600,
+          "p50us": 26174,
+          "p95us": 28008,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ]
+    },
+    "D": {
+      "build": "original",
+      "testApkSha256": "13a34d867af57b1572e0e8704aeeb6c03169734ae5d86446f2dcf00ab95601c2",
+      "windows": [
+        {
+          "frames": 3598,
+          "over16ms": 0,
+          "p50us": 9515,
+          "p95us": 11570,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3601,
+          "over16ms": 3,
+          "p50us": 9360,
+          "p95us": 11420,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 0,
+          "p50us": 9416,
+          "p95us": 11398,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ]
+    }
+  }
+}

@@ -36,6 +36,37 @@ class LayoutDeviceTest {
         rule.onNodeWithTag("reader-page").assertIsDisplayed()
     }
 
+    @Test fun phaseRemainsAccessibleWithoutResizingScript() {
+        val saved = rule.runOnIdle { m.get("target") to m.get("warning") }
+        try {
+            rule.runOnIdle {
+                m.put("target", "4")
+                m.put("warning", "2")
+            }
+            showReader("Opening line")
+            rule.onNodeWithText("Start").performClick()
+            fun waitForPhase(name: String) {
+                rule.waitUntil(8000) {
+                    rule.onAllNodesWithText(name).fetchSemanticsNodes().size == 1
+                }
+                rule.onNodeWithText(name).assertIsDisplayed()
+            }
+            waitForPhase("Within target")
+            val page = rule.onNodeWithTag("reader-page")
+            val bounds = page.fetchSemanticsNode().boundsInRoot
+            for (name in listOf("Approaching target", "Target reached", "Over target")) {
+                waitForPhase(name)
+                assertEquals(bounds, page.fetchSemanticsNode().boundsInRoot)
+            }
+        } finally {
+            rule.runOnIdle {
+                m.running = false
+                m.put("target", saved.first)
+                m.put("warning", saved.second)
+            }
+        }
+    }
+
     @Test fun clockSemanticsTrackPlaybackAndLocale() {
         rule.runOnIdle { m.put("countdown", "0") }
         showReader("Opening line")

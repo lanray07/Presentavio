@@ -138,7 +138,9 @@ public final class ReleaseSmoke extends Instrumentation {
         while(SystemClock.elapsedRealtime()<end) {
             AccessibilityNodeInfo node=find(ui.getRootInActiveWindow(),label,label==null ? new int[]{2}:null);
             if(node!=null) return node;
-            if ("Teleprompter".equals(label) || "Continue".equals(label)) {
+            // Continue is in the first panel. Scrolling while the accessibility
+            // tree loads can move it out of view before the first successful read.
+            if ("Teleprompter".equals(label)) {
                 scrollForm(ui.getRootInActiveWindow());
                 SystemClock.sleep(500);
             }

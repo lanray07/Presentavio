@@ -44,8 +44,53 @@ class Ledger(private val account: String) {
     }
 }
 
-class Store(private val app: Application) : PurchasingListener {
-    private val cache = app.getSharedPreferences("store", 0)
+/** Only this adapter contacts Amazon. Tests supply callbacks to the real store below. */
+internal interface PurchaseService {
+    fun prepare(listener: PurchasingListener)
+    fun user(): RequestId
+    fun products(): RequestId
+    fun updates(reset: Boolean): RequestId
+    fun purchase(): RequestId
+    fun fulfill(id: String)
+}
+
+private class AmazonService(private val app: Application) : PurchaseService {
+    private var registered = false
+
+    override fun prepare(listener: PurchasingListener) {
+        val tester =
+            BuildConfig.DEBUG &&
+                runCatching {
+                        app.packageManager.getPackageInfo("com.amazon.sdktestclient", 0)
+                    }
+                    .isSuccess
+        if (!tester) {
+            app.assets.open("AppstoreAuthenticationKey.pem").use {
+                require(it.read() != -1)
+            }
+            app.packageManager.getPackageInfo("com.amazon.venezia", 0)
+        }
+        if (!registered) {
+            PurchasingService.registerListener(app, listener)
+            registered = true
+        }
+    }
+
+    override fun user(): RequestId = PurchasingService.getUserData()
+    override fun products(): RequestId = PurchasingService.getProductData(setOf(SKU))
+    override fun updates(reset: Boolean): RequestId = PurchasingService.getPurchaseUpdates(reset)
+    override fun purchase(): RequestId = PurchasingService.purchase(SKU)
+    override fun fulfill(id: String) {
+        PurchasingService.notifyFulfillment(id, FulfillmentResult.FULFILLED)
+    }
+}
+
+class Store internal constructor(
+    private val cache: android.content.SharedPreferences,
+    private val service: PurchaseService,
+) : PurchasingListener {
+    constructor(app: Application) : this(app.getSharedPreferences("store", 0), AmazonService(app))
+
     private var account = cache.getString("account", null)
     private var market = cache.getString("market", null)
     private var identity: RequestId? = null
@@ -54,7 +99,6 @@ class Store(private val app: Application) : PurchasingListener {
     private var purchase: RequestId? = null
     private var ledger: Ledger? = null
     private var requestedRestore = false
-    private var registered = false
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private val timeout = Runnable { unavailable() }
     var premium by mutableStateOf(!account.isNullOrBlank() && cache.getBoolean("active", false))
@@ -90,23 +134,8 @@ class Store(private val app: Application) : PurchasingListener {
         price = ""
         requestedRestore = manual
         runCatching {
-                val tester =
-                    BuildConfig.DEBUG &&
-                        runCatching {
-                                app.packageManager.getPackageInfo("com.amazon.sdktestclient", 0)
-                            }
-                            .isSuccess
-                if (!tester) {
-                    app.assets.open("AppstoreAuthenticationKey.pem").use {
-                        require(it.read() != -1)
-                    }
-                    app.packageManager.getPackageInfo("com.amazon.venezia", 0)
-                }
-                if (!registered) {
-                    PurchasingService.registerListener(app, this)
-                    registered = true
-                }
-                identity = PurchasingService.getUserData()
+                service.prepare(this)
+                identity = service.user()
                 main.postDelayed(timeout, 45000)
             }
             .onFailure { unavailable() }
@@ -117,7 +146,7 @@ class Store(private val app: Application) : PurchasingListener {
         buying = true
         status = ""
         runCatching {
-                val id = PurchasingService.purchase(SKU)
+                val id = service.purchase()
                 purchase = id
                 // Never grant on timeout. Reconcile an interrupted flow from the store.
                 main.postDelayed(
@@ -168,9 +197,9 @@ class Store(private val app: Application) : PurchasingListener {
             market = user.marketplace
         }
         runCatching {
-                catalog = PurchasingService.getProductData(setOf(SKU))
+                catalog = service.products()
                 ledger = Ledger(id)
-                updates = PurchasingService.getPurchaseUpdates(true)
+                updates = service.updates(true)
             }
             .onFailure { unavailable() }
     }
@@ -232,7 +261,7 @@ class Store(private val app: Application) : PurchasingListener {
                 val complete =
                     ledger!!.page(r.userData.userId, r.receipts.map { it.grant() }, r.hasMore())
                 if (complete == null) {
-                    updates = PurchasingService.getPurchaseUpdates(false)
+                    updates = service.updates(false)
                     return
                 }
                 ledger = null
@@ -266,7 +295,7 @@ class Store(private val app: Application) : PurchasingListener {
                 else -> ""
             }
         for (id in ids - sent) {
-            runCatching { PurchasingService.notifyFulfillment(id, FulfillmentResult.FULFILLED) }
+            runCatching { service.fulfill(id) }
                 .onSuccess {
                     sent.add(id)
                     val saved = cache.edit().putStringSet("fulfilled", sent.toSet()).commit()

@@ -54,10 +54,18 @@ The [reader candidate](READER_PERFORMANCE.md) retains version 1.2.6 and code 15.
 
 All 55 JVM tests and 19 Python tests passed. Both release variants passed lint without warnings, SDK diagnostics, profile and target-specific native checks. Catalog, report, migration, screenshot and submission draft checks passed. The 16 KiB emulator passed 17 core, two review, five layout, three large-font, eight speech-pack, scroll progress and 120-second muted recording checks. The optimized test build loaded the Amazon API and decoded speech. The physical sandbox scenarios used the uploaded revision’s debug APK before the motion change. The two-hour recording evidence also predates the motion change.
 
+## Fire pacing and purchase checks on 29 December 2026
+
+This source revision has not replaced the Amazon 1.2.6 (15) draft. The [Fire comparison](READER_PERFORMANCE.md) uses optimized, test-signed packages. The [purchase report](AMAZON_TESTS.md) distinguishes App Tester scenarios on the physical tablet from scripted callbacks on the new Android build. No real transactions took place.
+
+- Both release builds passed lint without warnings, SDK warning checks, compiled profile checks, manifest and Amazon key checks and native library checks. The main APK passed 16 KiB ZIP alignment. The separate 32-bit package targets 4 KiB devices.
+- Passed 58 JVM and 19 Python tests, populated database migrations, 10 report checks, 19 language catalogs with 694 entries each, 19 metadata files, 152 raw screenshots and compositions, and 226 draft fields. Asset checks cover the existing files. Visual review of the new reader remains open.
+- The 16 KiB emulator passed six store, 17 core, two review, six layout, eight pack, three large-font and one 120-second muted recording test. The optimized build loaded the Amazon API and decoded offline speech. Scrolling advanced 3,132 pixels in 36 seconds, but all 749 frames exceeded the deadline on the software renderer. The prior physical two-hour recording predates this revision.
+
 ## Remaining gates
 
 1. Review all declarations and confirm the public contact and distribution settings. For a fresh build, install the public PEM as described in [Amazon configuration](../deliverables/AMAZON.md). Keep private signing credentials out of source control.
-2. Complete outstanding [purchase cases](../deliverables/AMAZON_TESTS.md), including failure injection, marketplace changes and interrupted fulfilment. The physical sandbox passed account switching and simulated refund revocation. Verify the Amazon-distributed release separately before commercial rollout.
+2. Verify purchases and restores on the Amazon-distributed release and review receipt validation and offline access before commercial rollout. The [sandbox and scripted cases](../deliverables/AMAZON_TESTS.md) are complete.
 3. Confirm publisher details, public privacy disclosures, rights, translations, speech quality and current Fire screenshots. Test notification appearance, TalkBack and data transfer behavior on target devices.
 4. Retain the publisher’s export assessment and test the signed candidate across the intended Fire models before a separate submission decision.
 

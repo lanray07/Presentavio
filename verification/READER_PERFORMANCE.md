@@ -1,5 +1,28 @@
 # Fire tablet reader follow-up
 
+## Repeat Fire comparison on 29 December 2026
+
+Benchmarked the original Amazon draft revision (1e10381) against four iterations on one KFTRWI running Fire OS 7.3.3.1. Each group ran original, candidate, candidate, original. Adjacent groups share a single boundary baseline run, so the rows must not be pooled as independent trials. The reader ran a 180-sentence synthetic script at manual speed after warmup. Each install measured three 60-second windows with Android FrameMetrics. P50 and P95 are medians of six window percentiles, in milliseconds. Slow means above 16,666,667 ns. The gaps count intended refresh timestamps separated by more than 25 ms. Lost counts missing callbacks.
+
+Storage prevented repeated full installs in the preceding comparison. These tests used identical omissions on both sides. Only the English speech model, x86_64 libraries and obsolete signing metadata were removed before alignment and test signing. DEX hashes were checked against each optimized APK. The baseline retained the original reader code, and all four iterations included the eight-frame motion filter. These timings exclude recording and recognition. Only complete runs were counted. Onboarding automation occasionally missed Continue before measurement. Those attempts were retried after package cleanup.
+
+| Build | Slow per run | Frames | Slow | Rate | P50 | P95 | Gaps | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Original](fire-phase.json) | 9 / 7 | 21,598 | 16 | 0.0741% | 9.476 | 11.508 | 0 | 0 |
+| [Premeasured labels](fire-phase.json) | 10,799 / 1 | 21,598 | 10,800 | 50.0046% | 17.707 | 19.341 | 0 | 0 |
+| [Original](fire-pacing.json) | 7 / 6 | 21,597 | 13 | 0.0602% | 9.435 | 11.512 | 1 | 0 |
+| [Skip displacement](fire-pacing.json) | 10,798 / 57 | 21,597 | 10,855 | 50.2616% | 17.738 | 19.361 | 1 | 0 |
+| [Original](fire-recovery.json) | 6 / 3 | 21,597 | 9 | 0.0417% | 9.403 | 11.470 | 1 | 0 |
+| [Wait after slow swaps](fire-recovery.json) | 336 / 10,798 | 21,596 | 11,134 | 51.5558% | 17.808 | 27.254 | 2 | 0 |
+| [Original](fire-final.json) | 3 / 10 | 21,598 | 13 | 0.0602% | 9.421 | 11.448 | 0 | 0 |
+| [Final reader](fire-final.json) | 0 / 4 | 21,598 | 4 | 0.0185% | 8.933 | 10.876 | 0 | 0 |
+
+The final pair recorded nine fewer slow frames across equal samples, a 69% relative reduction in these runs. The small counts and variability across earlier experiments limit confidence in the effect size. The last two installs used an updated setup helper that waits for Continue without scrolling. Timing code and warmup were unchanged.
+
+The warning, target and overtime labels are premeasured for single-section playback, with accessibility text drawn from the same localized layout. The first candidate suffered a sustained wait of about 13 ms per frame in buffer swaps on one run. Skipping a displacement still requested the next frame. Delaying after a slow swap missed waits accumulated in graphics command issue. These trials are retained above.
+
+The final reader starts the status row before continuous movement on Amazon devices. At approximately 60 Hz it watches for eight consecutive frames taking at least 20 ms with at least 10 ms spent issuing graphics commands or swapping buffers. When the remaining work is below one frame interval it waits 34 ms before requesting the next refresh. This trades a possible visible pause for clearing sustained queue delays. The cooldown is 750 ms with up to three interventions per playback session. Timing samples stay in memory. These measurements cannot establish perceived smoothness or generalize to other tablets.
+
 ## Motion candidate after the Amazon draft
 
 The reader now averages the last eight frame intervals with a running sum, carrying any fractional nanoseconds forward. A 50 ms interruption after stable 60 Hz scrolling previously fed 25 ms of motion into the first recovery frame. The new peak is 20.83 ms. That halves the excess movement above the normal 16.67 ms step. Normal timing resumes after eight frames. Alternating 14 and 19 ms refresh intervals produce a steady 16.5 ms step after warmup. These are deterministic motion tests, separate from rendering costs.

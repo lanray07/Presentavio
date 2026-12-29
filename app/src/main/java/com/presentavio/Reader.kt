@@ -1,6 +1,8 @@
 package com.presentavio
 
 import android.os.SystemClock
+import android.view.FrameMetrics
+import android.view.Window
 import androidx.activity.compose.*
 import androidx.activity.result.contract.ActivityResultContracts.*
 import androidx.compose.foundation.*
@@ -13,6 +15,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
@@ -146,6 +150,35 @@ private class ReaderPosition(val character: Int = -1, val inset: Float = 0f) {
     }
 }
 
+// Pre-layout localized phase labels so warning and overtime transitions only
+// redraw this label. They must not remeasure the moving script or controls.
+@Composable
+private fun ReaderPhase(phase: State<String>) {
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.copy(
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.primary,
+    )
+    val labels = listOf("Within target", "Approaching target", "Target reached", "Over target")
+    val translations = labels.map { tr(it) }
+    val layouts = remember(measurer, style, translations) {
+        labels.zip(translations).associate { (key, value) ->
+            key to measurer.measure(value, style = style, softWrap = false)
+        }
+    }
+    val density = LocalDensity.current
+    Canvas(
+        Modifier.size(
+            with(density) { layouts.values.maxOf { it.size.width }.toDp() },
+            with(density) { layouts.values.maxOf { it.size.height }.toDp() },
+        ).semantics { text = layouts.getValue(phase.value).layoutInput.text }
+    ) {
+        val label = layouts.getValue(phase.value)
+        val x = if (layoutDirection == LayoutDirection.Rtl) size.width - label.size.width else 0f
+        drawText(label, topLeft = androidx.compose.ui.geometry.Offset(x, 0f))
+    }
+}
+
 @Composable
 fun Reader(m: Model) {
     val e = m.selected
@@ -203,24 +236,54 @@ fun Reader(m: Model) {
     val preparing by remember(prep) { derivedStateOf { elapsed < prep } }
     val started by remember { derivedStateOf { clock.longValue > 0 } }
     val warning = m.get("warning", "15").toIntOrNull() ?: 15
-    val state by remember(active, target, warning) {
+    val phase = remember(active, target, warning) {
         derivedStateOf { timerState(active.value, target, warning) }
     }
     val view = LocalView.current
     var alerted by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(state) {
-        if (state in listOf("Target reached", "Over target") && !alerted && m.capture == null) {
-            alerted = true
-            if (m.get("vibrate") == "1")
-                view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
-            if (m.get("beep") == "1") view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+    LaunchedEffect(phase) {
+        snapshotFlow { phase.value }.collect { state ->
+            if ((state == "Target reached" || state == "Over target") && !alerted && m.capture == null) {
+                alerted = true
+                if (m.get("vibrate") == "1")
+                    view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+                if (m.get("beep") == "1") view.playSoundEffect(android.view.SoundEffectConstants.CLICK)
+            }
         }
     }
     val segments = remember(e?.meta) { e?.parts().orEmpty() }
     val running = m.running
-    LaunchedEffect(running, align, prep, e?.id) {
+    val window = LocalActivity.current?.window
+    val pacing = remember(window, running, align, e?.id) {
+        if (running && e != null && align == null && window != null &&
+            android.os.Build.MANUFACTURER.equals("Amazon", ignoreCase = true)
+        ) ReaderBufferPacing() else null
+    }
+    DisposableEffect(window, pacing) {
+        if (window == null || pacing == null) return@DisposableEffect onDispose {}
+        // Both the listener and automatic scroll run on the main thread.
+        // Keep the measurements local and outside Compose snapshot state.
+        val listener = Window.OnFrameMetricsAvailableListener { _, metrics, _ ->
+            pacing.observe(
+                metrics.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP),
+                metrics.getMetric(FrameMetrics.TOTAL_DURATION),
+                metrics.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION),
+                metrics.getMetric(FrameMetrics.SWAP_BUFFERS_DURATION),
+            )
+        }
+        window.addOnFrameMetricsAvailableListener(listener, android.os.Handler(android.os.Looper.getMainLooper()))
+        onDispose { window.removeOnFrameMetricsAvailableListener(listener) }
+    }
+    LaunchedEffect(running, align, prep, e?.id, pacing) {
         if (running) {
             val origin = SystemClock.elapsedRealtime() - clock.longValue
+            // Show and lay out the status row before continuous playback begins.
+            // Keep the timer anchored to Start, including this initial layout.
+            if (pacing != null && clock.longValue == 0L && prep == 0L) {
+                clock.longValue = 1L
+                withFrameNanos { }
+                delay(34)
+            }
             // Keep a single scroll mutation until a gesture takes priority. A drag cancels
             // only the child, so hands-free scrolling can resume when the gesture finishes.
             while (isActive) {
@@ -250,6 +313,10 @@ fun Reader(m: Model) {
                             }
                             val pixels = motion.advance(speed * density, delta)
                             if (pixels > 0) scrollBy(pixels.toFloat())
+                            // Simply skipping scrollBy still schedules a frame through
+                            // Compose. Give the renderer two refreshes to drain.
+                            // ReaderMotion spreads deferred travel over eight frames.
+                            if (pacing?.yieldRefresh(frame) == true) delay(34)
                         }
                     }
                 }.join()
@@ -320,7 +387,9 @@ fun Reader(m: Model) {
                 Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Label(if (preparing) "Preparation" else state)
+                if (preparing) Label("Preparation")
+                else if (segments.isEmpty()) ReaderPhase(phase)
+                else Label(phase.value)
                 if (segments.isNotEmpty()) {
                     val activeMs = active.value
                     val current = currentSection(segments.map { it.seconds }, activeMs)

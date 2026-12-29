@@ -4,6 +4,49 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReaderMotionTest {
+    @Test fun queueRecoveryIsBoundedAndRequiresSustainedBackpressure() {
+        val pacing = ReaderBufferPacing()
+        var time = 1_000_000_000L
+        fun frame(total: Long = 26_000_000L, swap: Long = 13_000_000L): Boolean {
+            time += 16_666_667L
+            pacing.observe(time, total, 3_000_000L, swap)
+            return pacing.yieldRefresh(time + 33_333_334L)
+        }
+        repeat(200) { assertFalse(frame(9_000_000L, 2_000_000L)) }
+        repeat(20) { assertFalse(frame(31_000_000L, 11_000_000L)) }
+        repeat(7) { assertFalse(frame()) }
+        assertFalse(frame(12_000_000L, 3_000_000L))
+        repeat(3) {
+            repeat(7) { assertFalse(frame()) }
+            assertTrue(frame())
+            repeat(40) { assertFalse(frame()) }
+            time += 3_000_000_000L
+            assertFalse(frame())
+        }
+        repeat(240) { assertFalse(frame()) }
+    }
+
+    @Test fun staleOrLowRefreshMetricsDoNotDelayScrolling() {
+        val pacing = ReaderBufferPacing()
+        var time = 1_000_000_000L
+        for (period in listOf(33_333_333L, 11_111_111L, 8_333_333L, 16_666_667L)) {
+            repeat(30) {
+                time += period
+                pacing.observe(time, 26_000_000L, 3_000_000L, 13_000_000L)
+                val delay = if (period == 16_666_667L) 100_000_000L else period
+                assertFalse(pacing.yieldRefresh(time + delay))
+            }
+        }
+    }
+
+    @Test fun rendererCanBlockBeforeSwap() {
+        val pacing = ReaderBufferPacing()
+        val frame = 16_666_667L
+        repeat(10) { pacing.observe((it + 1) * frame, 26_000_000L, 14_000_000L, 2_000_000L) }
+        assertTrue(pacing.yieldRefresh(12 * frame))
+        assertFalse(pacing.yieldRefresh(13 * frame))
+    }
+
     @Test fun isolatedStallIsRepaidEvenlyInEightFrames() {
         val motion = ReaderMotion()
         val frame = 16_666_667L

@@ -1,6 +1,39 @@
 package com.presentavio
 
 /**
+ * Detect a backed-up buffer queue on a 60 Hz reader. Ignore isolated stalls,
+ * missed vsyncs and slow UI work. Fire OS can spend the wait issuing commands
+ * or swapping buffers. Limit retries if the compositor never catches up.
+ */
+internal class ReaderBufferPacing {
+    private var last = 0L
+    private var consecutive = 0
+    private var retryAfter = 0L
+    private var recoveries = 0
+
+    fun observe(vsync: Long, total: Long, commands: Long, swap: Long) {
+        val interval = vsync - last
+        last = vsync
+        val wait = maxOf(commands, swap)
+        if (interval !in 15_000_000L..18_000_000L || vsync < retryAfter ||
+            total < 20_000_000L || wait < 10_000_000L || total - wait >= 16_666_667L
+        ) {
+            consecutive = 0
+        } else if (consecutive < 8) {
+            consecutive++
+        }
+    }
+
+    fun yieldRefresh(frame: Long): Boolean {
+        if (consecutive < 8 || recoveries >= 3 || frame - last !in 0L..60_000_000L) return false
+        consecutive = 0
+        recoveries++
+        retryAfter = frame + 750_000_000L
+        return true
+    }
+}
+
+/**
  * Smooth irregular animation timestamps without accumulating an unbounded
  * catch-up jump. Each scroll gesture gets its own filter, so a pause, drag or
  * reflow cannot carry time into the next automatic movement.
