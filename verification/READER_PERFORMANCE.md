@@ -1,5 +1,18 @@
 # Fire tablet reader follow-up
 
+## Motion candidate after the Amazon draft
+
+The reader now averages the last eight frame intervals with a running sum, carrying any fractional nanoseconds forward. A 50 ms interruption after stable 60 Hz scrolling previously fed 25 ms of motion into the first recovery frame. The new peak is 20.83 ms. That halves the excess movement above the normal 16.67 ms step. Normal timing resumes after eight frames. Alternating 14 and 19 ms refresh intervals produce a steady 16.5 ms step after warmup. These are deterministic motion tests, separate from rendering costs.
+
+On a single KFTRWI running Fire OS 7.3.3.1, each full optimized test APK used the same 180-sentence script. The release APKs and their test-signed counterparts matched by file content outside META-INF. Each run measured three 60-second windows after warmup. The table uses the median of window percentiles. The [raw timings](fire-motion.json) include hashes and frame counts. Fire OS rejected the repeat baseline install for insufficient storage. The comparison covers one baseline and two candidate runs.
+
+| Build | Windows | Frames | Over 16.67 ms | Rate | P50 ms | P95 ms | Gaps over 25 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 3 | 10,799 | 5 | 0.046% | 9.383 | 11.359 | 0 |
+| Motion candidate | 6 | 21,598 | 14 | 0.065% | 9.451 | 11.457 | 0 |
+
+The filter controls the size of catch-up steps. These short samples do not establish a reduction in rendering time or perceived jitter. No frame callbacks were lost. Further testing should cover lower-end tablets and simultaneous recording. The software-rendered emulator advanced 3,890 pixels in 36.03 seconds, with 2,004 of 2,005 frames over budget.
+
 ## Sustained reading on the full 1.2.6 APK
 
 The reader now accumulates fractional movement before dispatching whole pixels and removes a nested graphics layer inside the scrolling text. The scroll container still handles gestures and clipping. A JVM test tracks distance to within half a pixel over 7,200 irregular frames at each of three speeds.

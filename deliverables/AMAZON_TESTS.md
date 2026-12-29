@@ -4,6 +4,10 @@
 
 The first restore displayed “No purchase found”. Cancelling the App Tester dialog left access locked. Get Item showed an order confirmation and Premium unlocked. Manual restore showed “Purchase restored”. Low storage initially prevented reinstall. A later full install succeeded without removing personal files. The fresh app showed Premium automatically and manual restore succeeded again. Test checkout and restore used the debug build only. No receipt IDs or user IDs are retained here.
 
+**Account switch and revocation follow-up on the same build.** The original US tester account restored Premium on a fresh install. With the app still running, switching to Amazon User 2 removed Premium automatically. Restore purchases displayed “No purchase found”. Switching back to Amazon User 1 restored Premium. The entry for `com.presentavio.studio` and `presentavio_premium_lifetime` showed FULFILLED. Cancelling just this entry under Manage Transactions changed it to CANCELED. The running app returned to the purchase price on resume. Restore reported no purchase both immediately and after a force-stop and cold start. The simulated receipt remains cancelled on User 1.
+
+This exercises the [App Tester cancellation path](https://developer.amazon.com/docs/in-app-purchasing/iap-app-tester-user-guide) for a refunded entitlement. It does not move money, test settlement, switch a real Amazon account or demonstrate revocation while disconnected. No content was seeded for this test, so retention across revocation still needs a separate check.
+
 Removed the temporary app, reset the tester overlay permission to default, restored the original sandbox property and verified the previous catalog by SHA-256. The simulated purchase can persist in App Tester across reinstalls. Use a fresh tester state for a negative restore test.
 
 See [installation and file format](https://developer.amazon.com/docs/in-app-purchasing/iap-install-and-configure-app-tester) and [App Tester guide](https://developer.amazon.com/docs/in-app-purchasing/iap-app-tester-user-guide).
@@ -20,14 +24,14 @@ See [installation and file format](https://developer.amazon.com/docs/in-app-purc
 | Localized product | Button matches store price exactly | PASS in simulated USD marketplace |
 | Cancel or failure | No new grant, existing data retained | PASS for cancellation only |
 | Pending | Access waits for approved receipt | NOT TESTED |
-| Approved | Premium available after persistence, fulfilment follows | PASS for access, fulfilment unverified |
+| Approved | Premium available after persistence, fulfilment follows | PASS for access and FULFILLED status |
 | Duplicate / already owned | Same access, no duplicate grant | NOT TESTED |
 | Interrupted checkout | Restore reconciles on resume | NOT TESTED |
 | Reinstall and restore | Active receipt restores access | PASS automatic and manual |
 | Multi-page restore | No change until final successful page | NOT TESTED |
 | Offline with previous entitlement | Cached access survives temporary outage | NOT TESTED |
-| Account / marketplace switch | Old grants cleared after identity refresh | NOT TESTED |
-| Refund / revocation | Free tier retained, no records erased | NOT TESTED |
+| Account / marketplace switch | Old grants cleared after identity refresh | PASS for account switch in US, marketplace change untested |
+| Refund / revocation | Free tier retained, no records erased | PASS for sandbox entitlement loss and cold restore, retention untested |
 | Restore without purchases | No grant, explanatory message | PASS |
 | Fulfilment interruption | Retry on later reconciliation | NOT TESTED |
 

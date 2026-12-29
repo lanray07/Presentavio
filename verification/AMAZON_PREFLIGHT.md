@@ -6,7 +6,7 @@
 - All 15 Amazon description slots showed Complete after reloading. The [worksheet](../deliverables/Amazon-submission.html) and [CSV](../deliverables/Amazon-submission.csv) cover 19 project locales. Use en-GB for en-IN and es-419 for es-MX. The other 13 are direct locale matches. The supported language checklist has 11 matching options. Both tablet icons were saved.
 - The rating questionnaire showed Complete. Academic, user-generated content and personal information were marked Yes. The app has private scripts and recordings, no public feed and no Presentavio accounts. Deletion is available in the app. There is no account-based deletion service.
 - The privacy questionnaire showed Saved for review. The draft identifies Amazon user IDs, purchase history, voice recordings, user-generated content and documents for app functionality. Reopening confirmed Yes for collection, App functionality and No for third-party transfer for each of those five categories.
-- The one-time entitlement `presentavio_premium_lifetime` showed Ready to Submit. The draft includes the U.S. title and description, both icons and a £4.99 base price with automatic conversion. Confirm regional prices and availability. The optional reviewer text did not persist on reload. Keep the worksheet copy for the final review.
+- The one-time entitlement `presentavio_premium_lifetime` showed Ready to Submit. The draft includes the U.S. title and description, both icons and a £4.99 base price with automatic conversion. Confirm regional prices and availability. A separate console tab confirmed the exact 332-character reviewer instructions and the publisher-confirmed export certification were saved. Release Tracks showed Not Submitted.
 
 ### Privacy review
 
@@ -23,7 +23,7 @@ A fresh install of the same APK produced [152 app-window PNGs](../deliverables/s
 
 All 11 Amazon tablet galleries were verified after reload with both icons and six screenshots each. The uploaded set uses 01, 05, 04, 06, 03 and 07. The direct galleries are en-US, en-GB, en-AU, es-ES, de-DE, fr-FR, it-IT, ja-JP and pt-BR. English for India uses en-GB and Spanish for Mexico uses es-419. Amazon offered description fields but no separate tablet galleries for nl-NL, pl-PL, pt-PT and sv-SE.
 
-## Checks on the current build
+## Checks on the uploaded build
 
 - Both optimized builds and the debug and instrumentation APKs assembled. 51 JVM tests passed. Full Android lint reported zero errors and zero warnings on both the default and legacy releases. The Linux CI script now checks both XML reports and rejects warnings. The recorder and import checks keep their original space thresholds and count only immediately available bytes. Purchase persistence checks the result of synchronous commits. SDK log checks found no Amazon verifier warnings.
 - Checked both packaged release manifests, launcher, version, exact permissions, Android 12+ cloud and device-transfer exclusions, older Android backup flags, cleartext flag and Amazon receiver permission. The bundled English model matched its pinned digest. Native libraries and ZIP alignment passed for the default 16 KiB and legacy 4 KiB targets. The public key in both unsigned release APKs matched the fingerprint of the Presentavio console download. The debug build remains keyless.
@@ -48,11 +48,17 @@ The production APK SHA-256 is `432dd7f5e635e6549a2e57cbd80c470916f2c34478afc6621
 
 On the configured Windows publisher profile, load env.ps1 and run `./tools/sign-release.ps1 -UnsignedApk PATH -ExpectedSHA256 REVIEWED_INPUT_HASH -OutputApk NEW_PATH` from the repository root. The script reads the PKCS12 and Windows-protected password from the private Presentavio directory under .android/signing. Retain the same key for updates. A copy of the protected password still depends on the Windows profile. Arrange separate secure portable recovery before retiring that profile.
 
+## Local motion candidate
+
+The [reader candidate](READER_PERFORMANCE.md) retains version 1.2.6 and code 15. The existing Amazon draft still points to the original signed APK above. Do not confuse the two builds. The separately signed candidate passed the certificate, manifest, model, ZIP and native library checks. Its SHA-256 is `0d9a55f06c28bd61a1c80fd74caffe442db045b0ea4641b49e2a82b2932331f2`. The production-signed candidate was checked locally. Physical measurements used test signatures.
+
+All 55 JVM tests and 19 Python tests passed. Both release variants passed lint without warnings, SDK diagnostics, profile and target-specific native checks. Catalog, report, migration, screenshot and submission draft checks passed. The 16 KiB emulator passed 17 core, two review, five layout, three large-font, eight speech-pack, scroll progress and 120-second muted recording checks. The optimized test build loaded the Amazon API and decoded speech. The physical sandbox scenarios used the uploaded revision’s debug APK before the motion change. The two-hour recording evidence also predates the motion change.
+
 ## Remaining gates
 
 1. Review all declarations and confirm the public contact and distribution settings. For a fresh build, install the public PEM as described in [Amazon configuration](../deliverables/AMAZON.md). Keep private signing credentials out of source control.
-2. Complete outstanding [purchase cases](../deliverables/AMAZON_TESTS.md), including account changes, failed requests and revocation. Verify the Amazon-distributed release separately before commercial rollout.
+2. Complete outstanding [purchase cases](../deliverables/AMAZON_TESTS.md), including failure injection, marketplace changes and interrupted fulfilment. The physical sandbox passed account switching and simulated refund revocation. Verify the Amazon-distributed release separately before commercial rollout.
 3. Confirm publisher details, public privacy disclosures, rights, translations, speech quality and current Fire screenshots. Test notification appearance, TalkBack and data transfer behavior on target devices.
-4. Review export compliance including encryption, recheck reviewer notes and test the signed candidate across the intended Fire models before a separate submission decision.
+4. Retain the publisher’s export assessment and test the signed candidate across the intended Fire models before a separate submission decision.
 
 Use `python tools/amazon_forms.py --check` to validate the committed drafts without rewriting them. Set ANDROID_HOME and run `python tools/check_apk.py --require-key PATH_TO_APK` for the production manifest, model and public key fingerprint checks.

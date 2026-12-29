@@ -4,6 +4,24 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReaderMotionTest {
+    @Test fun isolatedStallIsRepaidEvenlyInEightFrames() {
+        val motion = ReaderMotion()
+        val frame = 16_666_667L
+        repeat(8) { motion.step(frame) }
+        val steps = List(8) { motion.step(if (it == 0) 50_000_000L else frame) }
+        assertTrue(steps.all { it in 20_833_333L..20_833_334L })
+        assertEquals(7 * frame + 50_000_000L, steps.sum())
+        assertEquals(frame, motion.step(frame))
+    }
+
+    @Test fun alternatingRefreshJitterDoesNotModulateReadingSpeed() {
+        val motion = ReaderMotion()
+        repeat(240) {
+            val delta = motion.step(if (it % 2 == 0) 14_000_000L else 19_000_000L)
+            if (it >= 8) assertEquals(16_500_000L, delta)
+        }
+    }
+
     @Test fun fractionalTravelSkipsIdleFramesWithoutDrift() {
         for (speed in listOf(5f, 34f, 127.5f)) {
             val motion = ReaderMotion()

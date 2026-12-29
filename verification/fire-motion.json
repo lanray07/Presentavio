@@ -1,0 +1,99 @@
+{
+  "model": "KFTRWI",
+  "baselineCommit": "1e10381",
+  "benchmark": "tools/fire-check.ps1 -Sustained",
+  "windowSeconds": 60,
+  "slowAboveNs": 16666667,
+  "runs": {
+    "A": {
+      "build": "baseline",
+      "testApkSha256": "4822d7b709601409b53368d024108745a75c3c4b18f83c79f3aa67219074ceac",
+      "windows": [
+        {
+          "frames": 3598,
+          "over16ms": 0,
+          "p50us": 9383,
+          "p95us": 11357,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3601,
+          "over16ms": 5,
+          "p50us": 9382,
+          "p95us": 11416,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 0,
+          "p50us": 9412,
+          "p95us": 11359,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ]
+    },
+    "B": {
+      "build": "candidate",
+      "testApkSha256": "dd47920cd60e1ea7d2d0c3b417624bd796aa3f4249006cebb41eb19aae45b4af",
+      "windows": [
+        {
+          "frames": 3599,
+          "over16ms": 0,
+          "p50us": 9504,
+          "p95us": 11501,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 7,
+          "p50us": 9566,
+          "p95us": 11596,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 1,
+          "p50us": 9457,
+          "p95us": 11530,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ]
+    },
+    "C": {
+      "build": "candidate",
+      "testApkSha256": "dd47920cd60e1ea7d2d0c3b417624bd796aa3f4249006cebb41eb19aae45b4af",
+      "windows": [
+        {
+          "frames": 3599,
+          "over16ms": 0,
+          "p50us": 9353,
+          "p95us": 11325,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 6,
+          "p50us": 9439,
+          "p95us": 11412,
+          "lost": 0,
+          "gaps25ms": 0
+        },
+        {
+          "frames": 3600,
+          "over16ms": 0,
+          "p50us": 9446,
+          "p95us": 11400,
+          "lost": 0,
+          "gaps25ms": 0
+        }
+      ]
+    }
+  }
+}

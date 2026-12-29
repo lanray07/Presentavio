@@ -39,6 +39,27 @@ class BillingTest {
     }
 
     @Test
+    fun refundSurvivesReplayAndColdRestore() {
+        val refunded = g.copy(cancelled = true)
+        val update = Ledger("buyer")
+        assertNull(update.page("buyer", listOf(g), true))
+        assertEquals(emptySet<String>(), update.page("buyer", listOf(refunded, refunded), false))
+        assertEquals(emptySet<String>(), Ledger("buyer").page("buyer", listOf(refunded), false))
+        assertEquals(emptySet<String>(), Ledger("buyer").page("buyer", emptyList(), false))
+    }
+
+    @Test
+    fun accountSwitchDuringRestoreCannotTransferOwnership() {
+        val pending = Ledger("buyer")
+        assertNull(pending.page("buyer", listOf(g), true))
+        assertThrows(IllegalArgumentException::class.java) {
+            pending.page("second", emptyList(), false)
+        }
+        assertEquals(emptySet<String>(), Ledger("second").page("second", emptyList(), false))
+        assertEquals(setOf(g.id), Ledger("buyer").page("buyer", listOf(g), false))
+    }
+
+    @Test
     fun repurchase() {
         val l = Ledger("u")
         assertNull(l.page("u", listOf(g), true))
