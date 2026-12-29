@@ -1,0 +1,643 @@
+{
+  "durationMs": 7200000,
+  "wallMs": 7200813,
+  "checkpoints": 480,
+  "bytes": 230400044,
+  "frames": 360000,
+  "observedPssRangeKB": [
+    112783,
+    115806
+  ],
+  "samples": [
+    {
+      "elapsedSeconds": 17,
+      "pcmFrames": 420,
+      "fileBytes": 268844,
+      "processPssKB": 112783
+    },
+    {
+      "elapsedSeconds": 77,
+      "pcmFrames": 3450,
+      "fileBytes": 2208044
+    },
+    {
+      "elapsedSeconds": 137,
+      "pcmFrames": 6460,
+      "fileBytes": 4134444
+    },
+    {
+      "elapsedSeconds": 198,
+      "pcmFrames": 9470,
+      "fileBytes": 6060844
+    },
+    {
+      "elapsedSeconds": 258,
+      "pcmFrames": 12500,
+      "fileBytes": 8000044
+    },
+    {
+      "elapsedSeconds": 319,
+      "pcmFrames": 15515,
+      "fileBytes": 9929644,
+      "processPssKB": 113651
+    },
+    {
+      "elapsedSeconds": 380,
+      "pcmFrames": 18570,
+      "fileBytes": 11884844
+    },
+    {
+      "elapsedSeconds": 440,
+      "pcmFrames": 21595,
+      "fileBytes": 13820844
+    },
+    {
+      "elapsedSeconds": 501,
+      "pcmFrames": 24615,
+      "fileBytes": 15753644
+    },
+    {
+      "elapsedSeconds": 561,
+      "pcmFrames": 27630,
+      "fileBytes": 17683244
+    },
+    {
+      "elapsedSeconds": 621,
+      "pcmFrames": 30655,
+      "fileBytes": 19619244,
+      "processPssKB": 114184
+    },
+    {
+      "elapsedSeconds": 682,
+      "pcmFrames": 33680,
+      "fileBytes": 21555244
+    },
+    {
+      "elapsedSeconds": 742,
+      "pcmFrames": 36695,
+      "fileBytes": 23484844
+    },
+    {
+      "elapsedSeconds": 803,
+      "pcmFrames": 39710,
+      "fileBytes": 25414444
+    },
+    {
+      "elapsedSeconds": 863,
+      "pcmFrames": 42740,
+      "fileBytes": 27353644
+    },
+    {
+      "elapsedSeconds": 923,
+      "pcmFrames": 45750,
+      "fileBytes": 29280044,
+      "processPssKB": 114192
+    },
+    {
+      "elapsedSeconds": 984,
+      "pcmFrames": 48795,
+      "fileBytes": 31228844
+    },
+    {
+      "elapsedSeconds": 1044,
+      "pcmFrames": 51805,
+      "fileBytes": 33155244
+    },
+    {
+      "elapsedSeconds": 1105,
+      "pcmFrames": 54820,
+      "fileBytes": 35084844
+    },
+    {
+      "elapsedSeconds": 1165,
+      "pcmFrames": 57835,
+      "fileBytes": 37014444
+    },
+    {
+      "elapsedSeconds": 1225,
+      "pcmFrames": 60850,
+      "fileBytes": 38944044,
+      "processPssKB": 114172
+    },
+    {
+      "elapsedSeconds": 1286,
+      "pcmFrames": 63885,
+      "fileBytes": 40886444
+    },
+    {
+      "elapsedSeconds": 1346,
+      "pcmFrames": 66900,
+      "fileBytes": 42816044
+    },
+    {
+      "elapsedSeconds": 1406,
+      "pcmFrames": 69910,
+      "fileBytes": 44742444
+    },
+    {
+      "elapsedSeconds": 1467,
+      "pcmFrames": 72925,
+      "fileBytes": 46672044
+    },
+    {
+      "elapsedSeconds": 1527,
+      "pcmFrames": 75940,
+      "fileBytes": 48601644,
+      "processPssKB": 114248
+    },
+    {
+      "elapsedSeconds": 1588,
+      "pcmFrames": 78995,
+      "fileBytes": 50556844
+    },
+    {
+      "elapsedSeconds": 1648,
+      "pcmFrames": 82005,
+      "fileBytes": 52483244
+    },
+    {
+      "elapsedSeconds": 1709,
+      "pcmFrames": 85020,
+      "fileBytes": 54412844
+    },
+    {
+      "elapsedSeconds": 1769,
+      "pcmFrames": 88025,
+      "fileBytes": 56336044
+    },
+    {
+      "elapsedSeconds": 1829,
+      "pcmFrames": 91040,
+      "fileBytes": 58265644,
+      "processPssKB": 115626
+    },
+    {
+      "elapsedSeconds": 1890,
+      "pcmFrames": 94085,
+      "fileBytes": 60214444
+    },
+    {
+      "elapsedSeconds": 1950,
+      "pcmFrames": 97095,
+      "fileBytes": 62140844
+    },
+    {
+      "elapsedSeconds": 2010,
+      "pcmFrames": 100100,
+      "fileBytes": 64064044
+    },
+    {
+      "elapsedSeconds": 2070,
+      "pcmFrames": 103110,
+      "fileBytes": 65990444
+    },
+    {
+      "elapsedSeconds": 2131,
+      "pcmFrames": 106120,
+      "fileBytes": 67916844,
+      "processPssKB": 115560
+    },
+    {
+      "elapsedSeconds": 2191,
+      "pcmFrames": 109150,
+      "fileBytes": 69856044
+    },
+    {
+      "elapsedSeconds": 2251,
+      "pcmFrames": 112160,
+      "fileBytes": 71782444
+    },
+    {
+      "elapsedSeconds": 2311,
+      "pcmFrames": 115165,
+      "fileBytes": 73705644
+    },
+    {
+      "elapsedSeconds": 2372,
+      "pcmFrames": 118175,
+      "fileBytes": 75632044
+    },
+    {
+      "elapsedSeconds": 2432,
+      "pcmFrames": 121185,
+      "fileBytes": 77558444,
+      "processPssKB": 115806
+    },
+    {
+      "elapsedSeconds": 2492,
+      "pcmFrames": 124205,
+      "fileBytes": 79491244
+    },
+    {
+      "elapsedSeconds": 2553,
+      "pcmFrames": 127220,
+      "fileBytes": 81420844
+    },
+    {
+      "elapsedSeconds": 2613,
+      "pcmFrames": 130225,
+      "fileBytes": 83344044
+    },
+    {
+      "elapsedSeconds": 2673,
+      "pcmFrames": 133215,
+      "fileBytes": 85257644
+    },
+    {
+      "elapsedSeconds": 2733,
+      "pcmFrames": 136250,
+      "fileBytes": 87200044,
+      "processPssKB": 115446
+    },
+    {
+      "elapsedSeconds": 2794,
+      "pcmFrames": 139275,
+      "fileBytes": 89136044
+    },
+    {
+      "elapsedSeconds": 2854,
+      "pcmFrames": 142285,
+      "fileBytes": 91062444
+    },
+    {
+      "elapsedSeconds": 2914,
+      "pcmFrames": 145295,
+      "fileBytes": 92988844
+    },
+    {
+      "elapsedSeconds": 2974,
+      "pcmFrames": 148305,
+      "fileBytes": 94915244
+    },
+    {
+      "elapsedSeconds": 3034,
+      "pcmFrames": 151315,
+      "fileBytes": 96841644,
+      "processPssKB": 114550
+    },
+    {
+      "elapsedSeconds": 3095,
+      "pcmFrames": 154350,
+      "fileBytes": 98784044
+    },
+    {
+      "elapsedSeconds": 3156,
+      "pcmFrames": 157375,
+      "fileBytes": 100720044
+    },
+    {
+      "elapsedSeconds": 3216,
+      "pcmFrames": 160390,
+      "fileBytes": 102649644
+    },
+    {
+      "elapsedSeconds": 3276,
+      "pcmFrames": 163400,
+      "fileBytes": 104576044
+    },
+    {
+      "elapsedSeconds": 3336,
+      "pcmFrames": 166410,
+      "fileBytes": 106502444,
+      "processPssKB": 114744
+    },
+    {
+      "elapsedSeconds": 3397,
+      "pcmFrames": 169450,
+      "fileBytes": 108448044
+    },
+    {
+      "elapsedSeconds": 3457,
+      "pcmFrames": 172460,
+      "fileBytes": 110374444
+    },
+    {
+      "elapsedSeconds": 3518,
+      "pcmFrames": 175470,
+      "fileBytes": 112300844
+    },
+    {
+      "elapsedSeconds": 3578,
+      "pcmFrames": 178495,
+      "fileBytes": 114236844
+    },
+    {
+      "elapsedSeconds": 3638,
+      "pcmFrames": 181505,
+      "fileBytes": 116163244,
+      "processPssKB": 115637
+    },
+    {
+      "elapsedSeconds": 3699,
+      "pcmFrames": 184535,
+      "fileBytes": 118102444
+    },
+    {
+      "elapsedSeconds": 3759,
+      "pcmFrames": 187550,
+      "fileBytes": 120032044
+    },
+    {
+      "elapsedSeconds": 3819,
+      "pcmFrames": 190560,
+      "fileBytes": 121958444
+    },
+    {
+      "elapsedSeconds": 3880,
+      "pcmFrames": 193570,
+      "fileBytes": 123884844
+    },
+    {
+      "elapsedSeconds": 3940,
+      "pcmFrames": 196575,
+      "fileBytes": 125808044,
+      "processPssKB": 114758
+    },
+    {
+      "elapsedSeconds": 4000,
+      "pcmFrames": 199600,
+      "fileBytes": 127744044
+    },
+    {
+      "elapsedSeconds": 4060,
+      "pcmFrames": 202610,
+      "fileBytes": 129670444
+    },
+    {
+      "elapsedSeconds": 4121,
+      "pcmFrames": 205625,
+      "fileBytes": 131600044
+    },
+    {
+      "elapsedSeconds": 4181,
+      "pcmFrames": 208640,
+      "fileBytes": 133529644
+    },
+    {
+      "elapsedSeconds": 4242,
+      "pcmFrames": 211675,
+      "fileBytes": 135472044,
+      "processPssKB": 114731
+    },
+    {
+      "elapsedSeconds": 4302,
+      "pcmFrames": 214665,
+      "fileBytes": 137385644
+    },
+    {
+      "elapsedSeconds": 4362,
+      "pcmFrames": 217715,
+      "fileBytes": 139337644
+    },
+    {
+      "elapsedSeconds": 4423,
+      "pcmFrames": 220720,
+      "fileBytes": 141260844
+    },
+    {
+      "elapsedSeconds": 4483,
+      "pcmFrames": 223735,
+      "fileBytes": 143190444
+    },
+    {
+      "elapsedSeconds": 4543,
+      "pcmFrames": 226750,
+      "fileBytes": 145120044,
+      "processPssKB": 114539
+    },
+    {
+      "elapsedSeconds": 4604,
+      "pcmFrames": 229775,
+      "fileBytes": 147056044
+    },
+    {
+      "elapsedSeconds": 4664,
+      "pcmFrames": 232790,
+      "fileBytes": 148985644
+    },
+    {
+      "elapsedSeconds": 4724,
+      "pcmFrames": 235805,
+      "fileBytes": 150915244
+    },
+    {
+      "elapsedSeconds": 4784,
+      "pcmFrames": 238815,
+      "fileBytes": 152841644
+    },
+    {
+      "elapsedSeconds": 4845,
+      "pcmFrames": 241820,
+      "fileBytes": 154764844,
+      "processPssKB": 115204
+    },
+    {
+      "elapsedSeconds": 4905,
+      "pcmFrames": 244840,
+      "fileBytes": 156697644
+    },
+    {
+      "elapsedSeconds": 4965,
+      "pcmFrames": 247850,
+      "fileBytes": 158624044
+    },
+    {
+      "elapsedSeconds": 5026,
+      "pcmFrames": 250890,
+      "fileBytes": 160569644
+    },
+    {
+      "elapsedSeconds": 5086,
+      "pcmFrames": 253900,
+      "fileBytes": 162496044
+    },
+    {
+      "elapsedSeconds": 5146,
+      "pcmFrames": 256910,
+      "fileBytes": 164422444,
+      "processPssKB": 115102
+    },
+    {
+      "elapsedSeconds": 5207,
+      "pcmFrames": 259930,
+      "fileBytes": 166355244
+    },
+    {
+      "elapsedSeconds": 5267,
+      "pcmFrames": 262935,
+      "fileBytes": 168278444
+    },
+    {
+      "elapsedSeconds": 5327,
+      "pcmFrames": 265945,
+      "fileBytes": 170204844
+    },
+    {
+      "elapsedSeconds": 5387,
+      "pcmFrames": 268955,
+      "fileBytes": 172131244
+    },
+    {
+      "elapsedSeconds": 5447,
+      "pcmFrames": 271965,
+      "fileBytes": 174057644,
+      "processPssKB": 114730
+    },
+    {
+      "elapsedSeconds": 5508,
+      "pcmFrames": 274980,
+      "fileBytes": 175987244
+    },
+    {
+      "elapsedSeconds": 5568,
+      "pcmFrames": 277990,
+      "fileBytes": 177913644
+    },
+    {
+      "elapsedSeconds": 5628,
+      "pcmFrames": 281000,
+      "fileBytes": 179840044
+    },
+    {
+      "elapsedSeconds": 5688,
+      "pcmFrames": 284005,
+      "fileBytes": 181763244
+    },
+    {
+      "elapsedSeconds": 5748,
+      "pcmFrames": 287020,
+      "fileBytes": 183692844,
+      "processPssKB": 115178
+    },
+    {
+      "elapsedSeconds": 5809,
+      "pcmFrames": 290035,
+      "fileBytes": 185622444
+    },
+    {
+      "elapsedSeconds": 5869,
+      "pcmFrames": 293045,
+      "fileBytes": 187548844
+    },
+    {
+      "elapsedSeconds": 5929,
+      "pcmFrames": 296055,
+      "fileBytes": 189475244
+    },
+    {
+      "elapsedSeconds": 5989,
+      "pcmFrames": 299065,
+      "fileBytes": 191401644
+    },
+    {
+      "elapsedSeconds": 6050,
+      "pcmFrames": 302075,
+      "fileBytes": 193328044,
+      "processPssKB": 115122
+    },
+    {
+      "elapsedSeconds": 6110,
+      "pcmFrames": 305095,
+      "fileBytes": 195260844
+    },
+    {
+      "elapsedSeconds": 6170,
+      "pcmFrames": 308100,
+      "fileBytes": 197184044
+    },
+    {
+      "elapsedSeconds": 6230,
+      "pcmFrames": 311105,
+      "fileBytes": 199107244
+    },
+    {
+      "elapsedSeconds": 6290,
+      "pcmFrames": 314115,
+      "fileBytes": 201033644
+    },
+    {
+      "elapsedSeconds": 6351,
+      "pcmFrames": 317120,
+      "fileBytes": 202956844,
+      "processPssKB": 115084
+    },
+    {
+      "elapsedSeconds": 6411,
+      "pcmFrames": 320140,
+      "fileBytes": 204889644
+    },
+    {
+      "elapsedSeconds": 6471,
+      "pcmFrames": 323155,
+      "fileBytes": 206819244
+    },
+    {
+      "elapsedSeconds": 6531,
+      "pcmFrames": 326160,
+      "fileBytes": 208742444
+    },
+    {
+      "elapsedSeconds": 6591,
+      "pcmFrames": 329170,
+      "fileBytes": 210668844
+    },
+    {
+      "elapsedSeconds": 6652,
+      "pcmFrames": 332180,
+      "fileBytes": 212595244,
+      "processPssKB": 115124
+    },
+    {
+      "elapsedSeconds": 6712,
+      "pcmFrames": 335200,
+      "fileBytes": 214528044
+    },
+    {
+      "elapsedSeconds": 6772,
+      "pcmFrames": 338210,
+      "fileBytes": 216454444
+    },
+    {
+      "elapsedSeconds": 6833,
+      "pcmFrames": 341220,
+      "fileBytes": 218380844
+    },
+    {
+      "elapsedSeconds": 6893,
+      "pcmFrames": 344225,
+      "fileBytes": 220304044
+    },
+    {
+      "elapsedSeconds": 6953,
+      "pcmFrames": 347240,
+      "fileBytes": 222233644,
+      "processPssKB": 114968
+    },
+    {
+      "elapsedSeconds": 7013,
+      "pcmFrames": 350260,
+      "fileBytes": 224166444
+    },
+    {
+      "elapsedSeconds": 7073,
+      "pcmFrames": 353265,
+      "fileBytes": 226089644
+    },
+    {
+      "elapsedSeconds": 7134,
+      "pcmFrames": 356275,
+      "fileBytes": 228016044
+    },
+    {
+      "elapsedSeconds": 7194,
+      "pcmFrames": 359280,
+      "fileBytes": 229939244
+    }
+  ],
+  "status": "PASS",
+  "apkSha256": "0bb12bd8f705a38e8219c67015b6ee15dcfd1c252294ec14011d31892704f7a7",
+  "version": "1.2.6",
+  "pageBytes": 16384,
+  "device": "Muted Android 36 tablet emulator. Actual AudioRecord, 16 kHz mono PCM.",
+  "limits": "No physical microphone or battery measurement. PSS observations are samples, not a continuous peak. Android instrumentation deletes its temporary recording after verification."
+}

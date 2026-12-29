@@ -1,5 +1,31 @@
 # Presentavio 1.2.6 Amazon preflight
 
+## Current Amazon draft, 29 December 2026
+
+Amazon saved `Presentavio-1.2.6-16-production.apk` (version code 16) in place of code 15. The release retained eight Fire tablets, zero TV and zero automotive devices, DRM off and the checked export certification. Neither the app nor its entitlement was submitted for review.
+
+| Build 16 artifact | SHA-256 |
+|---|---|
+| Publisher-signed APK | `dee3274bbbfda2bce8f56fb31a9f3ca4388304920e8ba7c4f9892b514fe7c0bd` |
+| Unsigned production input | `0f06543569fa72afb4a8b82e2cefe69fa979fb6d60ff87a4514318bf0673a297` |
+| Instrumented test target | `0bb12bd8f705a38e8219c67015b6ee15dcfd1c252294ec14011d31892704f7a7` |
+
+The production signature matched the publisher certificate below. Manifest, Amazon key, model, native library and 16 KiB ZIP checks passed. The complete signed APK installed on a KFTRWI with a matching on-device digest. Three force-stopped launches reached the foreground and remained there for five seconds each. Android reported TotalTime of 168, 124 and 126 ms. These figures measure activity launch only. The signed install was removed before recording tests.
+
+Both release variants passed lint, SDK warning and compiled profile checks. Passed 58 JVM tests, 19 Python tests, migration and report checks, 19 language catalogs, 152 screenshot pairs and 226 Amazon worksheet fields. The muted 16 KiB emulator passed 43 Android tests including 120 seconds of capture. A test-signed optimized build loaded the Amazon API and decoded offline speech. The software renderer missed 1,859 of 1,862 frame deadlines even though scrolling advanced 3,881 pixels. Prior physical benchmarks and Amazon sandbox results predate this build.
+
+### Endurance tests on the instrumented build
+
+The [first emulator run](recording-16-initial.json) passed the Android test with 480 checkpoints and a final 230,400,044-byte WAV. Independent verification failed because two live file sizes at 2,486 and 5,918 seconds fell on 4 KiB boundaries inside PCM frames. Both following samples were aligned. The external monitor now rechecks a partial reading once after 150 ms. The evidence validator and app are unchanged.
+
+The first Fire permission dialog timed out before capture. With temporary access, recording advanced to a 3,196-second sample before Fire OS logged a microphone permission revocation and killed the process. Cleanup removed both temporary packages. The publisher authorized a new attempt.
+
+The second physical recording reached 6,734,600 ms. USB disconnected after the 1,815-second sample. After reconnection, independent size and header checks confirmed that capture continued. At 17:16:48 the Amazon speech assistant requested exclusive audio focus and Presentavio relinquished it. The test reported stalled capture and deleted the take. Both packages were removed. No assistant settings were changed.
+
+The [repeated muted emulator run](recording-16-emulator.json) passed the original validator. The 16 KiB emulator recorded 7,200,000 ms in 7,200,813 ms, with 480 checkpoints, 360,000 PCM frames and 230,400,044 bytes. Four monitor fixtures covered a stable frame, a partial write followed by a complete frame, two partial reads and a missing second read. The temporary file was removed.
+
+## Earlier draft history for build 15
+
 **Saved as drafts on 29 December 2026.** Neither Presentavio nor its entitlement was submitted. Amazon retained Presentavio-1.2.6-production.apk (version code 15) after reload. The track showed Not Submitted with eight Fire tablets, zero TV and zero automotive devices selected. DRM was off.
 
 - The app is free, under Education and aimed at adults aged 18+. The console already had a support email and worldwide availability selected. Check those details before publication. The [support](../SUPPORT.md) and [privacy](../PRIVACY.md) links loaded publicly and persisted after reload.
@@ -15,15 +41,15 @@ Under [Amazon’s label definitions](https://developer.amazon.com/docs/app-submi
 Recordings, transcripts, scripts, imported files and offline recognition stay local by default. Optional system voice commands display an online-processing warning before the user selects Tap to speak. The offline preference is a request. A speech provider may receive audio. The user selects export destinations and opens external model links explicitly. These actions were assessed under Amazon’s user-initiated transfer exclusion. No app analytics or ad SDK was identified. The release manifest omits INTERNET and disables backup. This does not constrain other apps or services. Revisit these answers if providers, SDK behaviour, consent or exports change. This engineering review does not establish legal compliance.
 
 
-## Fire tablet evidence
+## Earlier Fire tablet evidence for build 15
 
-The [two-hour run](recording-2h.json) on the KFTRWI used the debug APK identified below. The microphone recorded 7,200,000 ms of 16 kHz mono audio in 7,201,298 ms of wall time. All 480 checkpoints passed. The WAV had 230,400,044 bytes and 360,000 frames of 20 ms each. The tablet deleted the test take locally. Both temporary apps were removed. The 120 size samples contain no audio. This verifies duration and file integrity on USB power. Sound quality, battery life and publisher-signed performance remain unmeasured. The [previous run](recording-2h-a004618b.json) used a different APK.
+The earlier [two-hour run](recording-2h.json) on the KFTRWI used the debug APK identified below. The microphone recorded 7,200,000 ms of 16 kHz mono audio in 7,201,298 ms of wall time. All 480 checkpoints passed. The WAV had 230,400,044 bytes and 360,000 frames of 20 ms each. The tablet deleted the test take locally. Both temporary apps were removed. The 120 size samples contain no audio. This verifies duration and file integrity on USB power. Sound quality, battery life and publisher-signed performance remain unmeasured. The [previous run](recording-2h-a004618b.json) used a different APK.
 
 A fresh install of the same APK produced [152 app-window PNGs](../deliverables/store-assets/fire) from synthetic fixtures, eight per locale. Both temporary apps were removed again. Check the [file hashes](fire-screenshots.sha256) or run `python tools/check_fire_captures.py deliverables/store-assets/fire`. To reproduce on an authorized, awake KFTRWI with no Presentavio installation, build the debug and instrumentation APKs and run `./tools/fire-store-captures.ps1 -Serial DEVICE_SERIAL` in PowerShell 7.4 or later.
 
 All 11 Amazon tablet galleries were verified after reload with both icons and six screenshots each. The uploaded set uses 01, 05, 04, 06, 03 and 07. The direct galleries are en-US, en-GB, en-AU, es-ES, de-DE, fr-FR, it-IT, ja-JP and pt-BR. English for India uses en-GB and Spanish for Mexico uses es-419. Amazon offered description fields but no separate tablet galleries for nl-NL, pl-PL, pt-PT and sv-SE.
 
-## Checks on the uploaded build
+## Earlier checks on build 15
 
 - Both optimized builds and the debug and instrumentation APKs assembled. 51 JVM tests passed. Full Android lint reported zero errors and zero warnings on both the default and legacy releases. The Linux CI script now checks both XML reports and rejects warnings. The recorder and import checks keep their original space thresholds and count only immediately available bytes. Purchase persistence checks the result of synchronous commits. SDK log checks found no Amazon verifier warnings.
 - Checked both packaged release manifests, launcher, version, exact permissions, Android 12+ cloud and device-transfer exclusions, older Android backup flags, cleartext flag and Amazon receiver permission. The bundled English model matched its pinned digest. Native libraries and ZIP alignment passed for the default 16 KiB and legacy 4 KiB targets. The public key in both unsigned release APKs matched the fingerprint of the Presentavio console download. The debug build remains keyless.
@@ -32,7 +58,7 @@ All 11 Amazon tablet galleries were verified after reload with both icons and si
 - Checked populated database migrations from versions 1 and 2, report fixtures, metadata, 694 UI entries per locale and the older 152 emulator captures and 152 compositions. Use the current Fire captures for the store. Final language and editorial review remain outstanding.
 - Eight APK validation tests passed. The worksheet check rejected five isolated changes to draft files, version, SKU or product type without overwriting them. The Linux CI script includes these checks. The hosted workflow template remains inactive.
 
-## Build identity
+## Earlier build 15 identity
 
 These SHA-256 values identify local engineering artifacts. Neither release APK is signed for publication. The test signature was applied only to a separate smoke-test copy.
 
@@ -42,21 +68,21 @@ These SHA-256 values identify local engineering artifacts. Neither release APK i
 | Presentavio-legacy32-unsigned.apk | `d4ffda364408000e419fd1bebb74a8c9fa315a8608547308a5abcefbc3f0b5a7` |
 | Presentavio-release-unsigned.apk | `693888fc79c4a87e3904e90729910a0e3e960a23b6b1463478338e5dda2f5950` |
 
-## Publisher build
+## Earlier publisher build 15
 
-The production APK SHA-256 is `432dd7f5e635e6549a2e57cbd80c470916f2c34478afc6621bf4355fbe83c343`. The signing certificate SHA-256 is `fc482a71ead643721c9029be0c08a4c8ae9092e70c175cbb8b12c6d70c51d30a`. The signature, manifest, Amazon public key, model, native libraries and ZIP alignment passed release-check.ps1. The exact signed APK installed, launched into MainActivity and was removed on the KFTRWI. The sandbox and endurance runs used the debug APK.
+The original production APK SHA-256 is `432dd7f5e635e6549a2e57cbd80c470916f2c34478afc6621bf4355fbe83c343`. The signing certificate SHA-256 is `fc482a71ead643721c9029be0c08a4c8ae9092e70c175cbb8b12c6d70c51d30a`. The signature, manifest, Amazon public key, model, native libraries and ZIP alignment passed release-check.ps1. The exact signed APK installed, launched into MainActivity and was removed on the KFTRWI. The sandbox and endurance runs used the debug APK.
 
 On the configured Windows publisher profile, load env.ps1 and run `./tools/sign-release.ps1 -UnsignedApk PATH -ExpectedSHA256 REVIEWED_INPUT_HASH -OutputApk NEW_PATH` from the repository root. The script reads the PKCS12 and Windows-protected password from the private Presentavio directory under .android/signing. Retain the same key for updates. A copy of the protected password still depends on the Windows profile. Arrange separate secure portable recovery before retiring that profile.
 
 ## Local motion candidate
 
-The [reader candidate](READER_PERFORMANCE.md) retains version 1.2.6 and code 15. The existing Amazon draft still points to the original signed APK above. Do not confuse the two builds. The separately signed candidate passed the certificate, manifest, model, ZIP and native library checks. Its SHA-256 is `0d9a55f06c28bd61a1c80fd74caffe442db045b0ea4641b49e2a82b2932331f2`. The production-signed candidate was checked locally. Physical measurements used test signatures.
+The [reader candidate](READER_PERFORMANCE.md) retains version 1.2.6 and code 15. The draft at that time used the original signed APK above. Do not confuse the two builds. The separately signed candidate passed the certificate, manifest, model, ZIP and native library checks. Its SHA-256 is `0d9a55f06c28bd61a1c80fd74caffe442db045b0ea4641b49e2a82b2932331f2`. The production-signed candidate was checked locally. Physical measurements used test signatures.
 
 All 55 JVM tests and 19 Python tests passed. Both release variants passed lint without warnings, SDK diagnostics, profile and target-specific native checks. Catalog, report, migration, screenshot and submission draft checks passed. The 16 KiB emulator passed 17 core, two review, five layout, three large-font, eight speech-pack, scroll progress and 120-second muted recording checks. The optimized test build loaded the Amazon API and decoded speech. The physical sandbox scenarios used the uploaded revision’s debug APK before the motion change. The two-hour recording evidence also predates the motion change.
 
 ## Fire pacing and purchase checks on 29 December 2026
 
-This source revision has not replaced the Amazon 1.2.6 (15) draft. The [Fire comparison](READER_PERFORMANCE.md) uses optimized, test-signed packages. The [purchase report](AMAZON_TESTS.md) distinguishes App Tester scenarios on the physical tablet from scripted callbacks on the new Android build. No real transactions took place.
+This comparison preceded the build 16 upload. The [Fire comparison](READER_PERFORMANCE.md) uses optimized, test-signed packages. The [purchase report](AMAZON_TESTS.md) distinguishes App Tester scenarios on the physical tablet from scripted callbacks on the new Android build. No real transactions took place.
 
 - Both release builds passed lint without warnings, SDK warning checks, compiled profile checks, manifest and Amazon key checks and native library checks. The main APK passed 16 KiB ZIP alignment. The separate 32-bit package targets 4 KiB devices.
 - Passed 58 JVM and 19 Python tests, populated database migrations, 10 report checks, 19 language catalogs with 694 entries each, 19 metadata files, 152 raw screenshots and compositions, and 226 draft fields. Asset checks cover the existing files. Visual review of the new reader remains open.
