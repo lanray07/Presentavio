@@ -2,6 +2,7 @@
 import hashlib
 import io
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from check_apk import AMAZON_KEY, PERMISSIONS, check_assets, check_manifest, check_backup_rules
@@ -72,7 +73,15 @@ launchable-activity: name='com.presentavio.MainActivity'
         self.assertFalse(self.assets())
         with self.assertRaises(ValueError):
             self.assets(require=True)
-        self.assertTrue(self.assets(require=True, extras={AMAZON_KEY: b"public-key-fixture"}))
+        pem = b"-----BEGIN PUBLIC KEY-----\r\ndGVz\r\ndA==\r\n-----END PUBLIC KEY-----\r\n"
+        with patch("check_apk.AMAZON_KEY_SHA256", hashlib.sha256(b"test").hexdigest()):
+            self.assertTrue(self.assets(require=True, extras={AMAZON_KEY: pem}))
+
+    def test_wrong_app_key_and_invalid_encoding_are_rejected(self):
+        for value in (b"dGVzdA==", b"!bad!"):
+            pem = b"-----BEGIN PUBLIC KEY-----\n" + value + b"\n-----END PUBLIC KEY-----"
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.assets(require=True, extras={AMAZON_KEY: pem})
 
     def test_forbidden_or_empty_assets(self):
         for name, value in [(AMAZON_KEY, b" "), ("test.PEM", b"PRIVATE KEY"),

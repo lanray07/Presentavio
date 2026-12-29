@@ -1,4 +1,5 @@
 from translate import *
+from store_copy import apply_store_copy
 import re
 root=Path('deliverables')
 store=root/'store-assets'/'metadata'
@@ -46,7 +47,7 @@ for tag in locales:
  desc=d['Rehearse interviews and talks with a private recorder and adjustable teleprompter.']
  full='\n\n'.join(d[k] for k in ['Write your script and practise at your own pace. Record a take and listen back to selected sections. Add a transcript to estimate speaking pace and review repeated phrases.','Five recordings and three scripts are free.','Estimates use sound level and the text you provide. Background noise can affect results.'])
  assert len(desc.encode())<=2000 and len(full)<=4000
- write(store/(tag+'.json'),dict(locale=tag,title='Presentavio – '+d['Presentation practice'],shortDescription=desc,longDescription=full,features=[d[k] for k in caps[:5]],keywordCandidates=[d[k] for k in ['Public speaking','Teleprompter','Job interview','Script library','Words per minute','Presentation practice']],releaseNotes=d['First release with private rehearsals, scripts and playback.'],privacyDraft=d['Your recordings and text stay on this device unless you export them.']+' '+d['Your system speech service may send speech online. Only use it if you agree.'],support=d['For help, check microphone permission and available storage.'],screens=[dict(headline=d[k],caption=d[c]) for k,c in zip(ad,caps)]))
+ write(store/(tag+'.json'),apply_store_copy(dict(locale=tag,title='Presentavio – '+d['Presentation practice'],shortDescription=desc,longDescription=full,features=[d[k] for k in caps[:5]],keywordCandidates=[d[k] for k in ['Public speaking','Teleprompter','Job interview','Script library','Words per minute','Presentation practice']],releaseNotes=d['First release with private rehearsals, scripts and playback.'],privacyDraft=d['Your recordings and text stay on this device unless you export them.']+' '+d['Your system speech service may send speech online. Only use it if you agree.'],support=d['For help, check microphone permission and available storage.'],screens=[dict(headline=d[k],caption=d[c]) for k,c in zip(ad,caps)])))
 sheet(root/'LANGUAGE_SUPPORT_MATRIX.csv',matrix);sheet(root/'translation-review.csv',[['locale','source','text','reason']]+issues)
 print('catalogs',len(matrix)-1,'keys',len(keys),'review flags',len(issues))
 

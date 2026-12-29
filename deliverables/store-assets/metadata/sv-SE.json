@@ -1,11 +1,11 @@
 {
   "locale": "sv-SE",
-  "title": "Presentavio – Presentationspraxis",
+  "title": "Presentavio – Öva på presentationer",
   "shortDescription": "Öva på intervjuer och tal i lugn och ro med inspelning och justerbar teleprompter.",
   "longDescription": "Skriv ditt manus och öva i din egen takt. Spela in och lyssna på valda avsnitt. Lägg till en transkription för att uppskatta taltempo och granska upprepade fraser.\n\nDu kan spara fem inspelningar och tre manus gratis.\n\nUppskattningar bygger på ljudnivå och texten du anger. Bakgrundsljud kan påverka resultaten.",
   "features": [
     "Talstudio",
-    "Bygg en repetition",
+    "Planera en repetition",
     "Publikfrågor",
     "Teleprompter",
     "Framsteg"
@@ -16,7 +16,7 @@
     "Jobbintervju",
     "Manusbibliotek",
     "Ord per minut",
-    "Presentationspraxis"
+    "Öva på presentationer"
   ],
   "releaseNotes": "Planera ditt tal avsnitt för avsnitt, öva på följdfrågor och välj vad du vill ta med i rapporterna.",
   "privacyDraft": "Inspelningar och texter stannar på enheten om du inte exporterar dem. Systemets taltjänst kan skicka din röst via internet. Använd den bara om du samtycker.",

@@ -1,5 +1,6 @@
 """Inspect the actual release APK without signing, uploading or reading private keys."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -10,6 +11,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 AMAZON_KEY = "assets/AppstoreAuthenticationKey.pem"
+# SHA-256 of the decoded public key from Presentavio's Amazon App Setup.
+AMAZON_KEY_SHA256 = "28ffc61f6033192e6d82a30d6fa10db65dfa313d9321f20b8e96f09ab65d3f37"
 PERMISSIONS = {
     "android.permission.RECORD_AUDIO",
     "android.permission.POST_NOTIFICATIONS",
@@ -64,9 +67,13 @@ def check_assets(apk, model, require_key=False):
     if digest.hexdigest() != model["sha256"]:
         raise ValueError("Wrong English model digest")
     if AMAZON_KEY in names:
-        key = apk.read(AMAZON_KEY).strip()
-        if not key:
-            raise ValueError("Empty Amazon app public key")
+        lines = apk.read(AMAZON_KEY).strip().splitlines()
+        if (len(lines) < 3 or lines[0] != b"-----BEGIN PUBLIC KEY-----"
+                or lines[-1] != b"-----END PUBLIC KEY-----"):
+            raise ValueError("Invalid Amazon public key PEM")
+        key = base64.b64decode(b"".join(lines[1:-1]), validate=True)
+        if hashlib.sha256(key).hexdigest() != AMAZON_KEY_SHA256:
+            raise ValueError("Amazon public key does not match Presentavio")
     elif require_key:
         raise ValueError("Missing Amazon app public key")
     return AMAZON_KEY in names
@@ -109,7 +116,7 @@ def inspect_apk(path, legacy=False, require_key=False):
     model = json.loads((ROOT / "app/src/main/assets/speech-packs.json").read_text(encoding="utf8"))["en"]
     with ZipFile(path) as archive:
         present = check_assets(archive, model, require_key)
-    print(path, "PASS manifest and assets. Amazon key:", "present, verify account" if present else "missing, engineering only")
+    print(path, "PASS manifest and assets. Amazon key:", "matches Presentavio" if present else "missing, engineering only")
 
 
 if __name__ == "__main__":

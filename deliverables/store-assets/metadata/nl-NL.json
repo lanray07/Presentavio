@@ -1,11 +1,11 @@
 {
   "locale": "nl-NL",
-  "title": "Presentavio – Presentatiepraktijk",
+  "title": "Presentavio – Presentaties oefenen",
   "shortDescription": "Oefen sollicitaties en toespraken in alle rust met een recorder en een instelbare teleprompter.",
   "longDescription": "Schrijf je tekst en oefen in je eigen tempo. Neem jezelf op en beluister de delen die je kiest. Voeg een transcriptie toe om je spreektempo te schatten en herhalingen te bekijken.\n\nJe kunt vijf opnamen en drie teksten gratis opslaan.\n\nDe schattingen gebruiken het geluidsniveau en je tekst. Achtergrondgeluid kan de resultaten beïnvloeden.",
   "features": [
     "Spreekstudio",
-    "Bouw een repetitie",
+    "Plan een repetitie",
     "Publieksvragen",
     "Teleprompter",
     "Voortgang"
@@ -16,7 +16,7 @@
     "Sollicitatiegesprek",
     "Teksten",
     "Woorden per minuut",
-    "Presentatiepraktijk"
+    "Presentaties oefenen"
   ],
   "releaseNotes": "Plan je presentatie per onderdeel, oefen met vervolgvragen en kies wat je in je rapporten opneemt.",
   "privacyDraft": "Opnamen en teksten blijven op dit apparaat tenzij je ze exporteert. De spraakdienst van je apparaat kan je stem via internet versturen. Gebruik deze alleen als je daarmee akkoord gaat.",

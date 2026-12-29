@@ -1,6 +1,6 @@
 # Amazon purchase verification
 
-**BLOCKED** until a supported test device has Amazon App Tester. The Android emulator has no Amazon client. Use a dedicated developer device. The local catalog contains a single test price, without a registered currency or production listing. It does not create a product. See [installation and file format](https://developer.amazon.com/docs/in-app-purchasing/iap-install-and-configure-app-tester) and [App Tester guide](https://developer.amazon.com/docs/in-app-purchasing/iap-app-tester-user-guide).
+**BLOCKED** until a supported test device has Amazon App Tester. The Android emulator has no Amazon client. Use a dedicated developer device. The local App Tester catalog contains a single numeric test price. The separate console entitlement draft has a £4.99 base price. It remains unsubmitted. See [installation and file format](https://developer.amazon.com/docs/in-app-purchasing/iap-install-and-configure-app-tester) and [App Tester guide](https://developer.amazon.com/docs/in-app-purchasing/iap-app-tester-user-guide).
 
 1. Install App Tester from the Amazon Appstore. Preserve any existing tester catalog before replacing it. Verify that adb targets only the intended device.
 2. Run `adb push verification/amazon.sdktester.json /sdcard/amazon.sdktester.json`. Select IAP Items in JSON File and check the lifetime entitlement.

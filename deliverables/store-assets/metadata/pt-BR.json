@@ -1,11 +1,11 @@
 {
   "locale": "pt-BR",
   "title": "Presentavio – Prática de apresentação",
-  "shortDescription": "Ensaie entrevistas e discursos em privado com um gravador e um teleprompter ajustável.",
-  "longDescription": "Escreva o texto e ensaie ao seu ritmo. Grave a sua voz e ouça os trechos que escolher. Adicione uma transcrição para estimar a velocidade da fala e rever frases repetidas.\n\nPode guardar cinco gravações e três textos gratuitamente.\n\nAs estimativas usam o nível de som e o texto fornecido. O ruído de fundo pode afetar os resultados.",
+  "shortDescription": "Ensaie entrevistas e discursos com privacidade usando um gravador e um teleprompter ajustável.",
+  "longDescription": "Escreva o texto e ensaie no seu ritmo. Grave sua voz e ouça os trechos que escolher. Adicione uma transcrição para estimar a velocidade da fala e rever frases repetidas.\n\nVocê pode salvar cinco gravações e três textos gratuitamente.\n\nAs estimativas usam o nível de som e o texto fornecido. O ruído de fundo pode afetar os resultados.",
   "features": [
     "Estúdio de oratória",
-    "Construir um ensaio",
+    "Planejar um ensaio",
     "Perguntas do público",
     "Teleprompter",
     "Progresso"

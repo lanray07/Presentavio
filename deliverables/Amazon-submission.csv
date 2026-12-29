@@ -4,7 +4,7 @@ App details,,Package,com.presentavio.studio,Build
 App details,,Category,Education,Draft
 App details,,Devices,Fire tablets with API 26 or newer. Verify Amazon’s device list. Exclude TV.,Review
 App details,,Customer support email,,Publisher
-App details,,Support website,,Publisher
+App details,,Support website,https://github.com/lanray07/Presentavio/blob/main/SUPPORT.md,Draft
 Store listing,en-US,Display title,Presentavio – Presentation practice,Language review
 Store listing,en-US,Short description,Rehearse interviews and talks with a private recorder and adjustable teleprompter.,Language review
 Store listing,en-US,Long description,"Write your script and practice at your own pace. Record a take and listen back to selected sections. Add a transcript to estimate speaking pace and review repeated phrases.
@@ -55,7 +55,7 @@ Puedes guardar cinco grabaciones y tres guiones gratis.
 
 Las estimaciones usan el nivel de sonido y el texto que proporcionas. El ruido de fondo puede afectar a los resultados.",Language review
 Store listing,es-ES,Feature 1,Estudio de oratoria,Language review
-Store listing,es-ES,Feature 2,Construir un ensayo,Language review
+Store listing,es-ES,Feature 2,Planificar un ensayo,Language review
 Store listing,es-ES,Feature 3,Preguntas del público,Language review
 Store listing,es-ES,Feature 4,Teleprónter,Language review
 Store listing,es-ES,Feature 5,Progreso al hablar,Language review
@@ -69,7 +69,7 @@ Puedes guardar cinco grabaciones y tres guiones gratis.
 
 Las estimaciones usan el nivel de sonido y el texto que proporcionas. El ruido de fondo puede afectar a los resultados.",Language review
 Store listing,es-419,Feature 1,Estudio de oratoria,Language review
-Store listing,es-419,Feature 2,Construir un ensayo,Language review
+Store listing,es-419,Feature 2,Planificar un ensayo,Language review
 Store listing,es-419,Feature 3,Preguntas del público,Language review
 Store listing,es-419,Feature 4,Teleprónter,Language review
 Store listing,es-419,Feature 5,Progreso al hablar,Language review
@@ -83,7 +83,7 @@ Vous pouvez enregistrer gratuitement cinq prises et trois textes.
 
 Les estimations reposent sur le niveau sonore et le texte fourni. Le bruit ambiant peut influencer les résultats.",Language review
 Store listing,fr-FR,Feature 1,Studio de prise de parole,Language review
-Store listing,fr-FR,Feature 2,Construire une répétition,Language review
+Store listing,fr-FR,Feature 2,Préparer une répétition,Language review
 Store listing,fr-FR,Feature 3,Questions du public,Language review
 Store listing,fr-FR,Feature 4,Prompteur,Language review
 Store listing,fr-FR,Feature 5,Votre progression,Language review
@@ -103,7 +103,7 @@ Store listing,fr-CA,Feature 4,Prompteur,Language review
 Store listing,fr-CA,Feature 5,Votre progression,Language review
 Store listing,fr-CA,Keywords,"Prise de parole en public, Prompteur, Entrevue d’embauche, Bibliothèque de textes, Mots par minute, Pratique de présentation",Language review
 Store listing,fr-CA,Release notes for an update,"Préparez votre présentation partie par partie, entraînez-vous à répondre aux relances et choisissez le contenu de vos rapports.",Language review
-Store listing,de-DE,Display title,Presentavio – Aufmachungspraxis,Language review
+Store listing,de-DE,Display title,Presentavio – Präsentationen üben,Language review
 Store listing,de-DE,Short description,Übe Vorstellungsgespräche und Reden in Ruhe mit Aufnahmefunktion und einstellbarem Teleprompter.,Language review
 Store listing,de-DE,Long description,"Schreibe dein Skript und übe in deinem Tempo. Nimm dich auf und höre einzelne Abschnitte an. Ergänze ein Transkript, um dein Sprechtempo zu schätzen und wiederholte Formulierungen zu prüfen.
 
@@ -111,11 +111,11 @@ Fünf Aufnahmen und drei Skripte sind kostenlos.
 
 Die Schätzungen beruhen auf Lautstärke und eingegebenem Text. Hintergrundgeräusche können das Ergebnis beeinflussen.",Language review
 Store listing,de-DE,Feature 1,Redestudio,Language review
-Store listing,de-DE,Feature 2,Bauen Sie eine Probe,Language review
+Store listing,de-DE,Feature 2,Probe planen,Language review
 Store listing,de-DE,Feature 3,Publikumsfragen,Language review
 Store listing,de-DE,Feature 4,Teleprompter,Language review
 Store listing,de-DE,Feature 5,Fortschritt,Language review
-Store listing,de-DE,Keywords,"Freies Reden, Teleprompter, Vorstellungsgespräch, Skriptbibliothek, Wörter pro Minute, Aufmachungspraxis",Language review
+Store listing,de-DE,Keywords,"Freies Reden, Teleprompter, Vorstellungsgespräch, Skriptbibliothek, Wörter pro Minute, Präsentationen üben",Language review
 Store listing,de-DE,Release notes for an update,"Planen Sie Ihren Vortrag Abschnitt für Abschnitt, üben Sie Rückfragen und wählen Sie die Inhalte Ihrer Berichte aus.",Language review
 Store listing,it-IT,Display title,Presentavio – Pratica di presentazione,Language review
 Store listing,it-IT,Short description,Preparati a colloqui e discorsi in privato con il registratore e il teleprompter regolabile.,Language review
@@ -125,21 +125,21 @@ Puoi salvare gratuitamente cinque registrazioni e tre testi.
 
 Le stime si basano sul livello sonoro e sul testo fornito. I rumori di fondo possono influire sui risultati.",Language review
 Store listing,it-IT,Feature 1,Studio di oratoria,Language review
-Store listing,it-IT,Feature 2,Costruire una prova,Language review
+Store listing,it-IT,Feature 2,Pianificare una prova,Language review
 Store listing,it-IT,Feature 3,Domande del pubblico,Language review
 Store listing,it-IT,Feature 4,Teleprompter,Language review
 Store listing,it-IT,Feature 5,Progressi,Language review
 Store listing,it-IT,Keywords,"Parlare in pubblico, Teleprompter, Colloquio di lavoro, Raccolta testi, Parole al minuto, Pratica di presentazione",Language review
 Store listing,it-IT,Release notes for an update,"Prepara il tuo intervento sezione per sezione, esercitati con le domande di approfondimento e scegli cosa includere nei resoconti.",Language review
 Store listing,pt-BR,Display title,Presentavio – Prática de apresentação,Language review
-Store listing,pt-BR,Short description,Ensaie entrevistas e discursos em privado com um gravador e um teleprompter ajustável.,Language review
-Store listing,pt-BR,Long description,"Escreva o texto e ensaie ao seu ritmo. Grave a sua voz e ouça os trechos que escolher. Adicione uma transcrição para estimar a velocidade da fala e rever frases repetidas.
+Store listing,pt-BR,Short description,Ensaie entrevistas e discursos com privacidade usando um gravador e um teleprompter ajustável.,Language review
+Store listing,pt-BR,Long description,"Escreva o texto e ensaie no seu ritmo. Grave sua voz e ouça os trechos que escolher. Adicione uma transcrição para estimar a velocidade da fala e rever frases repetidas.
 
-Pode guardar cinco gravações e três textos gratuitamente.
+Você pode salvar cinco gravações e três textos gratuitamente.
 
 As estimativas usam o nível de som e o texto fornecido. O ruído de fundo pode afetar os resultados.",Language review
 Store listing,pt-BR,Feature 1,Estúdio de oratória,Language review
-Store listing,pt-BR,Feature 2,Construir um ensaio,Language review
+Store listing,pt-BR,Feature 2,Planejar um ensaio,Language review
 Store listing,pt-BR,Feature 3,Perguntas do público,Language review
 Store listing,pt-BR,Feature 4,Teleprompter,Language review
 Store listing,pt-BR,Feature 5,Progresso,Language review
@@ -153,13 +153,13 @@ Pode guardar cinco gravações e três textos gratuitamente.
 
 As estimativas usam o nível de som e o texto fornecido. O ruído de fundo pode afetar os resultados.",Language review
 Store listing,pt-PT,Feature 1,Estúdio de oratória,Language review
-Store listing,pt-PT,Feature 2,Construir um ensaio,Language review
+Store listing,pt-PT,Feature 2,Planear um ensaio,Language review
 Store listing,pt-PT,Feature 3,Perguntas do público,Language review
 Store listing,pt-PT,Feature 4,Teleprompter,Language review
 Store listing,pt-PT,Feature 5,Progresso,Language review
 Store listing,pt-PT,Keywords,"Falar em público, Teleprompter, Entrevista de emprego, Biblioteca de textos, Palavras por minuto, Prática de apresentação",Language review
 Store listing,pt-PT,Release notes for an update,"Planeie a apresentação por secções, pratique respostas a perguntas adicionais e escolha o conteúdo dos relatórios.",Language review
-Store listing,nl-NL,Display title,Presentavio – Presentatiepraktijk,Language review
+Store listing,nl-NL,Display title,Presentavio – Presentaties oefenen,Language review
 Store listing,nl-NL,Short description,Oefen sollicitaties en toespraken in alle rust met een recorder en een instelbare teleprompter.,Language review
 Store listing,nl-NL,Long description,"Schrijf je tekst en oefen in je eigen tempo. Neem jezelf op en beluister de delen die je kiest. Voeg een transcriptie toe om je spreektempo te schatten en herhalingen te bekijken.
 
@@ -167,13 +167,13 @@ Je kunt vijf opnamen en drie teksten gratis opslaan.
 
 De schattingen gebruiken het geluidsniveau en je tekst. Achtergrondgeluid kan de resultaten beïnvloeden.",Language review
 Store listing,nl-NL,Feature 1,Spreekstudio,Language review
-Store listing,nl-NL,Feature 2,Bouw een repetitie,Language review
+Store listing,nl-NL,Feature 2,Plan een repetitie,Language review
 Store listing,nl-NL,Feature 3,Publieksvragen,Language review
 Store listing,nl-NL,Feature 4,Teleprompter,Language review
 Store listing,nl-NL,Feature 5,Voortgang,Language review
-Store listing,nl-NL,Keywords,"Spreken in het openbaar, Teleprompter, Sollicitatiegesprek, Teksten, Woorden per minuut, Presentatiepraktijk",Language review
+Store listing,nl-NL,Keywords,"Spreken in het openbaar, Teleprompter, Sollicitatiegesprek, Teksten, Woorden per minuut, Presentaties oefenen",Language review
 Store listing,nl-NL,Release notes for an update,"Plan je presentatie per onderdeel, oefen met vervolgvragen en kies wat je in je rapporten opneemt.",Language review
-Store listing,pl-PL,Display title,Presentavio – Praktyka prezentacji,Language review
+Store listing,pl-PL,Display title,Presentavio – Ćwiczenie prezentacji,Language review
 Store listing,pl-PL,Short description,Ćwicz rozmowy kwalifikacyjne i przemówienia w zaciszu domowym z dyktafonem i regulowanym prompterem.,Language review
 Store listing,pl-PL,Long description,"Napisz tekst i ćwicz we własnym tempie. Nagraj wypowiedź i odsłuchaj wybrane fragmenty. Dodaj transkrypcję, aby oszacować tempo mówienia i sprawdzić powtórzenia.
 
@@ -181,13 +181,13 @@ Możesz bezpłatnie zapisać pięć nagrań i trzy teksty.
 
 Szacunki opierają się na poziomie dźwięku i podanym tekście. Hałas w tle może wpływać na wyniki.",Language review
 Store listing,pl-PL,Feature 1,Studio wystąpień,Language review
-Store listing,pl-PL,Feature 2,Zbuduj próbę,Language review
+Store listing,pl-PL,Feature 2,Zaplanuj próbę,Language review
 Store listing,pl-PL,Feature 3,Pytania publiczności,Language review
 Store listing,pl-PL,Feature 4,Prompter,Language review
 Store listing,pl-PL,Feature 5,Postępy,Language review
-Store listing,pl-PL,Keywords,"Wystąpienia publiczne, Prompter, Rozmowa o pracę, Biblioteka tekstów, Słowa na minutę, Praktyka prezentacji",Language review
+Store listing,pl-PL,Keywords,"Wystąpienia publiczne, Prompter, Rozmowa o pracę, Biblioteka tekstów, Słowa na minutę, Ćwiczenie prezentacji",Language review
 Store listing,pl-PL,Release notes for an update,"Zaplanuj wystąpienie część po części, przećwicz odpowiedzi na dodatkowe pytania i wybierz zawartość raportów.",Language review
-Store listing,sv-SE,Display title,Presentavio – Presentationspraxis,Language review
+Store listing,sv-SE,Display title,Presentavio – Öva på presentationer,Language review
 Store listing,sv-SE,Short description,Öva på intervjuer och tal i lugn och ro med inspelning och justerbar teleprompter.,Language review
 Store listing,sv-SE,Long description,"Skriv ditt manus och öva i din egen takt. Spela in och lyssna på valda avsnitt. Lägg till en transkription för att uppskatta taltempo och granska upprepade fraser.
 
@@ -195,11 +195,11 @@ Du kan spara fem inspelningar och tre manus gratis.
 
 Uppskattningar bygger på ljudnivå och texten du anger. Bakgrundsljud kan påverka resultaten.",Language review
 Store listing,sv-SE,Feature 1,Talstudio,Language review
-Store listing,sv-SE,Feature 2,Bygg en repetition,Language review
+Store listing,sv-SE,Feature 2,Planera en repetition,Language review
 Store listing,sv-SE,Feature 3,Publikfrågor,Language review
 Store listing,sv-SE,Feature 4,Teleprompter,Language review
 Store listing,sv-SE,Feature 5,Framsteg,Language review
-Store listing,sv-SE,Keywords,"Tala inför publik, Teleprompter, Jobbintervju, Manusbibliotek, Ord per minut, Presentationspraxis",Language review
+Store listing,sv-SE,Keywords,"Tala inför publik, Teleprompter, Jobbintervju, Manusbibliotek, Ord per minut, Öva på presentationer",Language review
 Store listing,sv-SE,Release notes for an update,"Planera ditt tal avsnitt för avsnitt, öva på följdfrågor och välj vad du vill ta med i rapporterna.",Language review
 Store listing,ja-JP,Display title,Presentavio – プレゼンテーションの練習,Language review
 Store listing,ja-JP,Short description,録音機能と調整可能なプロンプターで、面接やスピーチを一人で練習できます。,Language review
@@ -209,7 +209,7 @@ Store listing,ja-JP,Long description,"原稿を書き、自分のペースで練
 
 音量と入力したテキストから推定します。周囲の雑音が結果に影響する場合があります。",Language review
 Store listing,ja-JP,Feature 1,スピーチスタジオ,Language review
-Store listing,ja-JP,Feature 2,リハーサルをビルドする,Language review
+Store listing,ja-JP,Feature 2,リハーサルの計画,Language review
 Store listing,ja-JP,Feature 3,聴衆からの質問,Language review
 Store listing,ja-JP,Feature 4,プロンプター,Language review
 Store listing,ja-JP,Feature 5,練習の進捗,Language review
@@ -279,7 +279,7 @@ In-app purchase,,SKU,presentavio_premium_lifetime,Build
 In-app purchase,,Product type,ENTITLED,Build
 In-app purchase,,Title,Presentavio Premium,Draft
 In-app purchase,,Description,"Unlock additional practice modes, reusable templates, take comparisons and PDF, CSV and text reports with a single purchase.",Draft
-In-app purchase,,Base price,,Publisher
+In-app purchase,,Base price,"GBP 4.99 lifetime, automatic marketplace pricing",Draft
 Content rating,,Violence,None in supplied practice content,Review
 Content rating,,Cartoon violence,None in supplied practice content,Review
 Content rating,,Drugs,None in supplied practice content,Review
@@ -290,14 +290,14 @@ Content rating,,Profanity,None in supplied practice content,Review
 Content rating,,Advertisements,No,Draft
 Content rating,,Gambling,No,Draft
 Content rating,,Location detection,No,Draft
-Content rating,,Academic,Speech practice and coaching. Confirm the console definition.,Review
-Content rating,,User-generated content,"Private scripts, notes and recordings. Users can export files. No public feed or in-app chat.",Review
-Privacy,,Account and purchase information,No Presentavio sign-in. Amazon handles purchases. Local entitlement records include Amazon identifiers and receipts.,Review
+Content rating,,Academic,Yes. Educational speech practice and coaching.,Review
+Content rating,,User-generated content,"Yes. Private scripts, notes and recordings. Users can export files. No public feed or in-app chat.",Review
+Privacy,,Account and purchase information,Yes to personal information. No Presentavio sign-in. Amazon handles purchases. Local entitlement records include Amazon identifiers and receipts.,Review
 Privacy,,Audio and text,"The app stores recordings, scripts and transcripts locally. Offline recognition runs on the device. Optional voice commands use a system recognizer that may transmit speech. Users choose whether to export files.",Review
-Privacy,,Data transfer declaration,"Review system speech, external speech model links and Amazon SDK data flows before answering.",Review
-Privacy,,Public privacy policy URL,,Publisher
+Privacy,,Data transfer declaration,"Yes to the combined collection or transfer question. Review system speech, exports, external model links and Amazon SDK flows before finalizing the separate transfer answers.",Review
+Privacy,,Public privacy policy URL,https://github.com/lanray07/Presentavio/blob/main/PRIVACY.md,Draft
 Release,,Version,1.2.6,Build
 Release,,Reviewer instructions,"No login required. Create a script and open the teleprompter. Test manual scrolling. Start a practice recording, allow microphone access, speak, stop and replay the take. Deny microphone access to check the manual controls. Review the saved take and delete it. Use an authorized Amazon test account for purchase and restore testing.",Draft
 Release,,Release date,,Publisher
-Release,,Binary,"Hold for a signed production build, app-specific Amazon configuration and successful purchase tests.",Review
+Release,,Binary,Hold for publisher signing and successful Amazon purchase tests. Verify the embedded public key against the Presentavio pin.,Review
 Release,,Images,Use brand-assets/icon114.png and icon512.png. Review the eight screenshots per locale and replace emulator captures with verified Fire images before upload.,Review

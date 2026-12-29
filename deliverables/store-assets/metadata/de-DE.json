@@ -1,11 +1,11 @@
 {
   "locale": "de-DE",
-  "title": "Presentavio – Aufmachungspraxis",
+  "title": "Presentavio – Präsentationen üben",
   "shortDescription": "Übe Vorstellungsgespräche und Reden in Ruhe mit Aufnahmefunktion und einstellbarem Teleprompter.",
   "longDescription": "Schreibe dein Skript und übe in deinem Tempo. Nimm dich auf und höre einzelne Abschnitte an. Ergänze ein Transkript, um dein Sprechtempo zu schätzen und wiederholte Formulierungen zu prüfen.\n\nFünf Aufnahmen und drei Skripte sind kostenlos.\n\nDie Schätzungen beruhen auf Lautstärke und eingegebenem Text. Hintergrundgeräusche können das Ergebnis beeinflussen.",
   "features": [
     "Redestudio",
-    "Bauen Sie eine Probe",
+    "Probe planen",
     "Publikumsfragen",
     "Teleprompter",
     "Fortschritt"
@@ -16,7 +16,7 @@
     "Vorstellungsgespräch",
     "Skriptbibliothek",
     "Wörter pro Minute",
-    "Aufmachungspraxis"
+    "Präsentationen üben"
   ],
   "releaseNotes": "Planen Sie Ihren Vortrag Abschnitt für Abschnitt, üben Sie Rückfragen und wählen Sie die Inhalte Ihrer Berichte aus.",
   "privacyDraft": "Aufnahmen und Texte bleiben auf diesem Gerät, bis du sie exportierst. Der Sprachdienst deines Systems kann deine Stimme online übertragen. Nutze ihn nur, wenn du damit einverstanden bist.",

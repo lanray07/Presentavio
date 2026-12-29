@@ -2,10 +2,16 @@ package com.presentavio
 
 import android.graphics.Bitmap
 import android.media.MediaPlayer
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.*
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import org.junit.*
@@ -105,14 +111,32 @@ class StudioTest {
         m.file(e).delete()
     }
 
+    // Copy only our own window. A display capture could include notifications
+    // or other apps on a physical tablet.
+    private fun copyAppWindow(): Bitmap {
+        val window = rule.activity.window
+        val decor = window.decorView
+        check(decor.isAttachedToWindow && decor.isShown)
+        val image = Bitmap.createBitmap(decor.width, decor.height, Bitmap.Config.ARGB_8888)
+        val result = CompletableFuture<Int>()
+        PixelCopy.request(window, image, { result.complete(it) }, Handler(Looper.getMainLooper()))
+        val status = result.get(10, TimeUnit.SECONDS)
+        check(status == PixelCopy.SUCCESS) { "PixelCopy failed with status $status" }
+        return image
+    }
+
     @Test
     fun captures() {
         ready()
-        if (InstrumentationRegistry.getArguments().getString("capture") != "yes") return
+        val args = InstrumentationRegistry.getArguments()
+        if (args.getString("capture") != "yes") return
+        val windowOnly = args.getString("windowOnly") == "yes"
+        val fire = windowOnly &&
+            Build.MANUFACTURER == "Amazon" && Build.MODEL == "KFTRWI"
         require(
-            android.os.Build.FINGERPRINT.contains("generic") ||
-                android.os.Build.MODEL.contains("sdk", true)
+            fire || Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk", true)
         )
+        rule.waitUntil(30000) { m.libraryReady }
         require(m.entries.value.isEmpty())
         val e = fixture()
         val short = e.copy(id = Entry().id, created = e.created - 86400000, body = "")
@@ -163,7 +187,7 @@ class StudioTest {
                         }
                         rule.waitForIdle()
                         Thread.sleep(950)
-                        val bitmap = inst.uiAutomation.takeScreenshot()
+                        val bitmap = if (windowOnly) copyAppWindow() else inst.uiAutomation.takeScreenshot()
                         File(dir, "0${i+1}.png").outputStream().use {
                             bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
                         }
