@@ -22,4 +22,4 @@ try {
     Remove-Item Env:PV_SIGN_PASS -ErrorAction SilentlyContinue
     if($secret){$secret.Dispose()}
 }
-& "$PSScriptRoot/release-check.ps1" -Apk $OutputApk -CertificateSHA256 $publisher
+& "$PSScriptRoot/release-check.ps1" -Apk $OutputApk -CertificateSHA256 $publisher -UnsignedInput $UnsignedApk

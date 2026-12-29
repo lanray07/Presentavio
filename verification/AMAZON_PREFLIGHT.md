@@ -14,7 +14,25 @@ The release came from [source 88ef4cc](https://github.com/lanray07/Presentavio/c
 
 No audio was exported from Presentavio. This short test verified pause, explicit resume, saving and persistence on one device. It did not assess acoustic quality, wake-word activation or uninterrupted two-hour capture on build 17.
 
-### Release regression pass
+### Follow-up checks on build 17
+
+The console listed code 17 as **Not Submitted**. The read-only check confirmed a populated support email, the public support website, free download and all regions where Amazon sells apps. The default US listing and images showed Complete. Content rating showed Complete and the privacy questionnaire showed Saved for review with collection set to Yes. Both the [support](../SUPPORT.md) and [privacy](../PRIVACY.md) links returned HTTP 200 without authentication. No purchase, invitation, upload, declaration change or submission took place.
+
+The publisher signature and independent certificate pin passed again. All 200 entries of the reviewed unsigned APK matched the signed package byte for byte after decompression. The three additional entries were signing metadata. The new comparison is part of [publisher signing](../tools/sign-release.ps1) and can also run on existing files via [release-check.ps1](../tools/release-check.ps1). The APK itself is unchanged.
+
+The package checks found only the expected public activity, Amazon billing receiver protected by the Amazon notification permission and AndroidX profile receiver protected by the DUMP permission. The reminder receiver, Room service and startup provider were private. Cloud backup and device transfer each excluded all nine storage domains. The packaged catalogs, license text, notices, model and Amazon key matched the expected inputs. Both engineering releases also passed manifest and asset inspection.
+
+The debug build and instrumentation APK compiled. All 58 JVM tests and 24 Python tests passed. Existing release and legacy lint reports contained zero warnings and errors. Both builds' SDK logs and compiled profiles passed inspection. Populated Room migrations, ten report fixtures, 19 catalogs with 695 entries each, 19 metadata files, 226 worksheet fields, 152 screenshot pairs and 152 Fire captures passed automated checks. Screenshot validation covers the existing images, which predate the audio focus change.
+
+The [physical Fire](recording-2h.json) and [build 16 emulator](recording-16-emulator.json) measurements each passed a new offline continuity check covering elapsed time, PCM frames, checkpoints and final WAV size. Both describe earlier captures of 7,200 seconds. No two-hour recording was repeated or attributed to build 17.
+
+The muted Android 36 emulator with 16 KiB pages passed 49 functional test cases. These covered 17 core cases, nine scripted billing cases, two focus interruptions, two review safeguards, six layout cases, three repeated at double font scale, eight optional speech packs, one 120-second recording and one reminder. App UID byte counters stayed unchanged during the offline core suite. The test-signed optimized build loaded the Amazon API and decoded offline speech. No store transaction was attempted.
+
+The [reminder test](../app/src/androidTest/java/com/presentavio/ReminderDeviceTest.kt) sent an explicit local broadcast with Arabic copy. It verified the posted text, channel, icon, secret lock-screen visibility, auto-cancel flag and an immutable activity intent created by Presentavio. It removed the notification. The [standalone runner](../tools/reminder-test.ps1) also passed and restored notification permission. Both notification and microphone grants were off at shutdown. This does not test alarm scheduling or how a specific Fire OS lock screen renders the reminder.
+
+**Frame timing remains a limitation.** In a separate 36-second software-rendered reader measurement, all 1,601 frames exceeded 16.67 ms. The three window medians were 56.0, 52.4 and 52.4 ms with zero lost callbacks. See [earlier Fire measurements](READER_PERFORMANCE.md) for the physical comparison. No new hardware performance claim follows from the emulator run.
+
+### Earlier release regression pass
 
 Passed 58 JVM tests, 19 Python tests and 48 Android tests on the muted 16 KiB emulator, including nine scripted purchase cases, two focus tests and 120 seconds of recording. Optimized smoke testing used a test signature and passed Amazon API loading and offline speech decoding. The software renderer missed 1,814 of 1,814 frame deadlines. Rechecked both existing lint reports, SDK warning logs, compiled profiles, migrations, report fixtures, 19 catalogs, 226 worksheet fields and 152 Fire captures alongside the store assets. No new store checkout was attempted.
 
@@ -102,7 +120,9 @@ These SHA-256 values identify local engineering artifacts. Neither release APK i
 | Presentavio-legacy32-unsigned.apk | `d4ffda364408000e419fd1bebb74a8c9fa315a8608547308a5abcefbc3f0b5a7` |
 | Presentavio-release-unsigned.apk | `693888fc79c4a87e3904e90729910a0e3e960a23b6b1463478338e5dda2f5950` |
 
-## Earlier publisher build 15
+## Publisher build
+
+The original signing record below covers build 15. Use the reviewed input hash for the specific build being signed.
 
 The original production APK SHA-256 is `432dd7f5e635e6549a2e57cbd80c470916f2c34478afc6621bf4355fbe83c343`. The signing certificate SHA-256 is `fc482a71ead643721c9029be0c08a4c8ae9092e70c175cbb8b12c6d70c51d30a`. The signature, manifest, Amazon public key, model, native libraries and ZIP alignment passed release-check.ps1. The exact signed APK installed, launched into MainActivity and was removed on the KFTRWI. The sandbox and endurance runs used the debug APK.
 
@@ -124,9 +144,8 @@ This comparison preceded the build 16 upload. The [Fire comparison](READER_PERFO
 
 ## Remaining gates
 
-1. Review all declarations and confirm the public contact and distribution settings. For a fresh build, install the public PEM as described in [Amazon configuration](../deliverables/AMAZON.md). Keep private signing credentials out of source control.
-2. Verify purchases and restores on the Amazon-distributed release and review receipt validation and offline access before commercial rollout. The [sandbox and scripted cases](../deliverables/AMAZON_TESTS.md) are complete.
-3. Confirm publisher details, public privacy disclosures, rights, translations, speech quality and current Fire screenshots. Test notification appearance, TalkBack and data transfer behavior on target devices.
-4. Retain the publisher’s export assessment and test the signed candidate across the intended Fire models before a separate submission decision.
+1. Live App Testing and submission remain pending by publisher choice. Verify checkout and restore through Amazon distribution before rollout. The [sandbox and scripted cases](../deliverables/AMAZON_TESTS.md) cover local flows. Decide whether offline cached access and the lack of server receipt verification are acceptable.
+2. Publisher and editorial review remains open for declarations, rights, translations, screenshots and real speakers across supported languages. Retain the publisher’s export assessment. Console field status does not establish legal compliance.
+3. One physical Fire model has signed Alexa recovery evidence. The other selected models, notification appearance, screen reader navigation, device migration and thermal behavior still need hands-on coverage. The automated checks cover notification metadata, accessibility semantics and packaged backup rules.
 
 Use `python tools/amazon_forms.py --check` to validate the committed drafts without rewriting them. Set ANDROID_HOME and run `python tools/check_apk.py --require-key PATH_TO_APK` for the production manifest, model and public key fingerprint checks.

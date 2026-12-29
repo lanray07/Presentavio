@@ -9,6 +9,11 @@ def verify(log, rows):
     if 'OK (1 test)' not in log:
         raise ValueError('No successful Android endurance test')
     values = {k:int(v) for k,v in re.findall(r'(durationMs|wallMs|checkpoints|bytes)=(\d+)',log)}
+    return validate_measurements(values, rows)
+
+
+def validate_measurements(values, rows):
+    """Check timing and PCM continuity for both live and archived measurements."""
     if values.get('durationMs') != 7_200_000 or values.get('bytes') != 230_400_044:
         raise ValueError('Unexpected final duration or WAV size')
     if values.get('wallMs',0) < 7_190_000 or values.get('checkpoints',0) < 479:

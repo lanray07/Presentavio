@@ -15,6 +15,7 @@ adb shell am instrument -w -e class com.presentavio.StoreDeviceTest $runner *> .
 if($LASTEXITCODE -or !(Select-String 'OK \(9 tests\)' .work/store-device.log)){
  throw 'Amazon callback checks failed. See .work/store-device.log'
 }
+./tools/reminder-test.ps1 -Serial $Serial
 adb shell pm grant com.presentavio.studio android.permission.RECORD_AUDIO
 try {
  adb shell am instrument -w -e mutedEmulator yes -e class com.presentavio.FocusDeviceTest $runner *> .work/focus-device.log

@@ -1,6 +1,8 @@
 # Presentavio 1.2.6 · release review
 
-**BLOCKED** for submission. This is an engineering build of com.presentavio.studio, version codes 15 (default) and 14 (legacy), minimum API 26 and target 36. Limited testing on one Fire tablet. No verified store transaction, approved production signature or human speech benchmark. No backend, ads, remote inference or connected inference fees.
+**Build 17 is signed and saved in the Amazon draft.** Live App Testing and submission remain pending. See the [current release checks and open items](AMAZON_PREFLIGHT.md) for the publisher APK fingerprint, Alexa recovery on Fire, sandbox coverage and limits of the evidence. The archived two-hour captures cover earlier builds.
+
+The tables and build records below describe the earlier engineering packages, version codes 15 and 14. Their hashes, test counts and pending items apply to that snapshot only.
 
 ## Speech and storage
 
@@ -16,9 +18,9 @@ Voice following uses the recording stream. Select a script, enable Follow while 
 
 The Amazon product is a one-time ENTITLED item named `presentavio_premium_lifetime`. Display price comes from the SDK. No simulated purchase grants access. Refreshes run on resume. Full restore reconciles account, marketplace, paginated grants and cancellations. The app records fulfilled IDs and retries on later reconciliation. The local cache can be stale offline. There is no receipt verification backend. Review the [Amazon instructions](../deliverables/AMAZON.md) and provide the app-specific public key locally. Never put Amazon shared secrets or private signing material in this repository.
 
-Use `sh tools/ci.sh` on a provisioned Linux runner with JDK 17, SDK 36 and Python 3.11+. The Android instrumentation fixture is generated separately on Windows. Test Amazon App Tester and Live App Testing, account switches, refunds, interrupted fulfilment, reinstall and price localization. Test signed builds on Fire hardware, including low memory, long recordings, interruptions, offline start, accessibility, RTL and thermal load. Validate language-by-language speech accuracy and editorial quality. Clear branding, support contact, privacy URL and rights. Obtain signing authorization. Re-run QA on the exact signed artifact. No submission authorized.
+Use `sh tools/ci.sh` with JDK 17, SDK 36 and Python 3.11+ on a provisioned Linux runner. Generate the Android instrumentation fixture separately on Windows. Compare the signed APK against the exact unsigned input using the [release check instructions](../README.md). Keep signing credentials outside the repository.
 
-## Build and verification record
+## Archived build 15 verification record
 
 The [machine-readable results](results.json) contain APK hashes, exact unit cases, timing and stream offsets. The [48-case review](ACCEPTANCE.md) separates fixture coverage from outstanding device tests. [Amazon validation](AMAZON_TESTS.md) includes the sandbox catalog and expected outcomes.
 

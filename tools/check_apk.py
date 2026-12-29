@@ -40,13 +40,32 @@ def check_manifest(badging, tree, legacy):
             continue
         if values != ["0x0"]:
             raise ValueError(f"Release must disable {flag}")
-    receivers = re.split(r"(?m)^\s*E: ", tree)
-    matches = [block for block in receivers if block.startswith("receiver ") and
-               '"com.amazon.device.iap.ResponseReceiver"' in block]
-    if len(matches) != 1 or not re.search(
-            r'android:permission\([^)]+\)="com\.amazon\.inapp\.purchasing\.Permission\.NOTIFY"',
-            matches[0]) or not re.search(r"android:exported\([^)]+\)=\(type 0x12\)0xffffffff", matches[0]):
-        raise ValueError("Missing or incorrectly protected Amazon receiver")
+    public = {
+        ("activity", "com.presentavio.MainActivity"): [],
+        ("receiver", "com.amazon.device.iap.ResponseReceiver"): ["com.amazon.inapp.purchasing.Permission.NOTIFY"],
+        ("receiver", "androidx.profileinstaller.ProfileInstallReceiver"): ["android.permission.DUMP"],
+    }
+    reminder = ("receiver", "com.presentavio.ReminderReceiver")
+    seen = set()
+    for block in re.split(r"(?m)^\s*E: ", tree):
+        kind = block.partition(" ")[0]
+        if kind not in {"activity", "activity-alias", "receiver", "service", "provider"}:
+            continue
+        names = re.findall(r'android:name\([^)]+\)="([^"]+)"', block)
+        if len(names) != 1 or (kind, names[0]) in seen:
+            raise ValueError(f"Missing or duplicate {kind} identity")
+        component = (kind, names[0])
+        seen.add(component)
+        exported = re.findall(r"android:exported\([^)]+\)=\(type 0x12\)(\S+)", block)
+        permissions = re.findall(r'android:permission\([^)]+\)="([^"]+)"', block)
+        if component in public:
+            if exported != ["0xffffffff"] or permissions != public[component]:
+                raise ValueError(f"Incorrectly protected component: {component}")
+        elif exported != ["0x0"]:
+            raise ValueError(f"Expected private component: {component}")
+    missing = (set(public) | {reminder}) - seen
+    if missing:
+        raise ValueError(f"Missing required components: {sorted(missing)}")
 
 
 def check_assets(apk, model, require_key=False):
@@ -95,6 +114,41 @@ def check_backup_rules(tree):
             raise ValueError(f"Missing exclusions in {name}: {sorted(expected - exclusions)}")
 
 
+def check_catalog_assets(archive, assets):
+    # Region tags can use base-language files. check_catalog.py validates resolution.
+    required = {"locales.txt", "modes.json", "speech-packs.json", "NOTICE.txt", "Apache-2.0.txt"}
+    for name in sorted(required | {p.name for p in assets.glob("*.json")}):
+        path = f"assets/{name}"
+        if path not in archive.namelist() or archive.read(path) != (assets / name).read_bytes():
+            raise ValueError(f"Missing or outdated packaged asset: {name}")
+
+
+def check_payload(candidate, unsigned):
+    """Compare uncompressed entries. Signature verification runs separately."""
+    def entries(archive):
+        names = archive.namelist()
+        if len(names) != len(set(names)):
+            raise ValueError("Duplicate archive entry")
+        return set(names)
+
+    with ZipFile(candidate) as output, ZipFile(unsigned) as source:
+        expected, actual = entries(source), entries(output)
+        added = actual - expected
+        if expected - actual or any(not re.fullmatch(
+                r"META-INF/(MANIFEST\.MF|[\w-]{1,8}\.(SF|RSA|DSA|EC))", name)
+                for name in added):
+            raise ValueError("APK entry list changed during signing")
+        for name in sorted(expected):
+            with source.open(name) as before, output.open(name) as after:
+                while True:
+                    chunk = before.read(1024 * 1024)
+                    if chunk != after.read(1024 * 1024):
+                        raise ValueError(f"APK entry changed during signing: {name}")
+                    if not chunk:
+                        break
+        return len(expected)
+
+
 def inspect_apk(path, legacy=False, require_key=False):
     sdk = os.environ.get("ANDROID_HOME") or os.environ["ANDROID_SDK_ROOT"]
     aapt = Path(sdk) / "build-tools/36.0.0" / ("aapt.exe" if os.name == "nt" else "aapt")
@@ -116,6 +170,7 @@ def inspect_apk(path, legacy=False, require_key=False):
     model = json.loads((ROOT / "app/src/main/assets/speech-packs.json").read_text(encoding="utf8"))["en"]
     with ZipFile(path) as archive:
         present = check_assets(archive, model, require_key)
+        check_catalog_assets(archive, ROOT / "app/src/main/assets")
     print(path, "PASS manifest and assets. Amazon key:", "matches Presentavio" if present else "missing, engineering only")
 
 
@@ -124,5 +179,8 @@ if __name__ == "__main__":
     parser.add_argument("apk", type=Path)
     parser.add_argument("--legacy32", action="store_true")
     parser.add_argument("--require-key", action="store_true")
+    parser.add_argument("--unsigned-input", type=Path)
     args = parser.parse_args()
     inspect_apk(args.apk, args.legacy32, args.require_key)
+    if args.unsigned_input:
+        print(check_payload(args.apk, args.unsigned_input), "entries match unsigned input")

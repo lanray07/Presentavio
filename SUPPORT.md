@@ -9,7 +9,8 @@ Open **New script**, enter your text and choose **Teleprompter**. Press **Start*
 ## Recording and speech
 
 - If recording fails, check Presentavio’s microphone permission in the tablet’s app settings. Close other apps using the microphone and check available storage. Keep Presentavio in the foreground while recording.
-- A two-hour recording uses about 230 MB for audio alone. Leave extra room for processing and other files. If interrupted, reopen the app and check the library for a recovered take before starting over.
+- A two-hour recording uses about 230 MB for audio alone. Leave extra room for processing and other files.
+- If Alexa interrupts and the recorder shows **Paused**, wait until Alexa closes. Tap **Resume** to continue the same take or **Finish and save** to keep what you recorded. The microphone stays off until you resume. If the app closed, reopen it and check the library for a recovered take before starting over.
 - For offline transcription or following, select a speech model that matches your spoken language. The interface language and available speech models can differ. Manual scrolling remains available.
 - If spoken prompts are unavailable, check that the tablet has an offline voice installed for your language.
 

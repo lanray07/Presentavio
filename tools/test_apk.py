@@ -3,9 +3,12 @@ import hashlib
 import io
 import unittest
 from unittest.mock import patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from check_apk import AMAZON_KEY, PERMISSIONS, check_assets, check_manifest, check_backup_rules
+from check_apk import (AMAZON_KEY, PERMISSIONS, check_assets, check_manifest,
+                       check_backup_rules, check_catalog_assets, check_payload)
 
 
 class CandidateTests(unittest.TestCase):
@@ -18,11 +21,71 @@ launchable-activity: name='com.presentavio.MainActivity'
   A: android:fullBackupContent(0x010104eb)=(type 0x12)0x0
   A: android:allowBackup(0x01010280)=(type 0x12)0x0
   A: android:usesCleartextTraffic(0x010104ec)=(type 0x12)0x0
+  E: activity (line=49)
+    A: android:name(0x01010003)="com.presentavio.MainActivity"
+    A: android:exported(0x01010010)=(type 0x12)0xffffffff
+  E: receiver (line=52)
+    A: android:name(0x01010003)="androidx.profileinstaller.ProfileInstallReceiver"
+    A: android:permission(0x01010006)="android.permission.DUMP"
+    A: android:exported(0x01010010)=(type 0x12)0xffffffff
   E: receiver (line=58)
     A: android:name(0x01010003)="com.amazon.device.iap.ResponseReceiver"
     A: android:permission(0x01010006)="com.amazon.inapp.purchasing.Permission.NOTIFY"
     A: android:exported(0x01010010)=(type 0x12)0xffffffff
+  E: receiver (line=68)
+    A: android:name(0x01010003)="com.presentavio.ReminderReceiver"
+    A: android:exported(0x01010010)=(type 0x12)0x0
 """
+
+    def test_reminder_receiver_must_be_private(self):
+        prefix, _, reminder = self.tree.rpartition("  E: receiver")
+        with self.assertRaisesRegex(ValueError, "ReminderReceiver"):
+            check_manifest(self.badging, prefix, False)
+        for suffix in (reminder.replace("0x0\n", "0xffffffff\n"),
+                       reminder.replace("android:exported", "android:enabled")):
+            with self.assertRaisesRegex(ValueError, "ReminderReceiver"):
+                check_manifest(self.badging, prefix + "  E: receiver" + suffix, False)
+
+    def test_exported_components_are_restricted(self):
+        with self.assertRaises(ValueError):
+            check_manifest(self.badging, self.tree.replace("android.permission.DUMP", "other"), False)
+        for kind in ("service", "activity", "activity-alias", "provider", "receiver"):
+            extra = f'  E: {kind} (line=80)\n    A: android:name(0x01010003)="other"\n'
+            with self.assertRaisesRegex(ValueError, "private component"):
+                check_manifest(self.badging, self.tree + extra +
+                               "    A: android:exported(0x01010010)=(type 0x12)0xffffffff\n", False)
+
+    def test_catalog_and_notices_match_the_build_sources(self):
+        with TemporaryDirectory() as folder, ZipFile(io.BytesIO(), "w") as apk:
+            assets = Path(folder)
+            for name in ("locales.txt", "modes.json", "speech-packs.json", "Apache-2.0.txt", "en.json"):
+                (assets / name).write_bytes(b"en")
+                apk.writestr("assets/" + name, b"en")
+            with self.assertRaisesRegex(ValueError, "NOTICE"):
+                check_catalog_assets(apk, assets)
+            (assets / "NOTICE.txt").write_bytes(b"license")
+            apk.writestr("assets/NOTICE.txt", b"license")
+            check_catalog_assets(apk, assets)
+            (assets / "en.json").write_bytes(b"new")
+            with self.assertRaisesRegex(ValueError, "en.json"):
+                check_catalog_assets(apk, assets)
+
+    def test_signing_must_preserve_all_payload_bytes(self):
+        def archive(files):
+            stream = io.BytesIO()
+            with ZipFile(stream, "w") as apk:
+                for name, data in files.items():
+                    apk.writestr(name, data)
+            return stream
+
+        files = {"classes.dex": b"code", "assets/model": bytes(1024 * 1024)}
+        source = archive(files)
+        self.assertEqual(2, check_payload(archive({**files, "META-INF/APP.RSA": b"sig"}), source))
+        for changed in ({"classes.dex": b"code"}, {**files, "classes.dex": b"edit"},
+                        {**files, "assets/model": files["assets/model"] + b"x"},
+                        {**files, "META-INF/extra": b"data"}):
+            with self.assertRaises(ValueError):
+                check_payload(archive(changed), source)
 
     def test_profile_is_specific_to_each_release(self):
         check_manifest(self.badging, self.tree, False)

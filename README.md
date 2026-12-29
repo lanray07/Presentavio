@@ -6,7 +6,7 @@ See the [Amazon preflight](verification/AMAZON_PREFLIGHT.md) for the current eng
 
 See the [Fire reader follow-up](verification/READER_PERFORMANCE.md) for the latest scrolling measurements and test scope.
 
-Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon distribution target is Fire tablets. See [the release review](verification/RELEASE_1.2.6.md) before installing or distributing. This is an engineering build.
+Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon draft targets Fire tablets. Publisher-signed build 17 is saved and unsubmitted. Live App Testing is pending.
 
 ## Rehearsal reliability and launch time
 
@@ -65,7 +65,15 @@ Follow the [publisher signing instructions](verification/AMAZON_PREFLIGHT.md#pub
 
 ## Release engineering
 
-The Linux entry point is `sh tools/ci.sh`. [The GitHub Actions template](verification/android-ci.yml) is inactive. Installing a workflow requires GitHub workflow permission. No workflow uploads an application or performs a purchase. [The Amazon test plan](verification/AMAZON_TESTS.md) includes sandbox setup. Before distribution, inspect a publisher-signed candidate with `./tools/release-check.ps1 -Apk <path> -CertificateSHA256 <expected-hex>`. Never use an untrusted APK to determine the expected fingerprint. A passing package inspection does not clear device and store tests.
+The Linux entry point is `sh tools/ci.sh`. [The GitHub Actions template](verification/android-ci.yml) is inactive. Installing a workflow requires GitHub workflow permission. No workflow uploads an application or performs a purchase. [The Amazon test plan](verification/AMAZON_TESTS.md) includes sandbox setup.
+
+From the matching source checkout, load `env.ps1` and inspect the publisher APK using the independently recorded certificate fingerprint and the original unsigned input. The command verifies the signature, compares every payload entry and checks the packaged catalogs, notices, model, permissions, backup rules and native alignment.
+
+```powershell
+./tools/release-check.ps1 -Apk $signedApk -CertificateSHA256 $publisherFingerprint -UnsignedInput $unsignedApk
+```
+
+The dedicated emulator suite in `tools/device.ps1` includes a local reminder check. To run it separately with both debug APKs installed, use `./tools/reminder-test.ps1 -Serial $emulatorSerial`. This checks the posted notification and restores temporary notification permission. Review the visible notification and screen reader behavior on target hardware separately.
 
 For an offline build, seed Gradle and the SDK first. Run `python tools/bootstrap.py` once and cache app/libs and app/speech privately. Re-running the bootstrap verifies existing inputs. The launcher downloads no models without user action. To import a reviewed optional model, select the speaking language, open Offline speech, download in the browser and choose Import ZIP. Validate the file against the pinned catalog. The operating system or browser may retain downloaded copies outside the app.
 

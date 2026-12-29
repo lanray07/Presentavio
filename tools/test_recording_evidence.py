@@ -1,5 +1,8 @@
+import json
 import unittest
-from recording_evidence import physical_capture, verify
+from pathlib import Path
+
+from recording_evidence import physical_capture, validate_measurements, verify
 
 
 class DurationGate(unittest.TestCase):
@@ -10,6 +13,18 @@ class DurationGate(unittest.TestCase):
 
     def test_valid(self):
         self.assertEqual(verify(self.log,self.rows)['frames'],360000)
+
+    def test_archived_two_hour_measurements(self):
+        root = Path(__file__).resolve().parents[1] / 'verification'
+        for filename, page_size in [('recording-2h.json', 4096), ('recording-16-emulator.json', 16384)]:
+            with self.subTest(filename=filename):
+                record = json.loads((root / filename).read_text(encoding='utf-8-sig'))
+                self.assertEqual(record['pageBytes'], page_size)
+                self.assertRegex(record['apkSha256'], '^[a-f0-9]{64}$')
+                values = {k: record[k] for k in ('durationMs', 'wallMs', 'checkpoints', 'bytes')}
+                measured = validate_measurements(values, record['samples'])
+                for key in ('status', 'frames', 'observedPssRangeKB'):
+                    self.assertEqual(record[key], measured[key])
 
     def test_hardware_trace_requires_cleanup_and_identity(self):
         meta = ['versionName=1.2.6', 'apkSha256=' + 'a' * 64, 'pageBytes=4096', 'sdk=28',
