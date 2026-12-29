@@ -1,5 +1,21 @@
 # Presentavio 1.2.6 Amazon preflight
 
+## Local candidate 17 on 29 December 2026
+
+The Amazon draft remains on code 16. The following evidence is for local candidate 17. No tester invitation, Live App Testing release, purchase, upload or submission took place during this pass.
+
+- Temporary audio-focus loss pauses capture, checkpoints the current WAV and suspends automatic scrolling. Resume stays disabled while focus is unavailable. Returning focus leaves the microphone paused until the speaker explicitly resumes. Finish and save remains available. Permanent loss and backgrounding still end the take. A microphone permission revocation may terminate the process and requires recovery on next launch.
+- On a muted Android 36 emulator with 16 KiB pages, two tests requested exclusive transient audio focus through Android. They checked for an unchanged file after focus returned, same-file recording after an explicit Resume, direct saving while paused, one saved take, matching PCM length and WAV header, and no pending metadata. Permanent loss after resuming was simulated through the callback. These tests and the nine [store tests](AMAZON_TESTS.md) passed twice.
+- Passed 58 JVM and 19 Python tests. The 48 Android tests include 17 core, six layout, two review, three large-font, eight speech-pack and one 120-second recording test in addition to the 11 above. The software-rendered emulator advanced 3,892 pixels in 36 seconds but missed 1,779 of 1,780 frame deadlines. No physical Alexa or two-hour test was performed on this candidate. The build 16 evidence below remains historical.
+- Checked 695 keys in each of 19 independent runtime catalogs, 19 metadata files, 152 screenshot pairs, 152 Fire PNGs, 226 worksheet fields, 10 report fixtures and populated migrations. The public GitHub support and privacy links both returned HTTP 200 anonymously. Existing images predate the new audio-focus status. The new translations need editorial and on-device accessibility review.
+- Both release variants passed lint, SDK warning, compiled profile, Amazon key, manifest and native alignment checks. All three packaged catalog sets matched the source. A test-signed copy of the optimized main APK passed 16 KiB ZIP alignment, Amazon API loading and offline speech decoding. The hashes below identify local engineering artifacts only.
+
+| Local artifact | SHA-256 |
+|---|---|
+| Unsigned code 17 | `89af570f43d39956b5b111af660140507bd1715e1eb94337114f1ecdfc2dd4cc` |
+| Debug code 17 | `3bdb30f3ec5b995ca96a9c6efec31fa7dc258d1bf4d7c585057a6ac965a71b1c` |
+| Unsigned legacy code 14 | `aeabb612ccfd3f369b55223ecf6b479ecd92eb3091f882727ddc16ed0c4dc20a` |
+
 ## Current Amazon draft, 29 December 2026
 
 Amazon saved `Presentavio-1.2.6-16-production.apk` (version code 16) in place of code 15. The release retained eight Fire tablets, zero TV and zero automotive devices, DRM off and the checked export certification. Neither the app nor its entitlement was submitted for review.

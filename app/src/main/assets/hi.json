@@ -692,5 +692,6 @@
  "New simulation": "नया अनुकरण",
  "Edit goal": "लक्ष्य संपादित करें",
  "Review answers": "उत्तरों की समीक्षा",
- "Side margins": "किनारों का अंतर"
+ "Side margins": "किनारों का अंतर",
+ "Paused while another app uses audio": "किसी दूसरे ऐप में ऑडियो के इस्तेमाल के कारण रिकॉर्डिंग रुकी है"
 }

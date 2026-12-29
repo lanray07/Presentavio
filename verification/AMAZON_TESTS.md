@@ -54,5 +54,8 @@ Amazon’s [App Tester response list](https://developer.amazon.com/docs/in-app-p
 | Restore without purchases | No grant, explanatory message | PASS |
 | Fulfilment interruption | Retry on later reconciliation | PASS scripted Android service exception and retry |
 
-A local receipt cache cannot detect a changed account before a successful user response. The store session requires separate review of receipt verification, tampering resistance and offline policy before commercial rollout.
+## Candidate 17 local review
 
+All nine scripted Android tests passed twice on a muted 16 KiB emulator. New cases reject a cache missing the user, marketplace, active flag or nonblank receipt ID, reconcile a canceled checkout without granting Premium, and reject checkout and restore responses for the wrong marketplace. The private preference cache preserves previously reconciled lifetime access during a temporary outage. A complete matching refresh replaces it. Account changes and revocations cannot be detected offline before a successful response. Local consistency checks do not establish authenticity against a modified client.
+
+Live App Testing remains pending by publisher choice. Before commercial rollout, exercise purchase, restore and revocation on the Amazon-distributed binary with an approved tester. Review the offline policy and server-side receipt validation. The app has no receipt verification backend. Keep developer credentials outside the APK. See [Amazon's testing overview](https://developer.amazon.com/docs/in-app-purchasing/iap-testing-overview).

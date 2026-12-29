@@ -91,6 +91,8 @@ fun requireRecordingSpace(available: Long, starting: Boolean) {
     if (available <= reserve) throw RecordingSpaceException()
 }
 
+enum class CaptureState { RECORDING, WAITING_FOR_FOCUS, PAUSED }
+
 class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)? = null) {
     @Volatile var stop = false
     @Volatile
@@ -104,7 +106,32 @@ class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)
         }
     }
 
-    @Volatile var paused = false
+    private val state = MutableStateFlow(CaptureState.RECORDING)
+    val playback: kotlinx.coroutines.flow.StateFlow<CaptureState> = state
+    val paused get() = state.value != CaptureState.RECORDING
+
+    // Both UI actions and focus callbacks run on the main thread. Focus gain
+    // only enables Resume. Never restart the microphone without a new tap.
+    internal fun focusChanged(change: Int) {
+        if (stop) return
+        when (change) {
+            AudioManager.AUDIOFOCUS_LOSS -> interrupt()
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT,
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK ->
+                state.value = CaptureState.WAITING_FOR_FOCUS
+            AudioManager.AUDIOFOCUS_GAIN ->
+                state.compareAndSet(CaptureState.WAITING_FOR_FOCUS, CaptureState.PAUSED)
+        }
+    }
+
+    fun togglePause() {
+        if (stop) return
+        when (state.value) {
+            CaptureState.RECORDING -> state.value = CaptureState.PAUSED
+            CaptureState.PAUSED -> state.value = CaptureState.RECORDING
+            CaptureState.WAITING_FOR_FOCUS -> return
+        }
+    }
     @Volatile var discard = false
     val meter = MutableStateFlow(0 to 0)
 
@@ -114,7 +141,7 @@ class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)
         val manager = ctx.getSystemService(AudioManager::class.java)
         val focus =
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-                .setOnAudioFocusChangeListener { if (it < 0) interrupt() }
+                .setOnAudioFocusChangeListener(::focusChanged)
                 .build()
         require(manager.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED)
         try {
@@ -133,25 +160,26 @@ class Capture(val ctx: Context, val file: File, val feed: ((ShortArray) -> Unit)
                     val b = ByteBuffer.allocate(FRAME_BYTES).order(ByteOrder.LITTLE_ENDIAN)
                     val pcm = b.asShortBuffer()
                     var filled = 0
-                    rec.startRecording()
-                    check(rec.recordingState == AudioRecord.RECORDSTATE_RECORDING)
                     val levels = ByteArrayOutputStream()
                     SessionWriter(out).use { writer ->
                         while (!stop && levels.size() < MAX_FRAMES) {
                             if (paused) {
                                 feed?.invoke(shortArrayOf())
-                                rec.stop()
+                                if (rec.recordingState == AudioRecord.RECORDSTATE_RECORDING) rec.stop()
                                 filled = 0
                                 writer.pause()
                                 while (paused && !stop) {
                                     writer.checkHealth()
                                     Thread.sleep(40)
                                 }
-                                if (stop) break
+                                continue
+                            }
+                            if (rec.recordingState != AudioRecord.RECORDSTATE_RECORDING) {
                                 rec.startRecording()
                                 check(rec.recordingState == AudioRecord.RECORDSTATE_RECORDING)
                             }
                             val n = rec.read(raw, filled, raw.size - filled)
+                            if (stop) break
                             check(n > 0)
                             if (paused) {
                                 filled = 0

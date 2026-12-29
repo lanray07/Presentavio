@@ -101,7 +101,11 @@ class Store internal constructor(
     private var requestedRestore = false
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private val timeout = Runnable { unavailable() }
-    var premium by mutableStateOf(!account.isNullOrBlank() && cache.getBoolean("active", false))
+    var premium by mutableStateOf(
+        !account.isNullOrBlank() && !market.isNullOrBlank() &&
+            cache.getBoolean("active", false) &&
+            cache.getStringSet("receipts", null).orEmpty().any { it.isNotBlank() }
+    )
         private set
 
     var price by mutableStateOf("")
@@ -173,7 +177,7 @@ class Store internal constructor(
         if (
             r.requestStatus != UserDataResponse.RequestStatus.SUCCESSFUL ||
                 user == null ||
-                user.userId.isNullOrBlank()
+                user.userId.isNullOrBlank() || user.marketplace.isNullOrBlank()
         ) {
             unavailable()
             return
@@ -240,6 +244,10 @@ class Store internal constructor(
                 }
                 val ids =
                     Ledger(account!!).page(account!!, listOf(receipt.grant()), false).orEmpty()
+                if (receipt.isCanceled) {
+                    connect(true)
+                    return
+                }
                 if (ids.isEmpty()) {
                     status = "Purchase not completed"
                     return

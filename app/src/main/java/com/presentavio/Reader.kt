@@ -41,13 +41,19 @@ fun Live(m: Model) {
         return
     }
     val data by cap.meter.collectAsState()
-    var paused by remember { mutableStateOf(cap.paused) }
+    val state by cap.playback.collectAsState()
+    val paused = state != CaptureState.RECORDING
+    val waiting = state == CaptureState.WAITING_FOR_FOCUS
     // Keep meter changes in the progress drawing phase. Only recompose the clocks per second.
     val seconds by remember(cap) { derivedStateOf { data.first / 1000 } }
     val remaining = (m.seconds - seconds) * 1000L
     Actions {
         Text(
-            if (paused) tr("Paused") else tr("Recording"),
+            when {
+                waiting -> tr("Paused while another app uses audio")
+                paused -> tr("Paused")
+                else -> tr("Recording")
+            },
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             color =
                 if (paused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
@@ -57,14 +63,11 @@ fun Live(m: Model) {
         Text((if (remaining < 0) "+" else "−") + m.clock(abs(remaining)))
     }
     LinearProgressIndicator(
-        progress = { sqrt(data.second / 255f) },
+        progress = { if (paused) 0f else sqrt(data.second / 255f) },
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = m.t("Volume") },
     )
     Actions {
-        Act(if (paused) "Resume" else "Pause") {
-            paused = !paused
-            cap.paused = paused
-        }
+        Act(if (paused) "Resume" else "Pause", enabled = !waiting) { cap.togglePause() }
         Act("Finish and save", true) { cap.stop = true }
         Act("Cancel") {
             cap.discard = true
@@ -252,7 +255,10 @@ fun Reader(m: Model) {
         }
     }
     val segments = remember(e?.meta) { e?.parts().orEmpty() }
-    val running = m.running
+    val capturePaused = m.capture?.playback?.collectAsState()?.value?.let {
+        it != CaptureState.RECORDING
+    } ?: false
+    val running = m.running && !capturePaused
     val window = LocalActivity.current?.window
     val pacing = remember(window, running, align, e?.id) {
         if (running && e != null && align == null && window != null &&
@@ -361,7 +367,7 @@ fun Reader(m: Model) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (m.capture == null) Act("Back") { m.open("Speech studio") }
-            if (align == null) Act(if (running) "Pause" else "Start", true) { m.running = !running }
+            if (align == null) Act(if (running) "Pause" else "Start", true, !capturePaused) { m.running = !running }
             ReaderClock(m, active, target, countDown)
             val scope = rememberCoroutineScope()
             Act("Restart") {

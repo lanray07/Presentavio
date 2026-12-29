@@ -92,13 +92,57 @@ class StoreDeviceTest {
         )
     }
 
-    private fun response(status: PurchaseResponse.RequestStatus) {
+    private fun response(status: PurchaseResponse.RequestStatus, market: String = "US", canceled: Boolean = false) {
         store.onPurchaseResponse(
             PurchaseResponseBuilder().setRequestId(service.checkout)
-                .setRequestStatus(status).setUserData(account("US")).apply {
-                    if (status == PurchaseResponse.RequestStatus.SUCCESSFUL) setReceipt(receipt())
+                .setRequestStatus(status).setUserData(account(market)).apply {
+                    if (status == PurchaseResponse.RequestStatus.SUCCESSFUL) setReceipt(receipt(canceled))
                 }.build()
         )
+    }
+
+    @Test fun incompleteOfflineGrantCannotUnlock() = runCase {
+        connect()
+        page(listOf(receipt()))
+        assertTrue(Store(cache, service).premium)
+        for (key in listOf("account", "market", "receipts", "active")) {
+            cache.edit().remove(key).commit()
+            assertFalse(Store(cache, service).premium)
+            connect()
+            page(listOf(receipt()))
+            // Restore identity for the next independent cache corruption.
+            cache.edit().putString("account", "test-user").putString("market", "US").commit()
+            assertTrue(Store(cache, service).premium)
+        }
+        cache.edit().putStringSet("receipts", setOf(" ")).commit()
+        assertFalse(Store(cache, service).premium)
+    }
+
+    @Test fun canceledCheckoutReconcilesBeforeGrant() = runCase {
+        connect()
+        page()
+        store.buy()
+        response(PurchaseResponse.RequestStatus.SUCCESSFUL, canceled = true)
+        assertTrue(store.checking)
+        assertFalse(store.premium)
+        connect()
+        page(listOf(receipt(true)))
+        assertFalse(store.premium)
+        assertTrue(service.attempts.isEmpty())
+    }
+
+    @Test fun mismatchedCheckoutAndRestoreAreRejected() = runCase {
+        connect()
+        page()
+        store.buy()
+        response(PurchaseResponse.RequestStatus.SUCCESSFUL, market = "GB")
+        assertTrue(store.checking)
+        assertFalse(store.premium)
+        connect("GB")
+        page(listOf(receipt()), market = "US")
+        assertFalse(Store(cache, service).premium)
+        assertEquals("Store unavailable", store.status)
+        assertTrue(service.attempts.isEmpty())
     }
 
     @Test fun missingSkuAndFailedCheckoutStayLocked() = runCase {

@@ -692,5 +692,6 @@
  "New simulation": "新しいシミュレーション",
  "Edit goal": "目標の編集",
  "Review answers": "回答レビュー",
- "Side margins": "左右の余白"
+ "Side margins": "左右の余白",
+ "Paused while another app uses audio": "別のアプリが音声を使用しているため一時停止中"
 }

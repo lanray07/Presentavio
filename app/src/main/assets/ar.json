@@ -692,5 +692,6 @@
  "New simulation": "محاكاة جديدة",
  "Edit goal": "هدف إديت",
  "Review answers": "الردود على الاستعراض",
- "Side margins": "الهوامش الجانبية"
+ "Side margins": "الهوامش الجانبية",
+ "Paused while another app uses audio": "تم الإيقاف مؤقتًا أثناء استخدام تطبيق آخر للصوت"
 }

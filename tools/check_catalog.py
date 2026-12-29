@@ -28,9 +28,10 @@ for mode in modes:
         assert key in ref, key
 
 for tag in locales:
-    data = read(tag.split("-")[0] + ".json")
-    if (base / (tag + ".json")).exists():
-        data.update(read(tag + ".json"))
+    # Model.t loads one complete JSON file. Merging a regional file into
+    # the base here would hide missing translations at runtime.
+    code = tag if (base / (tag + ".json")).exists() else tag.split("-")[0]
+    data = read(code + ".json")
     missing = [key for key in ref if not data.get(key, "").strip()]
     if missing:
         raise ValueError((tag, missing[:5]))

@@ -10,8 +10,17 @@ if($LASTEXITCODE){throw 'Test install failed'}
 adb shell cmd connectivity airplane-mode enable
 adb shell settings get global airplane_mode_on > deliverables/android/airplane.log
 $before=./tools/uid-traffic.ps1 -Serial $Serial
+$runner='com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner'
+adb shell am instrument -w -e class com.presentavio.StoreDeviceTest $runner *> .work/store-device.log
+if($LASTEXITCODE -or !(Select-String 'OK \(9 tests\)' .work/store-device.log)){
+ throw 'Amazon callback checks failed. See .work/store-device.log'
+}
 adb shell pm grant com.presentavio.studio android.permission.RECORD_AUDIO
 try {
+ adb shell am instrument -w -e mutedEmulator yes -e class com.presentavio.FocusDeviceTest $runner *> .work/focus-device.log
+ if($LASTEXITCODE -or !(Select-String 'OK \(2 tests\)' .work/focus-device.log)){
+  throw 'Audio focus checks failed. See .work/focus-device.log'
+ }
  adb shell am instrument -w -e expectedPageBytes $PageBytes -e mutedEmulator yes -e class 'com.presentavio.StudioTest#navigation,com.presentavio.StudioTest#recordsAndAudio,com.presentavio.PracticeTest,com.presentavio.RecognitionTest,com.presentavio.AdvancedTest,com.presentavio.SessionDeviceTest,com.presentavio.RecoveryDeviceTest' com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner *> deliverables/android/final-device.log
 }finally{
  adb shell pm revoke com.presentavio.studio android.permission.RECORD_AUDIO
