@@ -87,7 +87,7 @@ fun ReaderToggle(label: String, on: Boolean, click: () -> Unit) {
         click,
         colors = color,
         modifier =
-            Modifier.semantics {
+            Modifier.heightIn(min = 48.dp).semantics {
                 role = Role.Switch
                 toggleableState = androidx.compose.ui.state.ToggleableState(on)
             },
@@ -174,7 +174,10 @@ private fun ReaderPhase(phase: State<String>) {
         Modifier.size(
             with(density) { layouts.values.maxOf { it.size.width }.toDp() },
             with(density) { layouts.values.maxOf { it.size.height }.toDp() },
-        ).semantics { text = layouts.getValue(phase.value).layoutInput.text }
+        ).semantics {
+            text = layouts.getValue(phase.value).layoutInput.text
+            liveRegion = LiveRegionMode.Polite
+        }
     ) {
         val label = layouts.getValue(phase.value)
         val x = if (layoutDirection == LayoutDirection.Rtl) size.width - label.size.width else 0f
@@ -190,10 +193,7 @@ fun Reader(m: Model) {
     var font by rememberSaveable { mutableFloatStateOf(m.get("font", "34").toFloat()) }
     var mirror by rememberSaveable { mutableStateOf(false) }
     var options by rememberSaveable { mutableStateOf(false) }
-    val clock = rememberSaveable { mutableLongStateOf(0) }
-    // Preserve millisecond timing for pause and restart without invalidating the whole reader
-    // on every vsync. All cues and formatted labels use integer seconds.
-    val elapsed by remember { derivedStateOf { clock.longValue / 1000 * 1000 } }
+    val clock = rememberSaveable(saver = ReaderTime.saver) { ReaderTime() }
     val density = LocalDensity.current.density
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     var spacing by rememberSaveable { mutableFloatStateOf(m.get("spacing", "1.48").toFloat()) }
@@ -235,9 +235,9 @@ fun Reader(m: Model) {
     var timingOptions by rememberSaveable { mutableStateOf(false) }
     val countDown = m.get("countdown") == "1"
     val target = (m.seconds + extra) * 1000L
-    val active = remember(prep) { derivedStateOf { (elapsed - prep).coerceAtLeast(0L) } }
-    val preparing by remember(prep) { derivedStateOf { elapsed < prep } }
-    val started by remember { derivedStateOf { clock.longValue > 0 } }
+    val active = remember(prep) { derivedStateOf { (clock.displayMillis - prep).coerceAtLeast(0L) } }
+    val preparing by remember(prep) { derivedStateOf { clock.displayMillis < prep } }
+    val started = clock.started
     val warning = m.get("warning", "15").toIntOrNull() ?: 15
     val phase = remember(active, target, warning) {
         derivedStateOf { timerState(active.value, target, warning) }
@@ -282,25 +282,25 @@ fun Reader(m: Model) {
     }
     LaunchedEffect(running, align, prep, e?.id, pacing) {
         if (running) {
-            val origin = SystemClock.elapsedRealtime() - clock.longValue
+            val origin = SystemClock.elapsedRealtime() - clock.millis
             // Show and lay out the status row before continuous playback begins.
             // Keep the timer anchored to Start, including this initial layout.
-            if (pacing != null && clock.longValue == 0L && prep == 0L) {
-                clock.longValue = 1L
+            if (pacing != null && clock.millis == 0L && prep == 0L) {
+                clock.millis = 1L
                 withFrameNanos { }
                 delay(34)
             }
             // Keep a single scroll mutation until a gesture takes priority. A drag cancels
             // only the child, so hands-free scrolling can resume when the gesture finishes.
             while (isActive) {
-                if (e == null || clock.longValue < prep || align != null) {
+                if (e == null || clock.millis < prep || align != null) {
                     delay(50)
-                    clock.longValue = SystemClock.elapsedRealtime() - origin
+                    clock.millis = SystemClock.elapsedRealtime() - origin
                     continue
                 }
                 if (scroll.isScrollInProgress || !scroll.canScrollForward) {
                     delay(50)
-                    clock.longValue = SystemClock.elapsedRealtime() - origin
+                    clock.millis = SystemClock.elapsedRealtime() - origin
                     continue
                 }
                 launch {
@@ -314,7 +314,7 @@ fun Reader(m: Model) {
                             previous = frame
                             // Avoid invalidating timer observers on every display refresh.
                             if (frame >= nextTick) {
-                                clock.longValue = SystemClock.elapsedRealtime() - origin
+                                clock.millis = SystemClock.elapsedRealtime() - origin
                                 nextTick = frame + 50_000_000L
                             }
                             val pixels = motion.advance(speed * density, delta)
@@ -373,20 +373,20 @@ fun Reader(m: Model) {
             Act("Restart") {
                 align?.reposition(0)
                 m.match = -1
-                clock.longValue = 0
+                clock.millis = 0
                 extra = 0
                 alerted = false
                 m.running = false
                 scope.launch { scroll.scrollTo(0) }
             }
-            if (e != null) Act("Options") { options = !options }
+            if (e != null) ReaderToggle("Options", options) { options = !options }
             if (e != null && m.capture == null && m.followReady())
                 ReaderToggle("Follow while recording", m.get("follow") == "1") {
                     m.put("follow", if (m.get("follow") == "1") "0" else "1")
                 }
             if (align != null) Label("Follow while recording")
             if (m.capture == null) Act("Record", click = LocalRecordAction.current)
-            Act("Rehearsal timer", timingOptions) { timingOptions = !timingOptions }
+            ReaderToggle("Rehearsal timer", timingOptions) { timingOptions = !timingOptions }
         }
         if ((started || segments.isNotEmpty()) && align == null) {
             Row(
@@ -395,7 +395,7 @@ fun Reader(m: Model) {
             ) {
                 if (preparing) Label("Preparation")
                 else if (segments.isEmpty()) ReaderPhase(phase)
-                else Label(phase.value)
+                else Box(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) { Label(phase.value) }
                 if (segments.isNotEmpty()) {
                     val activeMs = active.value
                     val current = currentSection(segments.map { it.seconds }, activeMs)
@@ -520,7 +520,7 @@ fun Reader(m: Model) {
             contentAlignment = Alignment.Center,
         ) {
             if (preparing) {
-                Text(m.clock(prep - elapsed), fontSize = 72.sp, color = gold)
+                Text(m.clock(prep - clock.displayMillis), fontSize = 72.sp, color = gold)
             } else if (e == null)
                 Text(
                     m.clock(if (countDown) abs(target - active.value) else active.value),

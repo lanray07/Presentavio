@@ -1,5 +1,26 @@
 # Fire tablet reader follow-up
 
+## Build 17 and reader clock comparison
+
+On 29 December 2026 the publisher-signed build 17 on the physical KFTRWI matched the [recorded APK digest](AMAZON_PREFLIGHT.md). Three force-stopped launches returned OK with MainActivity focused and Android TotalTime values of 187, 120 and 121 ms. These measure initial display only. The installed package was then removed. The Amazon draft still contains that unchanged version.
+
+The local reader change keeps precise playback milliseconds for pause and restoration while publishing only start, reset and whole-second changes to Compose. A JVM test observed zero snapshot writes for 19 subsequent ticks within the first second and one at the next second. The updated reader exposes timer phase changes as polite live regions, gives toggles a minimum height of 48 dp and exposes the options and timer panel states to accessibility services.
+
+The [physical comparison](fire-reader-time.json) used the same three 60-second windows per installation as below. Order was baseline, updated, updated, baseline. The test-signed packages omitted the English model and x86_64 libraries to fit available storage. All baseline DEX files matched the signed APK. The first setup attempt missed Continue before timing and was discarded after cleanup.
+
+| Reader | Slow per run | Frames | Above 16.67 ms | Median P50 | Median P95 | Gaps over 25 ms | Lost callbacks |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Build 17 | 0 / 3 | 21,598 | 0.0139% | 8.441 ms | 10.337 ms | 0 | 0 |
+| Updated clock | 0 / 3 | 21,599 | 0.0139% | 8.486 ms | 10.373 ms | 0 | 0 |
+
+The lower number of state writes did not produce a measurable frame improvement. Both later runs were slower than the first pair, regardless of version. This comparison covers timed scrolling on one tablet. It excludes recording and voice following.
+
+### Accessibility and regression checks
+
+Run `./tools/fire-reader-accessibility.ps1 -Serial $serial` on an authorized, awake Fire tablet after building the debug and Android test APKs. The runner requires a clean device package list for Presentavio and removes its two temporary apps. The first run missed an offscreen toolbar control in portrait. After scrolling each toggle into view, all four checks passed on the KFTRWI. They cover phase semantics and stable page bounds, localized clock and restart, switch states and mirror pixels, and Arabic layout. This verifies the accessibility tree. Listening to a screen reader on Fire remains a manual check.
+
+The same app code passed six layout tests on the Android 36 emulator with 16 KiB pages and four repeated at double font scale before the test scrolling adjustment. Also passed 60 JVM tests, 24 Python tests, catalog and migration checks, both release lint reports, profile and SDK diagnostics and package alignment checks. No new recording, Amazon checkout, Live App Testing or submission was performed.
+
 ## Repeat Fire comparison on 29 December 2026
 
 Benchmarked the original Amazon draft revision (1e10381) against four iterations on one KFTRWI running Fire OS 7.3.3.1. Each group ran original, candidate, candidate, original. Adjacent groups share a single boundary baseline run, so the rows must not be pooled as independent trials. The reader ran a 180-sentence synthetic script at manual speed after warmup. Each install measured three 60-second windows with Android FrameMetrics. P50 and P95 are medians of six window percentiles, in milliseconds. Slow means above 16,666,667 ns. The gaps count intended refresh timestamps separated by more than 25 ms. Lost counts missing callbacks.

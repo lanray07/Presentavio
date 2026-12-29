@@ -6,6 +6,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
@@ -49,7 +50,9 @@ class LayoutDeviceTest {
                 rule.waitUntil(8000) {
                     rule.onAllNodesWithText(name).fetchSemanticsNodes().size == 1
                 }
-                rule.onNodeWithText(name).assertIsDisplayed()
+                rule.onNodeWithText(name).assertIsDisplayed().assert(
+                    SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)
+                )
             }
             waitForPhase("Within target")
             val page = rule.onNodeWithTag("reader-page")
@@ -86,10 +89,14 @@ class LayoutDeviceTest {
 
     @Test fun mirroredTextPixels() {
         showReader("Left aligned\nA short line\nMIRROR")
-        rule.onNodeWithText("Options").performClick()
+        // The last controls are outside the viewport on a portrait Fire tablet.
+        rule.onNodeWithText("Options").performScrollTo().assertIsOff().performClick().assertIsOn()
+        rule.onNodeWithText("Rehearsal timer").performScrollTo().assertIsDisplayed()
+            .assertIsOff().performClick().assertIsOn()
+            .performClick().assertIsOff()
         val page = rule.onNodeWithTag("reader-page")
         val before = page.captureToImage().toPixelMap()
-        rule.onNodeWithText("Mirror").performClick()
+        rule.onNodeWithText("Mirror").performScrollTo().assertIsOff().performClick().assertIsOn()
         rule.waitForIdle()
         val after = page.captureToImage().toPixelMap()
         assertEquals(before.width, after.width)
