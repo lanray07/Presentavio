@@ -1,7 +1,6 @@
 """Validate every effective catalog, including content selected by practice mode."""
 import json
 import re
-import unicodedata
 from pathlib import Path
 
 base = Path("app/src/main/assets")
@@ -48,13 +47,18 @@ for tag in locales:
             or (tag == "ja-JP" and re.fullmatch(r"(.{2,}?)(?:\1)+", label))
         ):
             raise ValueError((tag, "Repeated label", key))
-    for group in (("Within target", "Approaching target", "Target reached", "Over target"),
+    for group in (("Encrypted backup", "Restore as new copies", "Backup restored"),
+                  ("Within target", "Approaching target", "Target reached", "Over target"),
                   ("Pause", "Resume", "Restart"), ("Countdown", "Count up")):
         if len({data[key].strip().casefold() for key in group}) != len(group):
-            raise ValueError((tag, "Ambiguous timer labels", group))
-    seconds = "".join(str(unicodedata.decimal(c)) for c in data["Add 30 seconds"] if c.isdecimal())
-    if seconds != "30":
-        raise ValueError((tag, "Incorrect timer extension"))
+            raise ValueError((tag, "Ambiguous labels", group))
+    for key, expected, error in (
+        ("Add 30 seconds", 30, "Incorrect timer extension"),
+        ("Use at least 12 characters. Keep this password safe.", 12, "Incorrect password length"),
+    ):
+        # Python int accepts decimal digits from Arabic and other scripts.
+        if [int(n) for n in re.findall(r"\d+", data[key])] != [expected]:
+            raise ValueError((tag, error))
     if not tag.startswith("en"):
         for key in ("Add 30 seconds", "Resume", "Within target", "Approaching target",
                     "Target reached", "Over target", "Start timer", "Pause timer"):

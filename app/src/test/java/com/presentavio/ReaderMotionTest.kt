@@ -4,6 +4,25 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReaderMotionTest {
+    @Test fun skipOnlyRedundantCallbacksWhileSpacingUpdates() {
+        val tick = 16_666_667L
+        val pacing = ReaderBufferPacing()
+        val start = 25 * tick
+        assertEquals(0L, pacing.idleMillis(34f, start))
+        repeat(24) { pacing.observe((it + 1) * tick, tick * 2, 0, 0) }
+        assertEquals(tick, pacing.travelNanos(start, tick, 34f))
+        assertEquals(17L, pacing.idleMillis(34f, start))
+        assertEquals(5L, pacing.idleMillis(34f, start + 12_000_000L))
+        assertEquals(0L, pacing.idleMillis(34f, start + tick))
+        assertEquals(0L, pacing.idleMillis(34f, start - 1))
+        assertEquals(0L, pacing.idleMillis(61f, start))
+        assertEquals(2 * tick, pacing.travelNanos(start + 2 * tick, 2 * tick, 34f))
+        repeat(24) { pacing.observe(start + (it + 3) * tick, tick / 2, 0, 0) }
+        val recovered = start + 27 * tick
+        pacing.travelNanos(recovered, tick, 34f)
+        assertEquals(0L, pacing.idleMillis(34f, recovered))
+    }
+
     @Test fun saturatedRendererSpacesUpdatesWithoutLosingTravel() {
         val tick = 16_666_667L
         val pacing = ReaderBufferPacing()

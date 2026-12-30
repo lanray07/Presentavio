@@ -41,7 +41,7 @@ internal class ReaderBufferPacing(refreshHz: Float = 60f) {
         missed = 0
     }
 
-    // Keep filtering every vsync. Defer travel, never discard it. A missed
+    // Defer travel, never discard it. A missed
     // vsync already provides the gap, and faster scripts need every update.
     fun travelNanos(frame: Long, delta: Long, pixelsPerSecond: Float): Long {
         pendingNanos += delta
@@ -51,6 +51,16 @@ internal class ReaderBufferPacing(refreshHz: Float = 60f) {
         val travel = pendingNanos
         pendingNanos = 0L
         return travel
+    }
+
+    // The next vsync would return zero travel while spacing updates. Sleep
+    // until just after that boundary before asking Compose for a frame.
+    // Frame timestamps and nanoTime share Android's monotonic time base.
+    fun idleMillis(pixelsPerSecond: Float, now: Long): Long {
+        if (!spaceUpdates || pixelsPerSecond > 60f || lastUpdate == 0L) return 0L
+        val elapsed = now - lastUpdate
+        if (elapsed !in 0L until budget) return 0L
+        return (budget - elapsed) / 1_000_000L + 1L
     }
 
     private var last = 0L

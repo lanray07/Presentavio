@@ -21,7 +21,12 @@ class CatalogTests(unittest.TestCase):
                 ("ja", "Vibration", "振動振動", "Repeated label"),
                 ("fr", "Resume", "Resume", "Untranslated control"),
                 ("ar", "Add 30 seconds", "إضافة ٣ ثوانٍ", "Incorrect timer extension"),
-                ("it", "Over target", None, "Ambiguous timer labels"),
+                ("it", "Over target", None, "Ambiguous labels"),
+                ("ar", "Use at least 12 characters. Keep this password safe.",
+                 "استخدم ٨ أحرف على الأقل", "Incorrect password length"),
+                ("de", "Use at least 12 characters. Keep this password safe.",
+                 "1 bis 2 Zeichen", "Incorrect password length"),
+                ("ja", "Backup restored", "新しいコピーとして復元", "Ambiguous labels"),
             ):
                 with self.subTest(locale=locale, key=key):
                     path = copy / (locale + ".json")

@@ -329,7 +329,12 @@ fun Reader(m: Model) {
                                 // Simply skipping scrollBy still schedules a frame through
                                 // Compose. Give the renderer two refreshes to drain.
                                 // ReaderMotion spreads deferred travel over eight frames.
-                                if (fire && pacing?.yieldRefresh(frame) == true) delay(34)
+                                if (fire && pacing?.yieldRefresh(frame) == true) {
+                                    delay(34)
+                                } else if (pacing != null && travel > 0L) {
+                                    val idle = pacing.idleMillis(rate, System.nanoTime())
+                                    if (idle > 0L) delay(idle)
+                                }
                             }
                         } finally {
                             // A drag, pause or restart returns control to the integer scroll state.

@@ -1,5 +1,23 @@
 # Fire tablet reader follow-up
 
+## Avoiding redundant reader callbacks • 30 December 2026
+
+While the overloaded 60 Hz reader is already spacing updates, it can now wait for the refresh it would have skipped before requesting another Compose frame. The wait accounts for time already spent on the current frame. Late frames and speeds above 60 pixels per second skip the wait. Fire queue recovery takes precedence.
+
+Each comparison used optimized test-signed APKs on the same API 36, 16 KiB SwiftShader emulator. The baseline was d3b98af. The release smoke driver ran a 45-sentence script for three 12-second windows per clean install after warmup. The install order was baseline, candidate, candidate, baseline and then the reverse. P95 below is the median of the window P95 values. Slow shares use all measured callbacks above 16.67 ms. No metric callbacks were lost.
+
+| [Retained change](emulator-reader-idle.json) | Baseline P95 | Updated P95 | Baseline slow | Updated slow |
+| --- | ---: | ---: | ---: | ---: |
+| First order | 66.20 ms | 67.88 ms | 94.13% | 94.60% |
+| Reverse order | 70.18 ms | 70.07 ms | 95.24% | 94.28% |
+| Combined | 69.04 ms | 68.17 ms | 3,882/4,100 (94.68%) | 3,686/3,903 (94.44%) |
+
+Measured callbacks fell from 28.47 to 27.10 per second. The small aggregate gains did not hold in both orders. Most frames still missed the deadline. Host load varied, so compare with the paired baseline in each experiment. These results establish neither a consistent improvement nor physical Fire performance.
+
+An [earlier experiment](emulator-reader-tail.json) spaced slow reading updates across three refreshes during repeated stalls. Its paired P95 fell from 64.31 to 54.20 ms, but the slow share rose from 89.68% to 91.33% and callbacks fell from 28.80 to 20.83 per second. That approach was discarded.
+
+The retained version passed 66 JVM tests, 25 Python tests and 51 emulator checks including the 120-second muted capture. Both builds passed lint, SDK warning, native alignment, profile and packaging checks. All 19 catalogs passed validation after 122 revisions across 16 catalogs for backups, recovery, deletion and export. Native-language review remains pending. The two-hour test, physical devices, Amazon Live App Testing and submission were excluded.
+
 ## Spacing updates during sustained overload • 30 December 2026
 
 At around 60 Hz, the reader now checks how often rendering exceeds the display interval. After 18 or more misses in 24 samples, scrolling up to 60 pixels per second can defer one update to the next refresh. The motion filter still samples every tick and carries the deferred travel forward. An existing gap already counts as the delay. Three or fewer misses in a window restore normal cadence. Faster scrolling, other refresh rates and voice following bypass this spacing.
