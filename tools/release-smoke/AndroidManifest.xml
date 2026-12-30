@@ -2,4 +2,5 @@
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
     <application android:allowBackup="false" android:label="Presentavio release test"/>
     <instrumentation android:name=".ReleaseSmoke" android:targetPackage="com.presentavio.studio"/>
+    <instrumentation android:name=".UpgradeSmoke" android:targetPackage="com.presentavio.releasetest"/>
 </manifest>

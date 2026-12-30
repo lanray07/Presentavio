@@ -65,6 +65,14 @@ Follow the [publisher signing instructions](verification/AMAZON_PREFLIGHT.md#pub
 
 ## Release engineering
 
+### Signed upgrade from build 17 to 18
+
+Run `./tools/signed-upgrade.ps1 -Serial $emulatorSerial` on a clean, unlocked, English-language Android 36 emulator with 16 KiB pages and airplane mode enabled. Use a disposable emulator without any existing Presentavio packages. The default paths expect the two publisher APKs named in the [preflight](verification/AMAZON_PREFLIGHT.md) at the repository root. Override them with `-Previous` and `-Current`. Both file hashes must match the reviewed artifacts.
+
+The test uses the Android debug key for a separate UI driver. It saves a synthetic script in build 17, installs 18 over it and checks the script, reader, permissions and network byte counters. It removes its temporary packages on exit. No production signing credentials or Amazon login are required.
+
+### Package and device checks
+
 The Linux entry point is `sh tools/ci.sh`. [The GitHub Actions template](verification/android-ci.yml) is inactive. Installing a workflow requires GitHub workflow permission. No workflow uploads an application or performs a purchase. [The Amazon test plan](verification/AMAZON_TESTS.md) includes sandbox setup.
 
 From the matching source checkout, load `env.ps1` and inspect the publisher APK using the independently recorded certificate fingerprint and the original unsigned input. The command verifies the signature, compares every payload entry and checks the packaged catalogs, notices, model, permissions, backup rules and native alignment.

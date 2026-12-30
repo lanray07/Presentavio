@@ -6,9 +6,9 @@ $bin="$env:ANDROID_HOME/build-tools/36.0.0"
 $jar="$env:ANDROID_HOME/platforms/android-36/android.jar"
 $dir='.work/release-smoke'
 New-Item -ItemType Directory -Force $dir|Out-Null
-javac --release 11 -cp $jar -d $dir tools/release-smoke/ReleaseSmoke.java
+javac --release 11 -cp $jar -d $dir tools/release-smoke/ReleaseSmoke.java tools/release-smoke/UpgradeSmoke.java
 if($LASTEXITCODE){throw 'Compile failed'}
-& "$bin/d8.bat" --min-api 26 --lib $jar --output $dir "$dir/com/presentavio/releasetest/ReleaseSmoke.class"
+& "$bin/d8.bat" --min-api 26 --lib $jar --output $dir "$dir/com/presentavio/releasetest/ReleaseSmoke.class" "$dir/com/presentavio/releasetest/UpgradeSmoke.class"
 if($LASTEXITCODE){throw 'DEX failed'}
 & "$bin/aapt2.exe" link -I $jar --manifest tools/release-smoke/AndroidManifest.xml -A app/src/androidTest/assets -o "$dir/test.apk"
 if($LASTEXITCODE){throw 'Link failed'}

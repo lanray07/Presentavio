@@ -17,6 +17,28 @@ On a KFTRWI, the installed APK matched the production SHA-256 and reported versi
 
 To accommodate limited storage, a separate test-signed package omitted the English model and x86_64 libraries. Its DEX files matched production. The timed reader passed three 60-second windows with 1 / 0 / 0 frames above 16.67 ms out of 3,599 / 3,599 / 3,601. P95 was 11.139 / 11.075 / 11.055 ms. No callbacks were lost and no gaps exceeded 25 ms. This run covers timed scrolling with a synthetic script. It excludes recording and voice following.
 
+### Build 18 follow-up and signed upgrade
+
+The release APK remained unchanged. Its signature and pinned certificate, 16 KiB alignment, manifest, assets, Amazon key and 200 unsigned input entries passed reinspection. Both public policy and support pages returned HTTP 200. Release and legacy lint reports, SDK logs and compiled profiles were rechecked. The 60 JVM and 24 Python tests passed, including offline validation of earlier two-hour measurements. No new two-hour capture took place.
+
+The offline Android 36 emulator used 16 KiB pages and muted audio. All 49 functional cases passed across the following runs.
+
+| Coverage | Passed |
+|---|---:|
+| Scripted billing and entitlement reconciliation | 9 |
+| Audio focus interruptions | 2 |
+| Core journeys, storage, recovery and recognition | 17 |
+| Review safeguards | 2 |
+| Layout and accessibility, including three repeats at double text size | 9 |
+| Optional offline speech packs | 8 |
+| 120-second recording and private reminder | 2 |
+
+The core suite showed no change in app UID traffic counters. A separate optimized test-signed build loaded the Amazon API and decoded the offline speech fixture. The software-rendered reader advanced 3,847 pixels in 36 seconds. All 1,550 frames exceeded 16.67 ms, with zero missing callbacks. This is a limitation of the emulator result. See the physical benchmark above for Fire hardware.
+
+The [signed upgrade test](../tools/signed-upgrade.ps1) installed the exact publisher APKs offline. It saved a synthetic script in build 17, stopped the app, updated in place to 18 and found the saved text both on Home and in the teleprompter. Start, pause and restart succeeded. The test verified both installed file hashes, denied microphone and notification permissions, unchanged traffic counters during each app run and removal of both temporary packages. An initial run was blocked by an Android System UI dialog. The clean rerun passed. The runner also rejected a deliberately incorrect previous APK before installation.
+
+This test covers local Android updates with the publisher key. Amazon distribution, device-to-device migration and real store entitlement reconciliation are separate checks. No Amazon draft change, purchase, tester invitation or submission occurred during this follow-up.
+
 ## Earlier Amazon draft and signed Fire test, 29 December 2026
 
 Amazon validated and saved `Presentavio-1.2.6-17-production.apk` as version code 17. It replaced code 16 in the existing release. The console showed eight Fire tablets selected, zero Fire TV and automotive devices, DRM off and export certification checked. The app and entitlement remain unsubmitted. Live App Testing remains pending by publisher choice.

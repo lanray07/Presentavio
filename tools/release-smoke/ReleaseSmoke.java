@@ -24,7 +24,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 /** Separate test APK. No release dependency on test code, test speech or a debug flag. */
-public final class ReleaseSmoke extends Instrumentation {
+public class ReleaseSmoke extends Instrumentation {
     private boolean measureReader;
     private boolean sustained;
 
@@ -133,14 +133,14 @@ public final class ReleaseSmoke extends Instrumentation {
         return false;
     }
 
-    private AccessibilityNodeInfo waitFor(UiAutomation ui, String label) {
+    protected AccessibilityNodeInfo waitFor(UiAutomation ui, String label) {
         long end=SystemClock.elapsedRealtime()+15000;
         while(SystemClock.elapsedRealtime()<end) {
             AccessibilityNodeInfo node=find(ui.getRootInActiveWindow(),label,label==null ? new int[]{2}:null);
             if(node!=null) return node;
             // Continue is in the first panel. Scrolling while the accessibility
             // tree loads can move it out of view before the first successful read.
-            if ("Teleprompter".equals(label)) {
+            if ("Teleprompter".equals(label) || "Save".equals(label)) {
                 scrollForm(ui.getRootInActiveWindow());
                 SystemClock.sleep(500);
             }
@@ -149,7 +149,7 @@ public final class ReleaseSmoke extends Instrumentation {
         throw new AssertionError("Missing Presentavio control: "+label);
     }
 
-    private void click(UiAutomation ui,String label) {
+    protected void click(UiAutomation ui,String label) {
         // Updating the editor asynchronously enables its dependent actions.
         for(int attempt=0;attempt<12;attempt++) {
             AccessibilityNodeInfo target=waitFor(ui,label);
