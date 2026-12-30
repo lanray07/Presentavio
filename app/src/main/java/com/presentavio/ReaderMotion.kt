@@ -9,6 +9,10 @@ internal class ReaderBufferPacing(refreshHz: Float = 60f) {
     private val budget = (1_000_000_000 / refreshHz.coerceIn(24f, 240f)).toLong()
     private var samples = 0
     private var late = 0
+    private var missed = 0
+    private var spaceUpdates = false
+    private var lastUpdate = 0L
+    private var pendingNanos = 0L
     private var settled = false
     var interpolate = false
         private set
@@ -16,10 +20,17 @@ internal class ReaderBufferPacing(refreshHz: Float = 60f) {
     // Subpixel movement requests frames even when the integer position is unchanged.
     // Measure ordinary scroll cost first. Stop trying for this run on a busy renderer.
     private fun checkHeadroom(total: Long) {
-        if (settled || total <= 0L) return
+        if (total <= 0L) return
+        if (total > budget) missed++
         if (total > (if (interpolate) budget else budget * 9 / 10)) late++
         if (++samples < 24) return
-        if (late > (if (interpolate) 6 else 2)) {
+        // On a saturated 60 Hz renderer, avoid alternating single and double
+        // refresh intervals. Hysteresis avoids switching cadence every window.
+        if (budget in 15_000_000L..17_000_000L) {
+            if (missed >= 18) spaceUpdates = true
+            if (missed <= 3) spaceUpdates = false
+        }
+        if (settled || late > (if (interpolate) 6 else 2)) {
             interpolate = false
             settled = true
         } else {
@@ -27,6 +38,19 @@ internal class ReaderBufferPacing(refreshHz: Float = 60f) {
         }
         samples = 0
         late = 0
+        missed = 0
+    }
+
+    // Keep filtering every vsync. Defer travel, never discard it. A missed
+    // vsync already provides the gap, and faster scripts need every update.
+    fun travelNanos(frame: Long, delta: Long, pixelsPerSecond: Float): Long {
+        pendingNanos += delta
+        if (spaceUpdates && pixelsPerSecond <= 60f && lastUpdate != 0L &&
+            frame - lastUpdate in 1L..(budget * 3 / 2)) return 0L
+        lastUpdate = frame
+        val travel = pendingNanos
+        pendingNanos = 0L
+        return travel
     }
 
     private var last = 0L

@@ -8,7 +8,7 @@ See the [Fire reader follow-up](verification/READER_PERFORMANCE.md) for the late
 
 Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon draft targets Fire tablets. Publisher-signed build 18 is saved and unsubmitted. Live App Testing is pending.
 
-Source changes since build 18 include adaptive teleprompter scrolling, localized screen reader actions and revised timer translations. These changes have emulator coverage only and are outside the Amazon draft.
+Source changes since build 18 include adaptive teleprompter scrolling, localized screen reader actions and revised timer, script and audience translations. The [152 localized compositions](deliverables/store-assets/masters) use fresh emulator app-window captures. The [physical Fire captures](deliverables/store-assets/fire) are historical. These changes have emulator coverage only and are outside the Amazon draft.
 
 ## Rehearsal reliability and launch time
 

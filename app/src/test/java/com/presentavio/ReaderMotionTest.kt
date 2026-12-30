@@ -4,6 +4,43 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReaderMotionTest {
+    @Test fun saturatedRendererSpacesUpdatesWithoutLosingTravel() {
+        val tick = 16_666_667L
+        val pacing = ReaderBufferPacing()
+        var now = tick
+        fun sample(duration: Long) {
+            repeat(24) {
+                now += tick
+                pacing.observe(now, duration, 0, 0)
+            }
+        }
+        fun travel(ticks: Int = 1, rate: Float = 34f): Long {
+            now += ticks * tick
+            return pacing.travelNanos(now, ticks * tick, rate)
+        }
+        sample(tick * 2)
+        assertEquals(tick, travel())
+        assertEquals(0L, travel())
+        assertEquals(2 * tick, travel())
+        assertEquals(2 * tick, travel(2))
+        assertEquals(0L, travel())
+        assertEquals(2 * tick, travel(rate = 90f))
+        sample(tick / 2)
+        assertEquals(tick, travel())
+        assertEquals(tick, travel())
+    }
+
+    @Test fun otherRefreshRatesKeepNativeCadenceUnderLoad() {
+        for (hz in listOf(30, 90, 120)) {
+            val pacing = ReaderBufferPacing(hz.toFloat())
+            val tick = 1_000_000_000L / hz
+            for (i in 1..100) {
+                pacing.observe(i * tick, tick * 2, 0, 0)
+                assertEquals(tick, pacing.travelNanos(i * tick, tick, 34f))
+            }
+        }
+    }
+
     @Test fun interpolationRequiresHeadroomAndStopsWhenFramesFallBehind() {
         for (hz in listOf(60, 90, 120)) {
             val pacing = ReaderBufferPacing(hz.toFloat())

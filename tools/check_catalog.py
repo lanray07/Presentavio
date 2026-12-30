@@ -39,6 +39,8 @@ for tag in locales:
         raise ValueError((tag, missing[:5]))
     for key, value in data.items():
         label = value.strip().casefold()
+        if "@-@" in label or "@@" in label:
+            raise ValueError((tag, "Translation token", key))
         # Short joined syllables can be real words, e.g. Turkish "Durdur".
         if len(label) <= 100 and (
             re.fullmatch(r"(.{2,}?)(?:\s+\1)+", label)

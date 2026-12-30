@@ -1,5 +1,20 @@
 # Fire tablet reader follow-up
 
+## Spacing updates during sustained overload • 30 December 2026
+
+At around 60 Hz, the reader now checks how often rendering exceeds the display interval. After 18 or more misses in 24 samples, scrolling up to 60 pixels per second can defer one update to the next refresh. The motion filter still samples every tick and carries the deferred travel forward. An existing gap already counts as the delay. Three or fewer misses in a window restore normal cadence. Faster scrolling, other refresh rates and voice following bypass this spacing.
+
+The [comparison](emulator-reader-spacing.json) used the same 16 KiB API 36 SwiftShader emulator and optimized test-signed APKs. A and D used commit 9e52872. B and C used the updated reader. Each install ran the same synthetic 45-sentence script and three 12-second windows after warmup. No FrameMetrics callbacks were lost.
+
+| Reader | Callbacks/s | Above 16.67 ms | Median window p50 | Median window p95 |
+| --- | ---: | ---: | ---: | ---: |
+| 9e52872 | 33.99 | 2,235 / 2,447 (91.34%) | 34.40 ms | 69.87 ms |
+| Spaced updates | 28.22 | 1,761 / 2,032 (86.66%) | 24.60 ms | 74.45 ms |
+
+The slow share fell by 4.68 percentage points. The reader requested fewer updates under load and p95 increased by 4.59 ms. Most measured frames still exceeded the budget. These timings cannot establish physical Fire smoothness.
+
+Both release variants passed lint and packaging checks. All 65 JVM tests, 25 Python tests and 51 functional emulator checks passed, including a 120-second muted capture. The screenshot test separately captured eight app windows per locale. All 152 updated compositions passed dimension and caption checks. The full contact sheet and selected multilingual headlines were inspected. Native-speaker review remains pending. This run excluded physical devices, the two-hour test, Amazon Live App Testing and submission.
+
 ## After build 18 • 30 December 2026
 
 The reader now carries fractional travel into a text layer for timed scrolling when at least 22 of the first 24 measured frames use at most 90% of the refresh interval. More than six misses in a subsequent 24-frame window switch playback back to whole pixels for the rest of that run. Reduced motion and voice following skip interpolation. The separate Fire OS queue recovery remains Amazon-specific.

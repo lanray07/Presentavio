@@ -320,7 +320,9 @@ fun Reader(m: Model) {
                                     clock.millis = SystemClock.elapsedRealtime() - origin
                                     nextTick = frame + 50_000_000L
                                 }
-                                val pixels = motion.advance(speed * density, delta)
+                                val rate = speed * density
+                                val travel = pacing?.travelNanos(frame, delta, rate) ?: delta
+                                val pixels = motion.advance(rate, travel)
                                 if (pixels > 0) scrollBy(pixels.toFloat())
                                 fractionalOffset.floatValue =
                                     if (!reducedMotion && pacing?.interpolate == true) motion.fractionalPixels else 0f

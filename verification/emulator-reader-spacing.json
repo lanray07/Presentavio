@@ -1,0 +1,114 @@
+{
+  "device": "API 36 emulator, 16 KiB pages, software graphics",
+  "method": "Optimized test-signed APKs. A and D use 9e52872. B and C use the indicated variant. Three 12-second windows per install after warmup. Callback duration percentiles are per window, in microseconds.",
+  "spacedUpdates": {
+    "A": [
+      {
+        "frames": 396,
+        "over16ms": 357,
+        "p50us": 35255,
+        "p95us": 99034,
+        "lost": 0
+      },
+      {
+        "frames": 414,
+        "over16ms": 351,
+        "p50us": 23038,
+        "p95us": 55249,
+        "lost": 0
+      },
+      {
+        "frames": 408,
+        "over16ms": 376,
+        "p50us": 34443,
+        "p95us": 66419,
+        "lost": 0
+      }
+    ],
+    "B": [
+      {
+        "frames": 346,
+        "over16ms": 310,
+        "p50us": 25543,
+        "p95us": 68668,
+        "lost": 0
+      },
+      {
+        "frames": 327,
+        "over16ms": 298,
+        "p50us": 31759,
+        "p95us": 80240,
+        "lost": 0
+      },
+      {
+        "frames": 327,
+        "over16ms": 298,
+        "p50us": 33093,
+        "p95us": 82995,
+        "lost": 0
+      }
+    ],
+    "C": [
+      {
+        "frames": 334,
+        "over16ms": 278,
+        "p50us": 23497,
+        "p95us": 83981,
+        "lost": 0
+      },
+      {
+        "frames": 349,
+        "over16ms": 299,
+        "p50us": 23654,
+        "p95us": 59489,
+        "lost": 0
+      },
+      {
+        "frames": 349,
+        "over16ms": 278,
+        "p50us": 19908,
+        "p95us": 52668,
+        "lost": 0
+      }
+    ],
+    "D": [
+      {
+        "frames": 406,
+        "over16ms": 391,
+        "p50us": 34998,
+        "p95us": 82337,
+        "lost": 0
+      },
+      {
+        "frames": 409,
+        "over16ms": 380,
+        "p50us": 34354,
+        "p95us": 68871,
+        "lost": 0
+      },
+      {
+        "frames": 414,
+        "over16ms": 380,
+        "p50us": 34269,
+        "p95us": 70865,
+        "lost": 0
+      }
+    ],
+    "AD": {
+      "frames": 2447,
+      "over16ms": 2235,
+      "callbacksPerSecond": 33.99,
+      "slowPercent": 91.34,
+      "median_p50us": 34398.5,
+      "median_p95us": 69868.0
+    },
+    "BC": {
+      "frames": 2032,
+      "over16ms": 1761,
+      "callbacksPerSecond": 28.22,
+      "slowPercent": 86.66,
+      "median_p50us": 24598.5,
+      "median_p95us": 74454.0
+    }
+  }
+}

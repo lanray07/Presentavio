@@ -16,6 +16,7 @@ class CatalogTests(unittest.TestCase):
             copy = Path(tmp) / assets
             shutil.copytree(checker.parents[1] / assets, copy)
             for locale, key, replacement, error in (
+                ("id", "Recent scripts", "Skrip baru @-@ baru ini", "Translation token"),
                 ("tr", "Volume", "Volume Volume Volume", "Repeated label"),
                 ("ja", "Vibration", "振動振動", "Repeated label"),
                 ("fr", "Resume", "Resume", "Untranslated control"),
