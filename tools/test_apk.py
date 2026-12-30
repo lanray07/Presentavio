@@ -12,7 +12,7 @@ from check_apk import (AMAZON_KEY, PERMISSIONS, check_assets, check_manifest,
 
 
 class CandidateTests(unittest.TestCase):
-    badging = """package: name='com.presentavio.studio' versionCode='17' versionName='1.2.6'
+    badging = """package: name='com.presentavio.studio' versionCode='18' versionName='1.2.6'
 sdkVersion:'26'
 targetSdkVersion:'36'
 launchable-activity: name='com.presentavio.MainActivity'
@@ -89,9 +89,9 @@ launchable-activity: name='com.presentavio.MainActivity'
 
     def test_profile_is_specific_to_each_release(self):
         check_manifest(self.badging, self.tree, False)
-        legacy = self.badging.replace("'17'", "'14'").replace("1.2.6", "1.2.6-legacy32")
+        legacy = self.badging.replace("'18'", "'14'").replace("1.2.6", "1.2.6-legacy32")
         check_manifest(legacy, self.tree, True)
-        for badging in (legacy, self.badging.replace("36", "35"),
+        for badging in (legacy, self.badging.replace("'18'", "'17'"), self.badging.replace("36", "35"),
                         self.badging.replace("com.presentavio.studio", "another.package"),
                         self.badging + "application-debuggable"):
             with self.assertRaises(ValueError):

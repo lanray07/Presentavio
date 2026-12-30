@@ -1,6 +1,21 @@
 # Presentavio 1.2.6 Amazon preflight
 
-## Current Amazon draft and signed Fire test, 29 December 2026
+## Build 18, 30 December 2026
+
+Build 18 packages the [reader clock and accessibility changes](READER_PERFORMANCE.md) in version 1.2.6. The legacy 32-bit variant remains code 14. No two-hour recording was repeated.
+
+| Artifact | SHA-256 |
+|---|---|
+| Unsigned release input | `19b66b5f6a93218bd6bb438734ec5dde1b291a57eeccc28716666dfe782d20df` |
+| Presentavio-1.2.6-18-production.apk | `45eaf8e579bcbcc1f9681ebd7081fdc5af7c8a275b6fb21dd9498774a7fea5e5` |
+
+The 65,030,453-byte signed APK matched the pinned publisher certificate. All 200 input entries matched after signing. The signature, ZIP and native 16 KiB alignment, manifest, backup rules, catalogs, Amazon public key and bundled model passed verification. Both release variants passed lint without warnings or errors, SDK diagnostics and profile checks. All 60 JVM and 24 Python tests passed, along with 19 catalog checks, Room migrations, report fixtures, screenshot checks and the Amazon worksheet check.
+
+On a KFTRWI, the installed APK matched the production SHA-256 and reported version code 18. Three force-stopped launches focused MainActivity with Android TotalTime values of 382, 144 and 122 ms. These times measure initial display. Early automation attempts encountered incomplete UI snapshots and insufficient reinstall space. After storage recovered, the signed APK passed onboarding, synthetic script entry, playback, pause at 00:04, restart to 00:00 and opening Options. No microphone permission was granted. Temporary package removal was verified.
+
+To accommodate limited storage, a separate test-signed package omitted the English model and x86_64 libraries. Its DEX files matched production. The timed reader passed three 60-second windows with 1 / 0 / 0 frames above 16.67 ms out of 3,599 / 3,599 / 3,601. P95 was 11.139 / 11.075 / 11.055 ms. No callbacks were lost and no gaps exceeded 25 ms. This run covers timed scrolling with a synthetic script. It excludes recording and voice following.
+
+## Earlier Amazon draft and signed Fire test, 29 December 2026
 
 Amazon validated and saved `Presentavio-1.2.6-17-production.apk` as version code 17. It replaced code 16 in the existing release. The console showed eight Fire tablets selected, zero Fire TV and automotive devices, DRM off and export certification checked. The app and entitlement remain unsubmitted. Live App Testing remains pending by publisher choice.
 

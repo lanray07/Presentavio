@@ -21,7 +21,7 @@ PERMISSIONS = {
 
 
 def check_manifest(badging, tree, legacy):
-    code, version = ("14", "1.2.6-legacy32") if legacy else ("17", "1.2.6")
+    code, version = ("14", "1.2.6-legacy32") if legacy else ("18", "1.2.6")
     expected = f"package: name='com.presentavio.studio' versionCode='{code}' versionName='{version}'"
     if not any(line.startswith(expected) for line in badging.splitlines()):
         raise ValueError("Unexpected application ID or version")
