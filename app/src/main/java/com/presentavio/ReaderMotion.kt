@@ -5,13 +5,37 @@ package com.presentavio
  * missed vsyncs and slow UI work. Fire OS can spend the wait issuing commands
  * or swapping buffers. Limit retries if the compositor never catches up.
  */
-internal class ReaderBufferPacing {
+internal class ReaderBufferPacing(refreshHz: Float = 60f) {
+    private val budget = (1_000_000_000 / refreshHz.coerceIn(24f, 240f)).toLong()
+    private var samples = 0
+    private var late = 0
+    private var settled = false
+    var interpolate = false
+        private set
+
+    // Subpixel movement requests frames even when the integer position is unchanged.
+    // Measure ordinary scroll cost first. Stop trying for this run on a busy renderer.
+    private fun checkHeadroom(total: Long) {
+        if (settled || total <= 0L) return
+        if (total > (if (interpolate) budget else budget * 9 / 10)) late++
+        if (++samples < 24) return
+        if (late > (if (interpolate) 6 else 2)) {
+            interpolate = false
+            settled = true
+        } else {
+            interpolate = true
+        }
+        samples = 0
+        late = 0
+    }
+
     private var last = 0L
     private var consecutive = 0
     private var retryAfter = 0L
     private var recoveries = 0
 
     fun observe(vsync: Long, total: Long, commands: Long, swap: Long) {
+        checkHeadroom(total)
         val interval = vsync - last
         last = vsync
         val wait = maxOf(commands, swap)
@@ -44,6 +68,9 @@ internal class ReaderMotion {
     private var sum = 0L
     private var carry = 0L
     private var remainder = 0.0
+
+    // Apply the residual distance as a layer translation between integer scroll positions.
+    val fractionalPixels: Float get() = remainder.toFloat()
 
     // ScrollState places text at integer coordinates. Accumulate fractional travel
     // locally so slow speeds can skip dispatch without losing reading distance.

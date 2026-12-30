@@ -8,7 +8,7 @@ $rotation=(adb shell wm user-rotation).Trim()
 if($rotation -notmatch '^(free|lock [0-3])$'){throw 'Unknown emulator rotation'}
 try {
     adb shell am instrument -w -e class com.presentavio.LayoutDeviceTest com.presentavio.studio.test/androidx.test.runner.AndroidJUnitRunner *> $log
-    if(!(Select-String -SimpleMatch 'OK (5 tests)' $log)){throw "Check $log"}
+    if(!(Select-String -SimpleMatch 'OK (7 tests)' $log)){throw "Check $log"}
     adb logcat -d -s PresentavioLayout:I | Select-Object -Last 4 | Add-Content $log
 } finally {
     if((adb shell wm user-rotation).Trim() -ne $rotation){

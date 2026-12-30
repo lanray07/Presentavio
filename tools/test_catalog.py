@@ -1,0 +1,40 @@
+"""Exercise release catalog validation against isolated edits."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+class CatalogTests(unittest.TestCase):
+    def test_reader_translation_regressions(self):
+        checker = Path(__file__).resolve().with_name("check_catalog.py")
+        assets = Path("app/src/main/assets")
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / assets
+            shutil.copytree(checker.parents[1] / assets, copy)
+            for locale, key, replacement, error in (
+                ("tr", "Volume", "Volume Volume Volume", "Repeated label"),
+                ("ja", "Vibration", "振動振動", "Repeated label"),
+                ("fr", "Resume", "Resume", "Untranslated control"),
+                ("ar", "Add 30 seconds", "إضافة ٣ ثوانٍ", "Incorrect timer extension"),
+                ("it", "Over target", None, "Ambiguous timer labels"),
+            ):
+                with self.subTest(locale=locale, key=key):
+                    path = copy / (locale + ".json")
+                    original = path.read_bytes()
+                    data = json.loads(original)
+                    data[key] = replacement or data["Target reached"]
+                    path.write_text(json.dumps(data), encoding="utf8")
+                    result = subprocess.run(
+                        [sys.executable, str(checker)], cwd=tmp, capture_output=True
+                    )
+                    path.write_bytes(original)
+                    self.assertNotEqual(0, result.returncode)
+                    self.assertIn(error.encode(), result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

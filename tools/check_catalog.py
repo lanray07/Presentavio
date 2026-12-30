@@ -1,5 +1,7 @@
 """Validate every effective catalog, including content selected by practice mode."""
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 base = Path("app/src/main/assets")
@@ -35,6 +37,27 @@ for tag in locales:
     missing = [key for key in ref if not data.get(key, "").strip()]
     if missing:
         raise ValueError((tag, missing[:5]))
+    for key, value in data.items():
+        label = value.strip().casefold()
+        # Short joined syllables can be real words, e.g. Turkish "Durdur".
+        if len(label) <= 100 and (
+            re.fullmatch(r"(.{2,}?)(?:\s+\1)+", label)
+            or re.fullmatch(r"(.{4,}?)(?:\1)+", label)
+            or (tag == "ja-JP" and re.fullmatch(r"(.{2,}?)(?:\1)+", label))
+        ):
+            raise ValueError((tag, "Repeated label", key))
+    for group in (("Within target", "Approaching target", "Target reached", "Over target"),
+                  ("Pause", "Resume", "Restart"), ("Countdown", "Count up")):
+        if len({data[key].strip().casefold() for key in group}) != len(group):
+            raise ValueError((tag, "Ambiguous timer labels", group))
+    seconds = "".join(str(unicodedata.decimal(c)) for c in data["Add 30 seconds"] if c.isdecimal())
+    if seconds != "30":
+        raise ValueError((tag, "Incorrect timer extension"))
+    if not tag.startswith("en"):
+        for key in ("Add 30 seconds", "Resume", "Within target", "Approaching target",
+                    "Target reached", "Over target", "Start timer", "Pause timer"):
+            if data[key].strip().casefold() == ref[key].casefold():
+                raise ValueError((tag, "Untranslated control", key))
     assert len({data[key].strip().casefold() for key in exercises}) == 100, tag
     assert len({data[m["name"]].strip().casefold() for m in modes}) == 10, tag
 print(len(locales), "locales with", len(ref), "nonempty entries, 10 modes and 100 distinct exercises each")

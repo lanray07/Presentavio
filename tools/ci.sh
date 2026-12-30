@@ -13,6 +13,7 @@ check_build() {
 }
 python3 tools/bootstrap.py
 python3 tools/check_catalog.py
+python3 tools/test_catalog.py
 python3 tools/amazon_forms.py --check
 python3 tools/test_amazon_forms.py
 python3 tools/check_migrations.py

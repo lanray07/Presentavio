@@ -1,5 +1,29 @@
 # Fire tablet reader follow-up
 
+## After build 18 • 30 December 2026
+
+The reader now carries fractional travel into a text layer for timed scrolling when at least 22 of the first 24 measured frames use at most 90% of the refresh interval. More than six misses in a subsequent 24-frame window switch playback back to whole pixels for the rest of that run. Reduced motion and voice following skip interpolation. The separate Fire OS queue recovery remains Amazon-specific.
+
+The [measurements](emulator-reader-adaptive.json) use the release smoke driver on an API 36 emulator with 16 KiB pages and SwiftShader. Each comparison installed the optimized, test-signed build 18 baseline, the variant twice, then the baseline again. Each install supplied three 12-second windows. The last two columns are medians of the six window percentiles per row. No metric callbacks were lost.
+
+| Version | Callbacks/s | Above 16.67 ms | p50 | p95 |
+| --- | ---: | ---: | ---: | ---: |
+| First baseline | 34.64 | 2030 / 2494 (81.40%) | 17.74 ms | 34.27 ms |
+| Always fractional, rejected | 59.50 | 4190 / 4284 (97.81%) | 29.86 ms | 47.38 ms |
+| Repeat baseline | 34.25 | 2298 / 2466 (93.19%) | 35.63 ms | 63.67 ms |
+| Adaptive reader | 34.18 | 2257 / 2461 (91.71%) | 35.59 ms | 67.69 ms |
+
+Always requesting fractional movement increased missed deadlines, so that variant was discarded. In the repeat comparison the adaptive version reduced the slow share by 1.48 percentage points while median window p95 increased by about 4 ms. The result is mixed. Most frames still exceeded the budget.
+
+FrameMetrics callbacks count measured frames and cannot establish how often the screen displayed a distinct position. Host load varied between comparisons. No physical Fire or VoiceView test was run for this change. Verify on Fire before claiming a device improvement.
+
+### Verification
+
+- 63 JVM tests, 25 Python tests and 51 emulator checks passed. The emulator checks included scripted billing, audio focus, offline speech, 120 seconds of muted capture, seven layout tests and four large-text runs. The two-hour test was excluded.
+- English and Arabic script actions started and paused playback. Tests checked the guide percentage and the Arabic 30-second timer extension. Sliders keep their own accessible labels and values without duplicate headings.
+- 357 existing values changed and all 19 catalogs gained the timer extension label. All 696 keys were present per locale. Existing screenshots passed asset checks. Native-language review and updated screenshots remain pending.
+- Both release variants passed lint, native alignment, manifest, asset, baseline profile and SDK warning checks. The optimized test APK loaded the Amazon API and offline speech. The publisher-signed Amazon draft remains unchanged. Assign a fresh version code before signing an update.
+
 ## Build 17 and reader clock comparison
 
 On 29 December 2026 the publisher-signed build 17 on the physical KFTRWI matched the [recorded APK digest](AMAZON_PREFLIGHT.md). Three force-stopped launches returned OK with MainActivity focused and Android TotalTime values of 187, 120 and 121 ms. These measure initial display only. The installed package was then removed. Build 18 subsequently replaced that version in the Amazon draft.

@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
@@ -68,6 +69,35 @@ class LayoutDeviceTest {
                 m.put("warning", saved.second)
             }
         }
+    }
+
+    @Test fun accessibleReaderControlsFollowLanguageAndTimer() {
+        val script = "A short opening. ".repeat(80)
+        showReader(script)
+        fun invokePlayback(label: String) {
+            val node = rule.onNodeWithText(script).fetchSemanticsNode()
+            val action = node.config[SemanticsActions.CustomActions].single()
+            assertEquals(label, action.label)
+            rule.runOnIdle { assertTrue(action.action()) }
+            rule.waitForIdle()
+        }
+        invokePlayback("Start")
+        invokePlayback("Pause")
+        rule.onNodeWithText("Options").performScrollTo().performClick()
+        val percent = rule.runOnIdle {
+            java.text.NumberFormat.getPercentInstance(m.locale).format(m.get("guide", "0.45").toFloat())
+        }
+        rule.onNodeWithContentDescription("Reading guide")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, percent))
+        rule.onNodeWithText("Options").performClick()
+        rule.onNodeWithText("Rehearsal timer").performScrollTo().performClick()
+        val target = rule.runOnIdle { m.seconds }
+        rule.runOnIdle { m.put("ui", "ar") }
+        rule.onNodeWithText("إضافة ٣٠ ثانية").performScrollTo().performClick()
+        val total = rule.runOnIdle { m.clock((target + 30L) * 1000) }
+        rule.onNodeWithText(total, substring = true).assertExists()
+        invokePlayback("بدء")
+        invokePlayback("إيقاف مؤقت")
     }
 
     @Test fun clockSemanticsTrackPlaybackAndLocale() {

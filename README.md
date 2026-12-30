@@ -8,6 +8,8 @@ See the [Fire reader follow-up](verification/READER_PERFORMANCE.md) for the late
 
 Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon draft targets Fire tablets. Publisher-signed build 18 is saved and unsubmitted. Live App Testing is pending.
 
+Source changes since build 18 include adaptive teleprompter scrolling, localized screen reader actions and revised timer translations. These changes have emulator coverage only and are outside the Amazon draft.
+
 ## Rehearsal reliability and launch time
 
 The [two-hour physical test](verification/recording-2h.json) passed in a single uninterrupted run after on-device approval. In earlier tests, one attempt left the foreground, the next lost microphone permission and a subsequent permission prompt timed out. The tests used the 1.2.6 debug build on a USB-powered Fire KFTRWI with explicit permission to use the physical microphone. The evidence contains file-size measurements, timing and the tested APK digest. Test audio stayed on the tablet and was deleted. The earlier [muted emulator test](verification/recording-2h-1.2.5.json) is separate. See [device checks](verification/DEVICE_SUPPORT.md) for reproduction and scope.

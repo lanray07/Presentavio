@@ -4,6 +4,48 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReaderMotionTest {
+    @Test fun interpolationRequiresHeadroomAndStopsWhenFramesFallBehind() {
+        for (hz in listOf(60, 90, 120)) {
+            val pacing = ReaderBufferPacing(hz.toFloat())
+            val period = 1_000_000_000L / hz
+            var now = 0L
+            fun frame(duration: Long) {
+                now += period
+                pacing.observe(now, duration, 0L, 0L)
+            }
+            repeat(23) { frame(period / 2) }
+            assertFalse(pacing.interpolate)
+            frame(period * 2)
+            assertTrue(pacing.interpolate)
+            repeat(24) { frame(if (it % 3 == 0) period * 2 else period / 2) }
+            assertFalse(pacing.interpolate)
+            repeat(60) { frame(period / 2) }
+            assertFalse(pacing.interpolate)
+        }
+    }
+
+    @Test fun limitedHeadroomKeepsIntegerScrolling() {
+        val pacing = ReaderBufferPacing()
+        repeat(72) { pacing.observe(it * 16_666_667L, 15_900_000L, 0L, 0L) }
+        assertFalse(pacing.interpolate)
+    }
+
+    @Test fun layerCompletesEveryFrameAtSlowReadingSpeeds() {
+        for (hz in listOf(30, 60, 90, 120)) for (speed in listOf(5f, 34f, 51f, 130f)) {
+            val motion = ReaderMotion()
+            var whole = 0
+            var previous = 0.0
+            repeat(hz * 60) {
+                val delta = motion.step(1_000_000_000L / hz)
+                whole += motion.advance(speed, delta)
+                assertTrue(motion.fractionalPixels in -0.5f..0.5f)
+                val current = whole + motion.fractionalPixels.toDouble()
+                assertEquals(speed.toDouble() * delta / 1e9, current - previous, 0.000001)
+                previous = current
+            }
+        }
+    }
+
     @Test fun queueRecoveryIsBoundedAndRequiresSustainedBackpressure() {
         val pacing = ReaderBufferPacing()
         var time = 1_000_000_000L

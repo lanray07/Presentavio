@@ -12,6 +12,7 @@ if ($LASTEXITCODE -or $packages) { throw 'Cannot verify clean device. Existing a
 $suite = 'com.presentavio.LayoutDeviceTest'
 $cases = @(
     'phaseRemainsAccessibleWithoutResizingScript'
+    'accessibleReaderControlsFollowLanguageAndTimer'
     'clockSemanticsTrackPlaybackAndLocale'
     'mirroredTextPixels'
     'arabicLayout'

@@ -189,6 +189,7 @@ private fun ReaderPhase(phase: State<String>) {
 fun Reader(m: Model) {
     val e = m.selected
     val scroll = rememberScrollState()
+    val fractionalOffset = remember(scroll) { mutableFloatStateOf(0f) }
     var speed by rememberSaveable { mutableFloatStateOf(m.get("speed", "34").toFloat()) }
     var font by rememberSaveable { mutableFloatStateOf(m.get("font", "34").toFloat()) }
     var mirror by rememberSaveable { mutableStateOf(false) }
@@ -260,10 +261,11 @@ fun Reader(m: Model) {
     } ?: false
     val running = m.running && !capturePaused
     val window = LocalActivity.current?.window
-    val pacing = remember(window, running, align, e?.id) {
-        if (running && e != null && align == null && window != null &&
-            android.os.Build.MANUFACTURER.equals("Amazon", ignoreCase = true)
-        ) ReaderBufferPacing() else null
+    val fire = android.os.Build.MANUFACTURER.equals("Amazon", ignoreCase = true)
+    val reducedMotion = m.get("reduce") == "1"
+    val pacing = remember(window, running, align, e?.id, reducedMotion) {
+        if (running && e != null && align == null && window != null && (fire || !reducedMotion))
+            ReaderBufferPacing(view.display?.refreshRate ?: 60f) else null
     }
     DisposableEffect(window, pacing) {
         if (window == null || pacing == null) return@DisposableEffect onDispose {}
@@ -285,7 +287,7 @@ fun Reader(m: Model) {
             val origin = SystemClock.elapsedRealtime() - clock.millis
             // Show and lay out the status row before continuous playback begins.
             // Keep the timer anchored to Start, including this initial layout.
-            if (pacing != null && clock.millis == 0L && prep == 0L) {
+            if (fire && pacing != null && clock.millis == 0L && prep == 0L) {
                 clock.millis = 1L
                 withFrameNanos { }
                 delay(34)
@@ -308,21 +310,28 @@ fun Reader(m: Model) {
                         var previous = withFrameNanos { it }
                         var nextTick = previous
                         val motion = ReaderMotion()
-                        while (isActive && scroll.canScrollForward) {
-                            val frame = withFrameNanos { it }
-                            val delta = motion.step(frame - previous)
-                            previous = frame
-                            // Avoid invalidating timer observers on every display refresh.
-                            if (frame >= nextTick) {
-                                clock.millis = SystemClock.elapsedRealtime() - origin
-                                nextTick = frame + 50_000_000L
+                        try {
+                            while (isActive && scroll.canScrollForward) {
+                                val frame = withFrameNanos { it }
+                                val delta = motion.step(frame - previous)
+                                previous = frame
+                                // Avoid invalidating timer observers on every display refresh.
+                                if (frame >= nextTick) {
+                                    clock.millis = SystemClock.elapsedRealtime() - origin
+                                    nextTick = frame + 50_000_000L
+                                }
+                                val pixels = motion.advance(speed * density, delta)
+                                if (pixels > 0) scrollBy(pixels.toFloat())
+                                fractionalOffset.floatValue =
+                                    if (!reducedMotion && pacing?.interpolate == true) motion.fractionalPixels else 0f
+                                // Simply skipping scrollBy still schedules a frame through
+                                // Compose. Give the renderer two refreshes to drain.
+                                // ReaderMotion spreads deferred travel over eight frames.
+                                if (fire && pacing?.yieldRefresh(frame) == true) delay(34)
                             }
-                            val pixels = motion.advance(speed * density, delta)
-                            if (pixels > 0) scrollBy(pixels.toFloat())
-                            // Simply skipping scrollBy still schedules a frame through
-                            // Compose. Give the renderer two refreshes to drain.
-                            // ReaderMotion spreads deferred travel over eight frames.
-                            if (pacing?.yieldRefresh(frame) == true) delay(34)
+                        } finally {
+                            // A drag, pause or restart returns control to the integer scroll state.
+                            fractionalOffset.floatValue = 0f
                         }
                     }
                 }.join()
@@ -421,7 +430,7 @@ fun Reader(m: Model) {
                 Act(if (countDown) "Count up" else "Countdown") {
                     m.put("countdown", if (countDown) "0" else "1")
                 }
-                Act(tr("Extend") + " +30 s") {
+                Act("Add 30 seconds") {
                     extra += 30
                     alerted = false
                 }
@@ -442,7 +451,7 @@ fun Reader(m: Model) {
                 Modifier.horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(tr("Line spacing"))
+                Text(tr("Line spacing"), Modifier.clearAndSetSemantics {})
                 Slider(
                     spacing,
                     { spacing = it },
@@ -453,18 +462,18 @@ fun Reader(m: Model) {
                     valueRange = 1.1f..2.1f,
                     onValueChangeFinished = { m.put("spacing", spacing.toString()) },
                 )
-                Text(tr("Reading guide"))
+                Text(tr("Reading guide"), Modifier.clearAndSetSemantics {})
                 Slider(
                     guide,
                     { guide = it },
                     Modifier.width(134.dp).semantics {
                         contentDescription = m.t("Reading guide")
-                        stateDescription = m.num(guide)
+                        stateDescription = java.text.NumberFormat.getPercentInstance(m.locale).format(guide)
                     },
                     valueRange = 0.1f..0.85f,
                     onValueChangeFinished = { m.put("guide", guide.toString()) },
                 )
-                Text(tr("Side margins"))
+                Text(tr("Side margins"), Modifier.clearAndSetSemantics {})
                 Slider(
                     margin,
                     { margin = it },
@@ -481,7 +490,7 @@ fun Reader(m: Model) {
                 Modifier.horizontalScroll(rememberScrollState()),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(tr("Speed"))
+                Text(tr("Speed"), Modifier.clearAndSetSemantics {})
                 Slider(
                     speed,
                     { speed = it },
@@ -492,7 +501,7 @@ fun Reader(m: Model) {
                     valueRange = 5f..130f,
                     onValueChangeFinished = { m.put("speed", speed.toString()) },
                 )
-                Text(tr("Text size"))
+                Text(tr("Text size"), Modifier.clearAndSetSemantics {})
                 Slider(
                     font,
                     { font = it },
@@ -528,11 +537,19 @@ fun Reader(m: Model) {
                     color = if (active.value > target) gold else mint,
                 )
             else {
+                val playbackActions = if (align == null && m.capture == null) {
+                    listOf(CustomAccessibilityAction(tr(if (running) "Pause" else "Start")) {
+                        m.running = !running
+                        true
+                    })
+                } else emptyList()
                 Text(
                     e.body,
                     Modifier.fillMaxSize()
                         .then(if (mirror) Modifier.graphicsLayer(scaleX = -1f) else Modifier)
+                        .semantics { customActions = playbackActions }
                         .verticalScroll(scroll)
+                        .graphicsLayer { translationY = -fractionalOffset.floatValue }
                         .padding(horizontal = margin.dp, vertical = 80.dp),
                     fontSize = font.sp,
                     lineHeight = (font * spacing).sp,
