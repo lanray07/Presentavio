@@ -2,7 +2,7 @@
 
 ## Build 17 and reader clock comparison
 
-On 29 December 2026 the publisher-signed build 17 on the physical KFTRWI matched the [recorded APK digest](AMAZON_PREFLIGHT.md). Three force-stopped launches returned OK with MainActivity focused and Android TotalTime values of 187, 120 and 121 ms. These measure initial display only. The installed package was then removed. The Amazon draft still contains that unchanged version.
+On 29 December 2026 the publisher-signed build 17 on the physical KFTRWI matched the [recorded APK digest](AMAZON_PREFLIGHT.md). Three force-stopped launches returned OK with MainActivity focused and Android TotalTime values of 187, 120 and 121 ms. These measure initial display only. The installed package was then removed. Build 18 subsequently replaced that version in the Amazon draft.
 
 The local reader change keeps precise playback milliseconds for pause and restoration while publishing only start, reset and whole-second changes to Compose. A JVM test observed zero snapshot writes for 19 subsequent ticks within the first second and one at the next second. The updated reader exposes timer phase changes as polite live regions, gives toggles a minimum height of 48 dp and exposes the options and timer panel states to accessibility services.
 

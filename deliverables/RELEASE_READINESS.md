@@ -1,6 +1,6 @@
 # Presentavio 1.2.6 · release review
 
-**Build 17 is signed and saved in the Amazon draft.** Live App Testing and submission remain pending. See the [current release checks and open items](../verification/AMAZON_PREFLIGHT.md) for the publisher APK fingerprint, Alexa recovery on Fire, sandbox coverage and limits of the evidence. The archived two-hour captures cover earlier builds.
+**Build 18 is signed and saved in the Amazon draft.** Live App Testing and submission remain pending. See the [current release checks and open items](../verification/AMAZON_PREFLIGHT.md) for the publisher APK fingerprint, Alexa recovery on Fire, sandbox coverage and limits of the evidence. The archived two-hour captures cover earlier builds.
 
 The tables and build records below describe the earlier engineering packages, version codes 15 and 14. Their hashes, test counts and pending items apply to that snapshot only.
 

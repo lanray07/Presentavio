@@ -6,7 +6,7 @@ See the [Amazon preflight](verification/AMAZON_PREFLIGHT.md) for the current eng
 
 See the [Fire reader follow-up](verification/READER_PERFORMANCE.md) for the latest scrolling measurements and test scope.
 
-Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon draft targets Fire tablets. Publisher-signed build 17 is saved and unsubmitted. Live App Testing is pending.
+Native Kotlin and Jetpack Compose rehearsal studio for Android API 26 and later. The Amazon draft targets Fire tablets. Publisher-signed build 18 is saved and unsubmitted. Live App Testing is pending.
 
 ## Rehearsal reliability and launch time
 

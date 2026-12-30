@@ -2,6 +2,8 @@
 
 ## Build 18, 30 December 2026
 
+Amazon validated and saved the publisher-signed APK from [source dc79199](https://github.com/lanray07/Presentavio/commit/dc79199a059285fe242d684456a4a405f2000ceb) in place of build 17. The device counts remained eight Fire tablets, zero Fire TV and zero automotive targets. Release Tracks showed Presentavio-1.2.6-18-production.apk, version code 18, **Not Submitted**. Live App Testing and submission remain pending.
+
 Build 18 packages the [reader clock and accessibility changes](READER_PERFORMANCE.md) in version 1.2.6. The legacy 32-bit variant remains code 14. No two-hour recording was repeated.
 
 | Artifact | SHA-256 |
