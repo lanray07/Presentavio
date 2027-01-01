@@ -1,0 +1,238 @@
+{
+  "device": "API 36 emulator, 16 KiB pages, software graphics",
+  "method": "Optimized test-signed APKs. A, D, F and G use a39968d. B, C, E and H use the indicated variant. Three 12-second windows per install after warmup. Callback duration percentiles are per window, in microseconds.",
+  "choreographer": {
+    "A": [
+      {
+        "frames": 311,
+        "over16ms": 261,
+        "p50us": 34152,
+        "p95us": 72858,
+        "lost": 0
+      },
+      {
+        "frames": 322,
+        "over16ms": 274,
+        "p50us": 32449,
+        "p95us": 70280,
+        "lost": 0
+      },
+      {
+        "frames": 328,
+        "over16ms": 263,
+        "p50us": 19908,
+        "p95us": 43130,
+        "lost": 0
+      }
+    ],
+    "B": [
+      {
+        "frames": 317,
+        "over16ms": 262,
+        "p50us": 28863,
+        "p95us": 72317,
+        "lost": 0
+      },
+      {
+        "frames": 317,
+        "over16ms": 274,
+        "p50us": 35289,
+        "p95us": 73155,
+        "lost": 0
+      },
+      {
+        "frames": 314,
+        "over16ms": 270,
+        "p50us": 34792,
+        "p95us": 75937,
+        "lost": 0
+      }
+    ],
+    "C": [
+      {
+        "frames": 316,
+        "over16ms": 271,
+        "p50us": 25962,
+        "p95us": 75466,
+        "lost": 0
+      },
+      {
+        "frames": 317,
+        "over16ms": 280,
+        "p50us": 35101,
+        "p95us": 70219,
+        "lost": 0
+      },
+      {
+        "frames": 320,
+        "over16ms": 264,
+        "p50us": 28907,
+        "p95us": 69613,
+        "lost": 0
+      }
+    ],
+    "D": [
+      {
+        "frames": 309,
+        "over16ms": 277,
+        "p50us": 35095,
+        "p95us": 76750,
+        "lost": 0
+      },
+      {
+        "frames": 323,
+        "over16ms": 255,
+        "p50us": 25028,
+        "p95us": 70398,
+        "lost": 0
+      },
+      {
+        "frames": 314,
+        "over16ms": 280,
+        "p50us": 35208,
+        "p95us": 71449,
+        "lost": 0
+      }
+    ],
+    "E": [
+      {
+        "frames": 325,
+        "over16ms": 271,
+        "p50us": 29479,
+        "p95us": 73907,
+        "lost": 0
+      },
+      {
+        "frames": 312,
+        "over16ms": 281,
+        "p50us": 35714,
+        "p95us": 73663,
+        "lost": 0
+      },
+      {
+        "frames": 322,
+        "over16ms": 264,
+        "p50us": 27651,
+        "p95us": 71811,
+        "lost": 0
+      }
+    ],
+    "F": [
+      {
+        "frames": 325,
+        "over16ms": 205,
+        "p50us": 18148,
+        "p95us": 35569,
+        "lost": 0
+      },
+      {
+        "frames": 328,
+        "over16ms": 278,
+        "p50us": 34853,
+        "p95us": 71401,
+        "lost": 0
+      },
+      {
+        "frames": 331,
+        "over16ms": 245,
+        "p50us": 21056,
+        "p95us": 54966,
+        "lost": 0
+      }
+    ],
+    "G": [
+      {
+        "frames": 324,
+        "over16ms": 301,
+        "p50us": 35512,
+        "p95us": 74809,
+        "lost": 0
+      },
+      {
+        "frames": 251,
+        "over16ms": 246,
+        "p50us": 67995,
+        "p95us": 190600,
+        "lost": 0
+      },
+      {
+        "frames": 311,
+        "over16ms": 302,
+        "p50us": 42733,
+        "p95us": 90068,
+        "lost": 0
+      }
+    ],
+    "H": [
+      {
+        "frames": 288,
+        "over16ms": 245,
+        "p50us": 25768,
+        "p95us": 136626,
+        "lost": 0
+      },
+      {
+        "frames": 292,
+        "over16ms": 292,
+        "p50us": 58403,
+        "p95us": 126074,
+        "lost": 0
+      },
+      {
+        "frames": 324,
+        "over16ms": 291,
+        "p50us": 27391,
+        "p95us": 60259,
+        "lost": 0
+      }
+    ],
+    "AD": {
+      "frames": 1907,
+      "over16ms": 1610,
+      "callbacksPerSecond": 26.49,
+      "slowPercent": 84.43,
+      "median_p50us": 33300.5,
+      "median_p95us": 70923.5
+    },
+    "BC": {
+      "frames": 1901,
+      "over16ms": 1621,
+      "callbacksPerSecond": 26.4,
+      "slowPercent": 85.27,
+      "median_p50us": 31849.5,
+      "median_p95us": 72736.0
+    },
+    "FG": {
+      "frames": 1870,
+      "over16ms": 1577,
+      "callbacksPerSecond": 25.97,
+      "slowPercent": 84.33,
+      "median_p50us": 35182.5,
+      "median_p95us": 73105.0
+    },
+    "EH": {
+      "frames": 1863,
+      "over16ms": 1644,
+      "callbacksPerSecond": 25.88,
+      "slowPercent": 88.24,
+      "median_p50us": 28565.0,
+      "median_p95us": 73785.0
+    },
+    "ADFG": {
+      "frames": 3777,
+      "over16ms": 3187,
+      "callbacksPerSecond": 26.23,
+      "slowPercent": 84.38,
+      "median_p50us": 34502.5,
+      "median_p95us": 71425.0
+    },
+    "BCEH": {
+      "frames": 3764,
+      "over16ms": 3265,
+      "callbacksPerSecond": 26.14,
+      "slowPercent": 86.74,
+      "median_p50us": 29193.0,
+      "median_p95us": 73409.0
+    }
+  }
+}

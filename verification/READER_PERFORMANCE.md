@@ -1,5 +1,28 @@
 # Fire tablet reader follow-up
 
+## Reader timing and transcript labels
+
+The clock now reuses localized digit pairs. Devices outside the Fire family read total duration without collecting three unused frame metrics. Fire retains its queue checks. The scroll cadence and movement filter are unchanged.
+
+**A consistent P95 improvement remains unconfirmed.** All comparisons used optimized test-signed APKs against a39968d on an API 36 SwiftShader emulator with 16 KiB pages. Each install contributed three 12-second windows after warmup. The driver ran baseline, candidate, candidate, baseline and then the reverse order. No samples were discarded.
+
+| Comparison | Baseline P95 | Candidate P95 | Baseline slow share | Candidate slow share |
+| --- | ---: | ---: | ---: | ---: |
+| [First eight installs, median window P95](emulator-reader-timing.json) | 71.39 ms | 78.19 ms | 88.82% | 89.07% |
+| Repeat eight installs, median window P95 | 81.71 ms | 64.49 ms | 91.89% | 89.67% |
+| All sixteen installs, median window P95 | 73.93 ms | 75.34 ms | 90.32% | 89.38% |
+| [Separate eight installs, pooled frame P95](emulator-reader-pooled.json) | 194.18 ms | 74.55 ms | 90.77% | 89.73% |
+
+The first sixteen installs measured 25.94 versus 25.82 callbacks per second. The separate pooled run measured 21.97 versus 26.83. Severe stalls affected both versions at different times. In the pooled run one baseline window had only 118 callbacks and a 732.79 ms P95. The pooled slow share rose slightly in reverse order, from 90.49% to 90.68%. Most frames exceeded 16.67 ms. The emulator cannot establish physical Fire performance.
+
+The [direct Android frame callback experiment](emulator-reader-choreographer.json) was discarded. Its median window P95 rose from 71.43 to 73.41 ms and the slow share rose from 84.38% to 86.74%.
+
+### Measuring individual frames
+
+For short reader smoke runs, add `-e exportFrames yes` alongside `-e reader yes`. The test driver serializes sorted nanosecond durations after playback pauses. Save each instrumentation log separately. Run `python tools/reader_percentiles.py runA.log runD.log` with logs from the same APK. The tool checks each window against its reported counts and percentiles, rejects lost callbacks and calculates nearest-rank percentiles across all supplied frames. A median of window percentiles weights each window equally, so it is not interchangeable with a pooled percentile.
+
+The retained build passed 68 JVM tests, 27 Python tests and 52 functional emulator checks, including a two-minute muted capture. Both release variants passed lint, packaging, native alignment, profile and SDK warning checks. All 19 catalogs passed after 104 transcript label edits across 16 catalogs. Native-language review remains pending. No physical device, two-hour recording, Live App Testing or submission was involved.
+
 ## Conditional script layer
 
 The reader now attaches an extra graphics layer only when adaptive fractional movement is active. Whole-pixel scrolling uses the layer already provided by the scroll container. Reading speed, timing and overload thresholds are unchanged.

@@ -101,12 +101,13 @@ private fun ReaderClock(m: Model, active: State<Long>, target: Long, countdown: 
     // The clock shares a horizontally scrollable row with every playback control.
     // Isolate its display list and resize only when the minute field grows.
     val locale = m.locale
-    val total = remember(target, locale) { m.clock(target) }
+    val formatter = remember(locale) { ReaderTimestamp(locale) }
+    val total = remember(target, formatter) { formatter.format(target) }
     val label by remember(active, target, countdown, locale) {
         derivedStateOf {
             val time = active.value
             val shown = if (countdown) abs(target - time) else time
-            androidx.compose.ui.text.AnnotatedString(m.clock(shown) + " / " + total)
+            androidx.compose.ui.text.AnnotatedString(formatter.format(shown) + " / " + total)
         }
     }
     val digits by remember(active, target, countdown, locale) {
@@ -276,12 +277,16 @@ fun Reader(m: Model) {
         // Keep the measurements local and outside Compose snapshot state.
         val listener = Window.OnFrameMetricsAvailableListener { _, metrics, _ ->
             val wasInterpolating = pacing.interpolate
-            pacing.observe(
-                metrics.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP),
-                metrics.getMetric(FrameMetrics.TOTAL_DURATION),
-                metrics.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION),
-                metrics.getMetric(FrameMetrics.SWAP_BUFFERS_DURATION),
-            )
+            val duration = metrics.getMetric(FrameMetrics.TOTAL_DURATION)
+            // Only Fire's queue recovery uses the command and swap timings.
+            if (fire) {
+                pacing.observe(
+                    metrics.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP),
+                    duration,
+                    metrics.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION),
+                    metrics.getMetric(FrameMetrics.SWAP_BUFFERS_DURATION),
+                )
+            } else pacing.observeDuration(duration)
             if (!reducedMotion && wasInterpolating != pacing.interpolate) {
                 useFractionalLayer = pacing.interpolate
             }

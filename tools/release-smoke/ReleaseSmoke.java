@@ -27,10 +27,12 @@ import java.util.zip.ZipInputStream;
 public class ReleaseSmoke extends Instrumentation {
     private boolean measureReader;
     private boolean sustained;
+    private boolean exportFrames;
 
     @Override public void onCreate(Bundle args) {
         measureReader = args != null && "yes".equals(args.getString("reader"));
         sustained = measureReader && "yes".equals(args.getString("sustained"));
+        exportFrames = measureReader && !sustained && "yes".equals(args.getString("exportFrames"));
         super.onCreate(args);
         start();
     }
@@ -184,6 +186,7 @@ public class ReleaseSmoke extends Instrumentation {
         thread.start();
         ArrayList<Long> times=new ArrayList<>();
         int[] dropped={0};
+        ArrayList<Long> samples = new ArrayList<>();
         // Sum per-phase time on slow frames only. Keep instrumentation off the UI thread.
         int[] phases={FrameMetrics.UNKNOWN_DELAY_DURATION, FrameMetrics.INPUT_HANDLING_DURATION,
             FrameMetrics.ANIMATION_DURATION, FrameMetrics.LAYOUT_MEASURE_DURATION,
@@ -230,6 +233,7 @@ public class ReleaseSmoke extends Instrumentation {
                         slowNs[j]=0;
                     }
                     report.putString("slowPhaseUs"+i, averages.toString());
+                    if (exportFrames) samples.addAll(times);
                     times.clear();
                     dropped[0]=0;
                     gaps[0]=0;
@@ -241,6 +245,15 @@ public class ReleaseSmoke extends Instrumentation {
         }
         click(ui,"Pause");
         waitFor(ui,"Start");
+        // Serialize only after playback. Keep timing data out of the app's files.
+        if (exportFrames) {
+            StringBuilder ns = new StringBuilder();
+            for (long sample : samples) {
+                if (ns.length() > 0) ns.append(',');
+                ns.append(sample);
+            }
+            report.putString("frameNs", ns.toString());
+        }
         report.putString("reader","PASS");
     }
 

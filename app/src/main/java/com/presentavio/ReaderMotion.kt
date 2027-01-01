@@ -19,10 +19,10 @@ internal class ReaderBufferPacing(refreshHz: Float = 60f) {
 
     // Subpixel movement requests frames even when the integer position is unchanged.
     // Measure ordinary scroll cost first. Stop trying for this run on a busy renderer.
-    private fun checkHeadroom(total: Long) {
+    fun observeDuration(total: Long) {
         if (total <= 0L) return
         if (total > budget) missed++
-        if (total > (if (interpolate) budget else budget * 9 / 10)) late++
+        if (!settled && total > (if (interpolate) budget else budget * 9 / 10)) late++
         if (++samples < 24) return
         // On a saturated 60 Hz renderer, avoid alternating single and double
         // refresh intervals. Hysteresis avoids switching cadence every window.
@@ -69,7 +69,7 @@ internal class ReaderBufferPacing(refreshHz: Float = 60f) {
     private var recoveries = 0
 
     fun observe(vsync: Long, total: Long, commands: Long, swap: Long) {
-        checkHeadroom(total)
+        observeDuration(total)
         val interval = vsync - last
         last = vsync
         val wait = maxOf(commands, swap)

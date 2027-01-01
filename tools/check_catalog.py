@@ -48,6 +48,8 @@ for tag in locales:
         ):
             raise ValueError((tag, "Repeated label", key))
     for group in (("Encrypted backup", "Restore as new copies", "Backup restored"),
+                  ("Transcript", "Transcript source", "Import transcript", "Review transcript",
+                   "Confirm transcript", "Replace transcript?", "No transcript", "Awaiting transcription"),
                   ("Store unavailable", "Purchase restored", "Purchase not completed",
                    "Purchase pending", "No purchase found"),
                   ("Within target", "Approaching target", "Target reached", "Over target"),
@@ -57,6 +59,13 @@ for tag in locales:
     # A former Japanese translation reported a completed purchase on failure.
     if tag == "ja-JP" and data["Purchase not completed"].strip() in ("購入完了", "購入が完了しました"):
         raise ValueError((tag, "Purchase failure reads as success"))
+    for key in ("Transcript source", "Review transcript", "Confirm transcript",
+                "Corrected transcripts", "Awaiting transcription"):
+        label = data[key]
+        if re.search(r"\b(\w+)(?:\s+\1){2,}\b", label, re.IGNORECASE):
+            raise ValueError((tag, "Repeated transcript word", key))
+        if not tag.startswith("en") and re.search(r"\b(Review|Corrected|Awaiting)\b", label, re.IGNORECASE):
+            raise ValueError((tag, "English transcript action", key))
     for key, expected, error in (
         ("Add 30 seconds", 30, "Incorrect timer extension"),
         ("Use at least 12 characters. Keep this password safe.", 12, "Incorrect password length"),

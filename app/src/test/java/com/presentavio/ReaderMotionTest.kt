@@ -4,6 +4,34 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ReaderMotionTest {
+    @Test fun readerTimestampMatchesLocalizedClockAcrossRollovers() {
+        for (tag in listOf("en-GB", "ar", "hi-IN", "hi-IN-u-nu-deva", "ja-JP", "fr-CA")) {
+            val locale = java.util.Locale.forLanguageTag(tag)
+            val clock = ReaderTimestamp(locale)
+            for (seconds in (0L..120L) + listOf(3599L, 3600L, 5999L, 6000L, 7200L, 60123L)) {
+                assertEquals(
+                    String.format(locale, "%02d:%02d", seconds / 60, seconds % 60),
+                    clock.format(seconds * 1000 + 999),
+                )
+            }
+        }
+    }
+
+    @Test fun durationSamplingPreservesCadenceAndInterpolation() {
+        val full = ReaderBufferPacing()
+        val light = ReaderBufferPacing()
+        val tick = 16_666_667L
+        for (i in 1..144) {
+            val frame = tick * i
+            val duration = if (i in 25..96) tick * 2 else tick / 2
+            full.observe(frame, duration, 0, 0)
+            light.observeDuration(duration)
+            assertEquals(full.interpolate, light.interpolate)
+            assertEquals(full.travelNanos(frame, tick, 34f), light.travelNanos(frame, tick, 34f))
+            assertEquals(full.idleMillis(34f, frame), light.idleMillis(34f, frame))
+        }
+    }
+
     @Test fun skipOnlyRedundantCallbacksWhileSpacingUpdates() {
         val tick = 16_666_667L
         val pacing = ReaderBufferPacing()
