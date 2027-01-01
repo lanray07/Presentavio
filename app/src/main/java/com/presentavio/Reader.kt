@@ -267,17 +267,24 @@ fun Reader(m: Model) {
         if (running && e != null && align == null && window != null && (fire || !reducedMotion))
             ReaderBufferPacing(view.display?.refreshRate ?: 60f) else null
     }
+    // verticalScroll already places its content in a layer. Attach a second
+    // layer only when we actually have subpixel travel to display.
+    var useFractionalLayer by remember(pacing) { mutableStateOf(false) }
     DisposableEffect(window, pacing) {
         if (window == null || pacing == null) return@DisposableEffect onDispose {}
         // Both the listener and automatic scroll run on the main thread.
         // Keep the measurements local and outside Compose snapshot state.
         val listener = Window.OnFrameMetricsAvailableListener { _, metrics, _ ->
+            val wasInterpolating = pacing.interpolate
             pacing.observe(
                 metrics.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP),
                 metrics.getMetric(FrameMetrics.TOTAL_DURATION),
                 metrics.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION),
                 metrics.getMetric(FrameMetrics.SWAP_BUFFERS_DURATION),
             )
+            if (!reducedMotion && wasInterpolating != pacing.interpolate) {
+                useFractionalLayer = pacing.interpolate
+            }
         }
         window.addOnFrameMetricsAvailableListener(listener, android.os.Handler(android.os.Looper.getMainLooper()))
         onDispose { window.removeOnFrameMetricsAvailableListener(listener) }
@@ -324,8 +331,7 @@ fun Reader(m: Model) {
                                 val travel = pacing?.travelNanos(frame, delta, rate) ?: delta
                                 val pixels = motion.advance(rate, travel)
                                 if (pixels > 0) scrollBy(pixels.toFloat())
-                                fractionalOffset.floatValue =
-                                    if (!reducedMotion && pacing?.interpolate == true) motion.fractionalPixels else 0f
+                                if (useFractionalLayer) fractionalOffset.floatValue = motion.fractionalPixels
                                 // Simply skipping scrollBy still schedules a frame through
                                 // Compose. Give the renderer two refreshes to drain.
                                 // ReaderMotion spreads deferred travel over eight frames.
@@ -556,7 +562,11 @@ fun Reader(m: Model) {
                         .then(if (mirror) Modifier.graphicsLayer(scaleX = -1f) else Modifier)
                         .semantics { customActions = playbackActions }
                         .verticalScroll(scroll)
-                        .graphicsLayer { translationY = -fractionalOffset.floatValue }
+                        .then(
+                            if (useFractionalLayer)
+                                Modifier.graphicsLayer { translationY = -fractionalOffset.floatValue }
+                            else Modifier
+                        )
                         .padding(horizontal = margin.dp, vertical = 80.dp),
                     fontSize = font.sp,
                     lineHeight = (font * spacing).sp,

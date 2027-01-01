@@ -1,5 +1,25 @@
 # Fire tablet reader follow-up
 
+## Conditional script layer
+
+The reader now attaches an extra graphics layer only when adaptive fractional movement is active. Whole-pixel scrolling uses the layer already provided by the scroll container. Reading speed, timing and overload thresholds are unchanged.
+
+The [optimized comparison](emulator-reader-conditionalLayer.json) used commit 865a461 as the baseline on the same API 36, 16 KiB SwiftShader emulator. Each test-signed install ran three 12-second windows after warmup with the same 45-sentence script. The first order was baseline, candidate, candidate, baseline. The second reversed that order. Each P95 below is the median of window P95 values. Slow shares count all callbacks above 16.67 ms. No metric callbacks were lost.
+
+| Order | Baseline P95 | Updated P95 | Baseline slow | Updated slow |
+| --- | ---: | ---: | ---: | ---: |
+| First | 64.82 ms | 65.56 ms | 90.77% | 89.49% |
+| Reverse | 71.40 ms | 68.26 ms | 92.15% | 90.27% |
+| Combined | 69.00 ms | 68.26 ms | 3,562/3,895 (91.45%) | 3,535/3,933 (89.88%) |
+
+Median window P50 fell from 30.87 to 22.10 ms. Callback frequency changed from 27.05 to 27.31 per second. The slow share improved in both orders. The P95 result varied by order and most frames still exceeded the budget. This does not establish physical Fire performance.
+
+An [earlier experiment](emulator-reader-surround.json) painted the background only around the opaque reader page. Against its own paired baseline, P95 rose from 50.95 to 52.75 ms and the slow share rose from 79.59% to 87.84%. That change was discarded. The difference between baseline runs illustrates the effect of varying host load.
+
+The retained candidate passed 66 JVM tests, 25 Python tests and 52 functional emulator checks, including pixel checks after resizing and switching contrast, eight speech packs and a muted 120-second recording. Both release variants passed lint and packaging checks. Earlier experimental runs encountered an Android process startup timeout during the Italian pack test and a low-memory termination during the core suite. Both suites passed on retry and again on the retained candidate.
+
+The 83 translation edits across 16 catalogs cover purchase outcomes, store availability, microphone permission and recording recovery. All 19 catalogs passed validation. Native-language review remains pending. No physical device, two-hour recording, Amazon Live App Testing or submission was involved.
+
 ## Avoiding redundant reader callbacks • 30 December 2026
 
 While the overloaded 60 Hz reader is already spacing updates, it can now wait for the refresh it would have skipped before requesting another Compose frame. The wait accounts for time already spent on the current frame. Late frames and speeds above 60 pixels per second skip the wait. Fire queue recovery takes precedence.

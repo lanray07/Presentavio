@@ -27,6 +27,8 @@ class CatalogTests(unittest.TestCase):
                 ("de", "Use at least 12 characters. Keep this password safe.",
                  "1 bis 2 Zeichen", "Incorrect password length"),
                 ("ja", "Backup restored", "新しいコピーとして復元", "Ambiguous labels"),
+                ("ja", "Purchase not completed", "購入完了", "Purchase failure reads as success"),
+                ("es", "Purchase restored", "Compra pendiente", "Ambiguous labels"),
             ):
                 with self.subTest(locale=locale, key=key):
                     path = copy / (locale + ".json")

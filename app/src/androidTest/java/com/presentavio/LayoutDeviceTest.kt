@@ -5,6 +5,7 @@ import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsActions
@@ -115,6 +116,39 @@ class LayoutDeviceTest {
         rule.runOnIdle { m.put("ui", "ar") }
         val arabic = rule.runOnIdle { m.clock(0) + " / " + m.clock(m.seconds * 1000L) }
         rule.onNodeWithText(arabic).assertExists()
+    }
+
+    @Test fun scriptSurroundTracksThemeAndResizing() {
+        val previous = rule.runOnIdle { m.get("dark") to m.get("contrast") }
+        fun verify(background: Int) {
+            rule.waitForIdle()
+            val r = rule.onNodeWithTag("reader-page").fetchSemanticsNode().boundsInRoot
+            val root = rule.onRoot().captureToImage().toPixelMap()
+            val x = r.center.x.toInt()
+            val y = r.center.y.toInt()
+            assertEquals(navy.toArgb(), root[x, r.top.toInt() + 3].toArgb())
+            assertEquals(background, root[r.left.toInt() - 3, y].toArgb())
+            assertEquals(background, root[r.right.toInt() + 3, y].toArgb())
+            assertEquals(background, root[x, r.top.toInt() - 3].toArgb())
+            assertEquals(background, root[x, r.bottom.toInt() + 3].toArgb())
+        }
+        try {
+            rule.runOnIdle { m.put("dark", "0") }
+            showReader("Opening line")
+            verify(0xfff6f4ec.toInt())
+            rule.onNodeWithText("Options").performScrollTo().performClick()
+            verify(0xfff6f4ec.toInt())
+            rule.runOnIdle {
+                m.put("dark", "1")
+                m.put("contrast", "1")
+            }
+            verify(0xff000000.toInt())
+        } finally {
+            rule.runOnIdle {
+                m.put("dark", previous.first)
+                m.put("contrast", previous.second)
+            }
+        }
     }
 
     @Test fun mirroredTextPixels() {

@@ -48,10 +48,15 @@ for tag in locales:
         ):
             raise ValueError((tag, "Repeated label", key))
     for group in (("Encrypted backup", "Restore as new copies", "Backup restored"),
+                  ("Store unavailable", "Purchase restored", "Purchase not completed",
+                   "Purchase pending", "No purchase found"),
                   ("Within target", "Approaching target", "Target reached", "Over target"),
                   ("Pause", "Resume", "Restart"), ("Countdown", "Count up")):
         if len({data[key].strip().casefold() for key in group}) != len(group):
             raise ValueError((tag, "Ambiguous labels", group))
+    # A former Japanese translation reported a completed purchase on failure.
+    if tag == "ja-JP" and data["Purchase not completed"].strip() in ("購入完了", "購入が完了しました"):
+        raise ValueError((tag, "Purchase failure reads as success"))
     for key, expected, error in (
         ("Add 30 seconds", 30, "Incorrect timer extension"),
         ("Use at least 12 characters. Keep this password safe.", 12, "Incorrect password length"),
