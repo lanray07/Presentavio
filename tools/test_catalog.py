@@ -35,6 +35,10 @@ class CatalogTests(unittest.TestCase):
                 ("hi", "Corrected transcripts", "Corrected transcript", "English transcript action"),
                 ("es", "Fillers per minute", "Fillers por minuto", "English filler label"),
                 ("it", "Average pause", "Pausa più lunga", "Ambiguous labels"),
+                ("ar", "Remove section", "إضافة قسم", "Ambiguous labels"),
+                ("fr", "Save goal", "Modifier l’objectif", "Ambiguous labels"),
+                ("ar", "Unlock all practice modes, unlimited local recordings and scripts, comparisons and PDF reports.",
+                 "تقارير قوات الدفاع الشعبي", "Missing PDF format"),
                 ("ar", "Favourite", "Favourite", "Untranslated control"),
                 ("tr", "Replay section", "Bölümü döngüye al", "Ambiguous labels"),
             ):

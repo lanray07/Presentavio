@@ -186,6 +186,18 @@ private fun ReaderPhase(phase: State<String>) {
     }
 }
 
+// Only this label needs to recompose when a planned rehearsal ticks.
+@Composable
+private fun SectionClock(parts: List<Part>, active: State<Long>, locale: java.util.Locale) {
+    val times = remember(parts) { parts.map { it.seconds } }
+    val ends = remember(times) { times.runningFold(0L) { end, seconds -> end + seconds * 1000L } }
+    val formatter = remember(locale) { ReaderTimestamp(locale) }
+    val elapsed = active.value
+    val index = currentSection(times, elapsed)
+    val remaining = (ends[index + 1] - elapsed).coerceAtLeast(0L)
+    Text(parts[index].title + " · " + formatter.format(remaining))
+}
+
 @Composable
 fun Reader(m: Model) {
     val e = m.selected
@@ -388,59 +400,48 @@ fun Reader(m: Model) {
             Column(Modifier.weight(0.75f, fill = false).verticalScroll(rememberScrollState())) {
                 Live(m)
             }
-        // The buttons change much less often than the moving script. Keep
+        // The toolbar and phase change much less often than the moving script. Keep
         // the layer outside horizontalScroll so it covers only the viewport.
         val controls = if (running && e != null && align == null)
             Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         else Modifier
-        Row(
-            controls.horizontalScroll(rememberScrollState()),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            if (m.capture == null) Act("Back") { m.open("Speech studio") }
-            if (align == null) Act(if (running) "Pause" else "Start", true, !capturePaused) { m.running = !running }
-            ReaderClock(m, active, target, countDown)
-            val scope = rememberCoroutineScope()
-            Act("Restart") {
-                align?.reposition(0)
-                m.match = -1
-                clock.millis = 0
-                extra = 0
-                alerted = false
-                m.running = false
-                scope.launch { scroll.scrollTo(0) }
-            }
-            if (e != null) ReaderToggle("Options", options) { options = !options }
-            if (e != null && m.capture == null && m.followReady())
-                ReaderToggle("Follow while recording", m.get("follow") == "1") {
-                    m.put("follow", if (m.get("follow") == "1") "0" else "1")
-                }
-            if (align != null) Label("Follow while recording")
-            if (m.capture == null) Act("Record", click = LocalRecordAction.current)
-            ReaderToggle("Rehearsal timer", timingOptions) { timingOptions = !timingOptions }
-        }
-        if ((started || segments.isNotEmpty()) && align == null) {
+        Column(controls, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
                 Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (preparing) Label("Preparation")
-                else if (segments.isEmpty()) ReaderPhase(phase)
-                else Box(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) { Label(phase.value) }
-                if (segments.isNotEmpty()) {
-                    val activeMs = active.value
-                    val current = currentSection(segments.map { it.seconds }, activeMs)
-                    Text(
-                        segments[current].title +
-                            " · " +
-                            m.clock(
-                                segments.take(current + 1).sumOf { it.seconds } * 1000L -
-                                    activeMs.coerceAtMost(
-                                        segments.take(current + 1).sumOf { it.seconds } * 1000L
-                                    )
-                            )
-                    )
+                if (m.capture == null) Act("Back") { m.open("Speech studio") }
+                if (align == null) Act(if (running) "Pause" else "Start", true, !capturePaused) { m.running = !running }
+                ReaderClock(m, active, target, countDown)
+                val scope = rememberCoroutineScope()
+                Act("Restart") {
+                    align?.reposition(0)
+                    m.match = -1
+                    clock.millis = 0
+                    extra = 0
+                    alerted = false
+                    m.running = false
+                    scope.launch { scroll.scrollTo(0) }
+                }
+                if (e != null) ReaderToggle("Options", options) { options = !options }
+                if (e != null && m.capture == null && m.followReady())
+                    ReaderToggle("Follow while recording", m.get("follow") == "1") {
+                        m.put("follow", if (m.get("follow") == "1") "0" else "1")
+                    }
+                if (align != null) Label("Follow while recording")
+                if (m.capture == null) Act("Record", click = LocalRecordAction.current)
+                ReaderToggle("Rehearsal timer", timingOptions) { timingOptions = !timingOptions }
+            }
+            if ((started || segments.isNotEmpty()) && align == null) {
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    if (preparing) Label("Preparation")
+                    else if (segments.isEmpty()) ReaderPhase(phase)
+                    else Box(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) { Label(phase.value) }
+                    if (segments.isNotEmpty()) SectionClock(segments, active, m.locale)
                 }
             }
         }

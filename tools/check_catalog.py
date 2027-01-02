@@ -47,7 +47,12 @@ for tag in locales:
             or (tag == "ja-JP" and re.fullmatch(r"(.{2,}?)(?:\1)+", label))
         ):
             raise ValueError((tag, "Repeated label", key))
-    for group in (("Encrypted backup", "Restore as new copies", "Backup restored"),
+    premium = "Unlock all practice modes, unlimited local recordings and scripts, comparisons and PDF reports."
+    if "PDF" not in data[premium].upper():
+        raise ValueError((tag, "Missing PDF format", premium))
+    for group in (("Add section", "Edit section", "Remove section", "Rehearse this section"),
+                  ("New goal", "Edit goal", "Save goal"),
+                  ("Encrypted backup", "Restore as new copies", "Backup restored"),
                   ("Average pause", "Longest pause", "Long pauses", "Pause analysis"),
                   ("Repeat section", "Stop repeating", "Replay section", "Reset"),
                   ("Export audio", "Export text", "Export report"),

@@ -1,5 +1,23 @@
 # Fire tablet reader follow-up
 
+## Shared playback controls and section countdown
+
+During automatic playback the visible toolbar and phase row share a single cached layer. Planned rehearsals now compute section durations and end times once per plan. A separate countdown label observes the clock and formats localized digits. The plain script benchmark exercises the shared layer only. A new emulator test covers section transitions, expiry, restart and Arabic formatting.
+
+The [comparison with 3fbe3ab](emulator-reader-controls.json) used an API 36 SwiftShader emulator with 16 KiB pages and optimized, test-signed APKs. Each install contributed three 12-second windows after warmup. A denotes the baseline and B the candidate. Each row uses nearest-rank P95 pooled across all captured frames with no lost callbacks.
+
+| Order | Baseline P95 | Updated P95 | Baseline above 16.67 ms | Updated above 16.67 ms |
+| --- | ---: | ---: | ---: | ---: |
+| ABBA BAAB | 82.57 ms | 84.75 ms | 96.81% | 96.72% |
+| BAAB ABBA | 87.45 ms | 85.81 ms | 97.91% | 97.28% |
+| Combined | 85.43 ms | 85.14 ms | 7,023/7,214 (97.35%) | 6,985/7,201 (97.00%) |
+
+The slow share fell in both batches. P95 moved in opposite directions, so the small pooled decrease may reflect host variability. Median duration rose from 50.43 to 50.55 ms and callbacks per second moved from 25.05 to 25.00. The emulator still missed most frame deadlines. Physical Fire performance remains unverified for these changes.
+
+An [earlier experiment](emulator-reader-pinned.json) disabled edge stretch on the script. The slow share held at 95.57% and P95 rose from 83.94 to 85.51 ms against its paired baseline. The shipped source retains normal overscroll.
+
+The retained candidate passed 68 JVM tests, 27 Python tests and 53 emulator checks, including simulated billing, eight speech packs, enlarged text and a muted two-minute recording. Both builds passed lint, SDK warning, profile and packaging checks. The 153 translation edits in 16 catalogs cover rehearsal sections, goals and Premium features. All 19 catalogs passed automated validation. Native review remains pending. No physical device, two-hour recording, Live App Testing or submission was involved.
+
 ## Playback controls during automatic scrolling
 
 Automatic script playback now draws the controls in a separate offscreen layer. The layer covers only the visible width of the toolbar. It is removed on pause and is not used for voice following or the standalone timer. The movement filter and timing thresholds are unchanged.

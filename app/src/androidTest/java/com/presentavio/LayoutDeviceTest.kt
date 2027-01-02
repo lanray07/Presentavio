@@ -101,6 +101,30 @@ class LayoutDeviceTest {
         invokePlayback("إيقاف مؤقت")
     }
 
+    @Test fun sectionClockSkipsEmptySectionsAndClampsAtZero() {
+        rule.runOnIdle {
+            m.selected = Entry(
+                body = "Opening and close",
+                meta = """{"parts":[{"title":"Opening","seconds":2},{"title":"Skip","seconds":0},{"title":"Close","seconds":1}]}"""
+            )
+            m.open("Teleprompter")
+        }
+        rule.onNodeWithText("Opening · 00:02").assertExists()
+        rule.onNodeWithText("Start").performClick()
+        try {
+            rule.waitUntil(10000) {
+                rule.onAllNodesWithText("Close · 00:00").fetchSemanticsNodes().size == 1
+            }
+            rule.onNodeWithText("Pause").performClick()
+            rule.onNodeWithText("Restart").performClick()
+            rule.runOnIdle { m.put("ui", "ar") }
+            val remaining = rule.runOnIdle { m.clock(2000) }
+            rule.onNodeWithText("Opening · $remaining").assertExists()
+        } finally {
+            rule.runOnIdle { m.running = false }
+        }
+    }
+
     @Test fun clockSemanticsTrackPlaybackAndLocale() {
         rule.runOnIdle { m.put("countdown", "0") }
         showReader("Opening line")
