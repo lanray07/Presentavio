@@ -1,5 +1,23 @@
 # Fire tablet reader follow-up
 
+## Playback controls during automatic scrolling
+
+Automatic script playback now draws the controls in a separate offscreen layer. The layer covers only the visible width of the toolbar. It is removed on pause and is not used for voice following or the standalone timer. The movement filter and timing thresholds are unchanged.
+
+The [individual-frame comparison](emulator-reader-toolbar.json) used optimized test-signed APKs on a disposable API 36 SwiftShader emulator with 16 KiB pages. The baseline was 834b66d. Each clean install contributed three 12-second windows after warmup on the same synthetic script. The first batch used baseline, candidate, candidate, baseline and then the reverse order. The second batch reversed the starting order. Each row pools all frames in that batch with nearest-rank P95. No callbacks were lost.
+
+| Installs | Baseline P95 | Updated P95 | Baseline above 16.67 ms | Updated above 16.67 ms |
+| --- | ---: | ---: | ---: | ---: |
+| A–H | 85.58 ms | 82.49 ms | 97.20% | 96.53% |
+| I–P | 85.26 ms | 84.70 ms | 97.50% | 96.73% |
+| All 16 | 85.45 ms | 83.68 ms | 7,387/7,588 (97.35%) | 7,250/7,503 (96.63%) |
+
+Both batch totals improved modestly, but individual orders varied. Median duration changed from 39.71 to 39.74 ms and measured callbacks from 26.35 to 26.05 per second. Most frames still missed the deadline. The results cannot establish physical Fire performance. Compare each candidate with its paired baseline because host load varies.
+
+An [earlier trial](emulator-reader-relief.json) delayed one extra refresh after consecutive stalls. P95 changed from 73.89 to 73.97 ms and slow share from 95.86% to 96.80%. That approach was discarded.
+
+The retained build passed 68 JVM tests, 27 Python tests and 52 emulator checks, including eight offline packs and 120 seconds of muted recording. Both release variants passed lint, SDK warning, packaging, alignment and baseline profile checks. The translation pass revised 261 entries across 16 catalogs. Review and progress screens were recaptured in all 19 locales, with 16 changed review compositions. All 152 compositions passed asset validation. Native-speaker review remains pending. Physical testing, two-hour recording, Live App Testing and submission were excluded.
+
 ## Reader timing and transcript labels
 
 The clock now reuses localized digit pairs. Devices outside the Fire family read total duration without collecting three unused frame metrics. Fire retains its queue checks. The scroll cadence and movement filter are unchanged.

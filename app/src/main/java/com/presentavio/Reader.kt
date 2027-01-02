@@ -388,8 +388,13 @@ fun Reader(m: Model) {
             Column(Modifier.weight(0.75f, fill = false).verticalScroll(rememberScrollState())) {
                 Live(m)
             }
+        // The buttons change much less often than the moving script. Keep
+        // the layer outside horizontalScroll so it covers only the viewport.
+        val controls = if (running && e != null && align == null)
+            Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        else Modifier
         Row(
-            Modifier.horizontalScroll(rememberScrollState()),
+            controls.horizontalScroll(rememberScrollState()),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {

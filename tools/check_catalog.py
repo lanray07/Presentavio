@@ -48,6 +48,10 @@ for tag in locales:
         ):
             raise ValueError((tag, "Repeated label", key))
     for group in (("Encrypted backup", "Restore as new copies", "Backup restored"),
+                  ("Average pause", "Longest pause", "Long pauses", "Pause analysis"),
+                  ("Repeat section", "Stop repeating", "Replay section", "Reset"),
+                  ("Export audio", "Export text", "Export report"),
+                  ("Possible fillers", "Fillers per minute", "Filler dictionary", "Filler word analysis"),
                   ("Transcript", "Transcript source", "Import transcript", "Review transcript",
                    "Confirm transcript", "Replace transcript?", "No transcript", "Awaiting transcription"),
                   ("Store unavailable", "Purchase restored", "Purchase not completed",
@@ -74,6 +78,12 @@ for tag in locales:
         if [int(n) for n in re.findall(r"\d+", data[key])] != [expected]:
             raise ValueError((tag, error))
     if not tag.startswith("en"):
+        for key in ("Favourite", "Favourites", "Replay section", "Export audio", "Export text"):
+            if data[key].strip().casefold() == ref[key].casefold():
+                raise ValueError((tag, "Untranslated control", key))
+        for key in ("Fillers per minute", "Filler dictionary", "Filler word analysis"):
+            if re.search(r"\bfillers?\b", data[key], re.IGNORECASE):
+                raise ValueError((tag, "English filler label", key))
         for key in ("Add 30 seconds", "Resume", "Within target", "Approaching target",
                     "Target reached", "Over target", "Start timer", "Pause timer"):
             if data[key].strip().casefold() == ref[key].casefold():

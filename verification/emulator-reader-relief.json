@@ -1,0 +1,119 @@
+{
+  "method": "Nearest rank across captured frames. Each install contributes three 12-second windows. ADFG = 834b66d, BCEH = stall relief candidate. API 36 SwiftShader, 16 KiB pages.",
+  "apkSha256": {
+    "50": "605199685a870cf2cb9ec735de26b2471e1306304cb2dd8526e5d81cc17394dc",
+    "53": "aa3548fd977939be4245396983a92aac873cd4a7b897a02fdc0d23405f34dd99"
+  },
+  "A": {
+    "frames": 967,
+    "over16ms": 923,
+    "slowPercent": 95.45,
+    "callbacksPerSecond": 26.86,
+    "p50ns": 40470428,
+    "p95ns": 75125409
+  },
+  "B": {
+    "frames": 974,
+    "over16ms": 944,
+    "slowPercent": 96.92,
+    "callbacksPerSecond": 27.06,
+    "p50ns": 40238024,
+    "p95ns": 75751520
+  },
+  "C": {
+    "frames": 967,
+    "over16ms": 935,
+    "slowPercent": 96.69,
+    "callbacksPerSecond": 26.86,
+    "p50ns": 39834281,
+    "p95ns": 75519286
+  },
+  "D": {
+    "frames": 982,
+    "over16ms": 952,
+    "slowPercent": 96.95,
+    "callbacksPerSecond": 27.28,
+    "p50ns": 39702647,
+    "p95ns": 74065819
+  },
+  "E": {
+    "frames": 1009,
+    "over16ms": 981,
+    "slowPercent": 97.22,
+    "callbacksPerSecond": 28.03,
+    "p50ns": 38129680,
+    "p95ns": 64933570
+  },
+  "F": {
+    "frames": 983,
+    "over16ms": 941,
+    "slowPercent": 95.73,
+    "callbacksPerSecond": 27.31,
+    "p50ns": 40012169,
+    "p95ns": 72233511
+  },
+  "G": {
+    "frames": 985,
+    "over16ms": 939,
+    "slowPercent": 95.33,
+    "callbacksPerSecond": 27.36,
+    "p50ns": 38299826,
+    "p95ns": 73872864
+  },
+  "H": {
+    "frames": 985,
+    "over16ms": 949,
+    "slowPercent": 96.35,
+    "callbacksPerSecond": 27.36,
+    "p50ns": 39356691,
+    "p95ns": 75718173
+  },
+  "AD": {
+    "frames": 1949,
+    "over16ms": 1875,
+    "slowPercent": 96.2,
+    "callbacksPerSecond": 27.07,
+    "p50ns": 40020627,
+    "p95ns": 74363191
+  },
+  "BC": {
+    "frames": 1941,
+    "over16ms": 1879,
+    "slowPercent": 96.81,
+    "callbacksPerSecond": 26.96,
+    "p50ns": 40090092,
+    "p95ns": 75556699
+  },
+  "FG": {
+    "frames": 1968,
+    "over16ms": 1880,
+    "slowPercent": 95.53,
+    "callbacksPerSecond": 27.33,
+    "p50ns": 39206730,
+    "p95ns": 72963663
+  },
+  "EH": {
+    "frames": 1994,
+    "over16ms": 1930,
+    "slowPercent": 96.79,
+    "callbacksPerSecond": 27.69,
+    "p50ns": 38701957,
+    "p95ns": 72179308
+  },
+  "ADFG": {
+    "frames": 3917,
+    "over16ms": 3755,
+    "slowPercent": 95.86,
+    "callbacksPerSecond": 27.2,
+    "p50ns": 39683354,
+    "p95ns": 73893174
+  },
+  "BCEH": {
+    "frames": 3935,
+    "over16ms": 3809,
+    "slowPercent": 96.8,
+    "callbacksPerSecond": 27.33,
+    "p50ns": 39349870,
+    "p95ns": 73966662
+  }
+}

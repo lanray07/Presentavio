@@ -1,0 +1,247 @@
+{
+  "method": "Nearest rank across captured frames. Each install contributes three 12-second windows. ADFGJKMP = 834b66d, BCEHILNO = toolbar layer candidate. API 36 SwiftShader, 16 KiB pages.",
+  "apkSha256": {
+    "50": "605199685a870cf2cb9ec735de26b2471e1306304cb2dd8526e5d81cc17394dc",
+    "54": "c4bc0f8abf7bd1f57ecb9ef5cc68aee0cea216fb0b58f8e0f5e24e53bf717282"
+  },
+  "A": {
+    "frames": 943,
+    "over16ms": 917,
+    "slowPercent": 97.24,
+    "callbacksPerSecond": 26.19,
+    "p50ns": 40152744,
+    "p95ns": 82106872
+  },
+  "B": {
+    "frames": 946,
+    "over16ms": 897,
+    "slowPercent": 94.82,
+    "callbacksPerSecond": 26.28,
+    "p50ns": 38355534,
+    "p95ns": 78769956
+  },
+  "C": {
+    "frames": 932,
+    "over16ms": 894,
+    "slowPercent": 95.92,
+    "callbacksPerSecond": 25.89,
+    "p50ns": 39292208,
+    "p95ns": 83742592
+  },
+  "D": {
+    "frames": 917,
+    "over16ms": 899,
+    "slowPercent": 98.04,
+    "callbacksPerSecond": 25.47,
+    "p50ns": 42789374,
+    "p95ns": 89892404
+  },
+  "E": {
+    "frames": 947,
+    "over16ms": 927,
+    "slowPercent": 97.89,
+    "callbacksPerSecond": 26.31,
+    "p50ns": 41682782,
+    "p95ns": 81952610
+  },
+  "F": {
+    "frames": 957,
+    "over16ms": 923,
+    "slowPercent": 96.45,
+    "callbacksPerSecond": 26.58,
+    "p50ns": 39659578,
+    "p95ns": 84609664
+  },
+  "G": {
+    "frames": 975,
+    "over16ms": 947,
+    "slowPercent": 97.13,
+    "callbacksPerSecond": 27.08,
+    "p50ns": 36945898,
+    "p95ns": 80221112
+  },
+  "H": {
+    "frames": 947,
+    "over16ms": 923,
+    "slowPercent": 97.47,
+    "callbacksPerSecond": 26.31,
+    "p50ns": 39789072,
+    "p95ns": 87122628
+  },
+  "I": {
+    "frames": 930,
+    "over16ms": 900,
+    "slowPercent": 96.77,
+    "callbacksPerSecond": 25.83,
+    "p50ns": 38861522,
+    "p95ns": 82895174
+  },
+  "J": {
+    "frames": 943,
+    "over16ms": 931,
+    "slowPercent": 98.73,
+    "callbacksPerSecond": 26.19,
+    "p50ns": 39076188,
+    "p95ns": 79260024
+  },
+  "K": {
+    "frames": 972,
+    "over16ms": 942,
+    "slowPercent": 96.91,
+    "callbacksPerSecond": 27.0,
+    "p50ns": 37101016,
+    "p95ns": 79791268
+  },
+  "L": {
+    "frames": 933,
+    "over16ms": 900,
+    "slowPercent": 96.46,
+    "callbacksPerSecond": 25.92,
+    "p50ns": 39582028,
+    "p95ns": 83677428
+  },
+  "M": {
+    "frames": 939,
+    "over16ms": 911,
+    "slowPercent": 97.02,
+    "callbacksPerSecond": 26.08,
+    "p50ns": 42362474,
+    "p95ns": 88438002
+  },
+  "N": {
+    "frames": 937,
+    "over16ms": 923,
+    "slowPercent": 98.51,
+    "callbacksPerSecond": 26.03,
+    "p50ns": 38746318,
+    "p95ns": 85667586
+  },
+  "O": {
+    "frames": 931,
+    "over16ms": 886,
+    "slowPercent": 95.17,
+    "callbacksPerSecond": 25.86,
+    "p50ns": 40835220,
+    "p95ns": 86487748
+  },
+  "P": {
+    "frames": 942,
+    "over16ms": 917,
+    "slowPercent": 97.35,
+    "callbacksPerSecond": 26.17,
+    "p50ns": 42056776,
+    "p95ns": 89261968
+  },
+  "AD": {
+    "frames": 1860,
+    "over16ms": 1816,
+    "slowPercent": 97.63,
+    "callbacksPerSecond": 25.83,
+    "p50ns": 41296554,
+    "p95ns": 87204958
+  },
+  "BC": {
+    "frames": 1878,
+    "over16ms": 1791,
+    "slowPercent": 95.37,
+    "callbacksPerSecond": 26.08,
+    "p50ns": 38785780,
+    "p95ns": 81749944
+  },
+  "FG": {
+    "frames": 1932,
+    "over16ms": 1870,
+    "slowPercent": 96.79,
+    "callbacksPerSecond": 26.83,
+    "p50ns": 38068308,
+    "p95ns": 82439474
+  },
+  "EH": {
+    "frames": 1894,
+    "over16ms": 1850,
+    "slowPercent": 97.68,
+    "callbacksPerSecond": 26.31,
+    "p50ns": 40841252,
+    "p95ns": 83970574
+  },
+  "ADFG": {
+    "frames": 3792,
+    "over16ms": 3686,
+    "slowPercent": 97.2,
+    "callbacksPerSecond": 26.33,
+    "p50ns": 39485794,
+    "p95ns": 85578958
+  },
+  "BCEH": {
+    "frames": 3772,
+    "over16ms": 3641,
+    "slowPercent": 96.53,
+    "callbacksPerSecond": 26.19,
+    "p50ns": 39957460,
+    "p95ns": 82494208
+  },
+  "JK": {
+    "frames": 1915,
+    "over16ms": 1873,
+    "slowPercent": 97.81,
+    "callbacksPerSecond": 26.6,
+    "p50ns": 38020610,
+    "p95ns": 79396528
+  },
+  "IL": {
+    "frames": 1863,
+    "over16ms": 1800,
+    "slowPercent": 96.62,
+    "callbacksPerSecond": 25.88,
+    "p50ns": 39135832,
+    "p95ns": 83433356
+  },
+  "MP": {
+    "frames": 1881,
+    "over16ms": 1828,
+    "slowPercent": 97.18,
+    "callbacksPerSecond": 26.12,
+    "p50ns": 42297410,
+    "p95ns": 88882800
+  },
+  "NO": {
+    "frames": 1868,
+    "over16ms": 1809,
+    "slowPercent": 96.84,
+    "callbacksPerSecond": 25.94,
+    "p50ns": 39772604,
+    "p95ns": 85908298
+  },
+  "JKMP": {
+    "frames": 3796,
+    "over16ms": 3701,
+    "slowPercent": 97.5,
+    "callbacksPerSecond": 26.36,
+    "p50ns": 39960574,
+    "p95ns": 85264092
+  },
+  "ILNO": {
+    "frames": 3731,
+    "over16ms": 3609,
+    "slowPercent": 96.73,
+    "callbacksPerSecond": 25.91,
+    "p50ns": 39440990,
+    "p95ns": 84698996
+  },
+  "ADFGJKMP": {
+    "frames": 7588,
+    "over16ms": 7387,
+    "slowPercent": 97.35,
+    "callbacksPerSecond": 26.35,
+    "p50ns": 39707264,
+    "p95ns": 85448776
+  },
+  "BCEHILNO": {
+    "frames": 7503,
+    "over16ms": 7250,
+    "slowPercent": 96.63,
+    "callbacksPerSecond": 26.05,
+    "p50ns": 39736112,
+    "p95ns": 83677428
+  }
+}

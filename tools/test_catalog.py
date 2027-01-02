@@ -33,6 +33,10 @@ class CatalogTests(unittest.TestCase):
                 ("tr", "Confirm transcript", "Onaylı Onay Onay Onay", "Repeated transcript word"),
                 ("de", "Review transcript", "Review Transkript", "English transcript action"),
                 ("hi", "Corrected transcripts", "Corrected transcript", "English transcript action"),
+                ("es", "Fillers per minute", "Fillers por minuto", "English filler label"),
+                ("it", "Average pause", "Pausa più lunga", "Ambiguous labels"),
+                ("ar", "Favourite", "Favourite", "Untranslated control"),
+                ("tr", "Replay section", "Bölümü döngüye al", "Ambiguous labels"),
             ):
                 with self.subTest(locale=locale, key=key):
                     path = copy / (locale + ".json")
